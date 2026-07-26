@@ -70,3 +70,6 @@ Allow: /
 
 # ── Sitemap ──────────────────────────────────────────────────────────────────
 Sitemap: https://www.springvalleydentistry.com/sitemap.xml
+
+# ── IndexNow (Bing, Yandex) — instant index notification ────────────────────
+# Key file: https://www.springvalleydentistry.com/bf294d19f22243f8a90afea7fcdf7f04.txt

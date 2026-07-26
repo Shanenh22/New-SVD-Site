@@ -5,7 +5,7 @@
  * IMPORTANT: bump CACHE_VERSION on every release so old caches are purged.
  */
 
-const CACHE_VERSION = 'svd-v46'; /* v46 July 2026: related-services blocks on 41 pages + contextual city/planner internal links (UX + SEO) */
+const CACHE_VERSION = 'svd-v48'; /* v48 July 2026: 12 new city+service landing pages (EN+ES), review count 218, internal linking */
 const STATIC_CACHE  = CACHE_VERSION + '-static';
 const PAGE_CACHE    = CACHE_VERSION + '-pages';
 
