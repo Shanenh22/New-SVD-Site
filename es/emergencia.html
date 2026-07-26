@@ -504,7 +504,7 @@
   if(!f) return;
   function ga(name,params){ if(window.gtag){ try{ window.gtag('event',name,params||{}); }catch(e){} } }
   function pl(name,props){ if(window.plausible){ try{ window.plausible(name, props?{props:props}:undefined); }catch(e){} } }
-  window.addEventListener('message',function(e){
+  window.addEventListener('message',function(e){if(e.origin!==location.origin)return;
     if(!e.data) return;
     if(e.data.type==='svd-navigator-scroll-top'){
       var rect=f.getBoundingClientRect();
