@@ -6,7 +6,7 @@ window.SITE_CONFIG = {
      Replace with your actual API Gateway URL once deployed. */
   /* AWS API Gateway endpoint (Lambda -> SES email + S3 archive). Single source of
      truth for every form on the site. If the API path changes, change it HERE only. */
-  CONTACT_API_URL: "https://cl60q7omuj.execute-api.us-east-2.amazonaws.com/prod",
+  CONTACT_API_URL: "https://cl60q7omuj.execute-api.us-east-2.amazonaws.com/prod/contact",
 
   /* ============================================================
      GOOGLE REVIEW LINK  —  one source of truth for all review CTAs

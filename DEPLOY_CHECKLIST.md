@@ -1,3 +1,34 @@
+# v50 — July 2026 (contact form migrated to AWS)
+
+## Form backend: Web3Forms -> AWS (RESOLVED)
+- All site forms now POST JSON to **https://cl60q7omuj.execute-api.us-east-2.amazonaws.com/prod/contact**
+  (API Gateway -> Lambda -> SES email to the office + JSON archive in S3).
+- **Single source of truth:** `js/site-config.js` -> `CONTACT_API_URL`. If the API
+  path ever changes, edit that one line and run `python3 build.py --fix`.
+- Forms migrated: `contact.html`, `es/contacto.html`, and the Smile Planner email
+  capture on `smile-planner.html` + `es/planificador-de-sonrisa.html`.
+- Web3Forms is fully removed - zero `web3forms` / `access_key` references remain.
+- **The Web3Forms BAA open item is closed by this migration.** Patient form data now
+  flows only through AWS services covered by the AWS BAA (accept it in AWS Artifact).
+
+## AWS dependencies (must stay true or the form breaks)
+- SES identities for BOTH the FROM and TO addresses must be verified **in the same
+  region as the Lambda (us-east-2)**. SES identities are per-region.
+- SES production access required to send to unverified recipients (sandbox allows
+  verified recipients only).
+- API Gateway CORS must allow `https://www.springvalleydentistry.com` (www).
+- Lambda handler file defines both `handler` and `lambda_handler`.
+
+## Deploy steps for this release
+1. Upload the site to S3.
+2. **Run a CloudFront `/*` invalidation** - required, or browsers keep the old JS
+   pointing at the previous endpoint.
+3. Submit the contact form on the live site; confirm the "Request received!" message,
+   the office email arrives, and a JSON file lands in the S3 bucket.
+4. Ping IndexNow (key file referenced in robots.txt) and resubmit the sitemap.
+
+---
+
 # v6 — June 2026 (wisdom-teeth removal + path-to-9 execution)
 
 ## Service-scope correction
@@ -37,7 +68,7 @@ All indexable pages are in sitemap.xml (63 URLs), llms.txt, and hreflang-paired.
 
 ## Reminders carried forward
 - Apply deploy-config/ (security headers + BOTH 301s) at CloudFront.
-- Resolve Web3Forms BAA; Turnstile site key still needed to enable the stub.
+- ~~Resolve Web3Forms BAA~~ **[SUPERSEDED in v50 - form migrated to AWS]**; Turnstile site key still needed to enable the stub.
 - After deploy: PageSpeed check, GA4 DebugView, resubmit sitemap in Search Console.
 
 ---
@@ -72,7 +103,7 @@ All indexable pages are in sitemap.xml (63 URLs), llms.txt, and hreflang-paired.
 3. Apply deploy-config/redirect-informacion-paciente.md (real 301 + verify 404 status code).
 4. After deploy: PageSpeed/CrUX check (expect LCP improvement, esp. mobile),
    GA4 DebugView consent-flow re-test, Search Console: resubmit sitemap.
-5. OPEN ITEM (unchanged): resolve Web3Forms BAA or migrate the form to
+5. ~~OPEN ITEM: resolve Web3Forms BAA or migrate the form to~~ **[DONE in v50 - migrated to AWS API Gateway + SES]**
    API Gateway + SES per the stub in js/site-config.js.
 
 ---
@@ -131,7 +162,7 @@ Run this before every deployment. Takes < 10 minutes.
 - [ ] Update review count from Google Business Profile
 - [ ] Refresh any seasonal offers or messaging
 - [ ] Check GA4 for top landing pages — confirm no unexpected 404s in behavior flow
-- [ ] Confirm Web3Forms is still operational and review BAA status
+- [x] ~~Confirm Web3Forms is still operational and review BAA status~~ **[N/A from v50 - now AWS]**
 
 ## Service worker (IMPORTANT on every release)
 

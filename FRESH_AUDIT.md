@@ -26,7 +26,7 @@ These are verified and genuinely good, so they're off the table:
 ## The real opportunities, in priority order
 
 ### 1. "Book Online" doesn't book — it's a contact form [Certain]
-**Fact:** Every "Book Online" CTA across the site resolves to `contact.html`, which is a Web3Forms submission form (name, email, phone, insurance, patient type, preferred time, service, message — 5 required fields). There is no real-time scheduling integration (no NexHealth, LocalMed, Zocdoc, or similar).
+**Fact:** Every "Book Online" CTA across the site resolves to `contact.html`, which is an AWS API Gateway form submission form (name, email, phone, insurance, patient type, preferred time, service, message — 5 required fields). There is no real-time scheduling integration (no NexHealth, LocalMed, Zocdoc, or similar).
 
 **Why it matters:** "Book Online" sets an expectation of seeing open slots and confirming instantly. What the patient gets is a contact form and a wait for a callback. That gap costs conversions, especially for the emergency/anxious-patient segments this site is explicitly built around — a person in pain at 9pm wants a slot, not a "we'll get back to you."
 

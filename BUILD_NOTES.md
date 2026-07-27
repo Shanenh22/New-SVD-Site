@@ -85,3 +85,17 @@ Coverage requires a `<main>` tag on the page — a page with site-nav but no `<m
 invisible to the sync (this bit us on the HIPAA pages once). The status ribbon in the
 mobile bar is populated by js/page-extras.js (bilingual), currently loaded on the two
 homepages only.
+
+## Contact form backend (July 2026)
+All forms POST **JSON** to the AWS API Gateway endpoint defined in
+`js/site-config.js` -> `CONTACT_API_URL` (currently https://cl60q7omuj.execute-api.us-east-2.amazonaws.com/prod/contact).
+The endpoint returns `{"success": true}`, which is what `js/contact-form.js` and
+`js/contacto-form.js` check. The Smile Planner pages call the same endpoint from their
+inline scripts, falling back to `SITE_CONFIG.CONTACT_API_URL`.
+
+Rules:
+- Change the endpoint in `js/site-config.js` ONLY, then run `python3 build.py --fix`
+  to re-minify. Do not hardcode it on individual pages.
+- The JS sends a combined `name` field alongside `first_name`/`last_name` so the
+  Lambda's validation passes regardless of which field it checks.
+- Web3Forms has been fully removed. Do not reintroduce an `access_key` field.

@@ -948,7 +948,7 @@ html, body { margin: 0; padding: 0; background: transparent; }
     var r = C.results[resultKey] || {};
     var recap = keys.map(function (k) { return answers[k] ? (C.recapLabels[answers[k]] || answers[k]) : null; })
                     .filter(Boolean).join(', ');
-    fetch((window.SITE_CONFIG && window.SITE_CONFIG.CONTACT_API_URL) || 'https://cl60q7omuj.execute-api.us-east-2.amazonaws.com/prod', {
+    fetch((window.SITE_CONFIG && window.SITE_CONFIG.CONTACT_API_URL) || 'https://cl60q7omuj.execute-api.us-east-2.amazonaws.com/prod/contact', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
       body: JSON.stringify({

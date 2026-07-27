@@ -5,7 +5,7 @@
  * IMPORTANT: bump CACHE_VERSION on every release so old caches are purged.
  */
 
-const CACHE_VERSION = 'svd-v49'; /* v49 July 2026: contact forms migrated from Web3Forms to AWS API Gateway endpoint */
+const CACHE_VERSION = 'svd-v50'; /* v50 July 2026: forms on AWS API Gateway (/prod/contact); repo docs updated; Web3Forms fully removed */
 const STATIC_CACHE  = CACHE_VERSION + '-static';
 const PAGE_CACHE    = CACHE_VERSION + '-pages';
 
