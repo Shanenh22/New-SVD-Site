@@ -4,7 +4,9 @@
 window.SITE_CONFIG = {
   /* Contact form API endpoint (AWS API Gateway + Lambda + SES).
      Replace with your actual API Gateway URL once deployed. */
-  CONTACT_API_URL: ""  /* Contact form currently uses Web3Forms (see contact.html action attr). Set this if switching to a custom backend. */,
+  /* AWS API Gateway endpoint (Lambda -> SES email + S3 archive). Single source of
+     truth for every form on the site. If the API path changes, change it HERE only. */
+  CONTACT_API_URL: "https://cl60q7omuj.execute-api.us-east-2.amazonaws.com/prod",
 
   /* ============================================================
      GOOGLE REVIEW LINK  —  one source of truth for all review CTAs

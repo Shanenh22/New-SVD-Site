@@ -948,11 +948,10 @@ html, body { margin: 0; padding: 0; background: transparent; }
     var r = C.results[resultKey] || {};
     var recap = keys.map(function (k) { return answers[k] ? (C.recapLabels[answers[k]] || answers[k]) : null; })
                     .filter(Boolean).join(', ');
-    fetch('https://api.web3forms.com/submit', {
+    fetch((window.SITE_CONFIG && window.SITE_CONFIG.CONTACT_API_URL) || 'https://cl60q7omuj.execute-api.us-east-2.amazonaws.com/prod', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
       body: JSON.stringify({
-        access_key: '8d79e7dd-b685-4d6c-bcd4-cd9dfdd07321',
         subject: EMAIL.subject,
         from_name: 'Smile Planner — Spring Valley Dental Website',
         email: val,
@@ -967,7 +966,7 @@ html, body { margin: 0; padding: 0; background: transparent; }
         msg.textContent = EMAIL.ok; msg.className = 'sp-email-msg is-ok'; msg.hidden = false;
         input.value = ''; btn.textContent = EMAIL.btn; btn.disabled = false;
         track('email-capture', 'planner-' + (resultKey || 'unknown'));
-      } else { throw new Error('web3forms'); }
+      } else { throw new Error('submit failed'); }
     }).catch(function () {
       msg.textContent = EMAIL.err; msg.className = 'sp-email-msg is-err'; msg.hidden = false;
       btn.textContent = EMAIL.btn; btn.disabled = false;

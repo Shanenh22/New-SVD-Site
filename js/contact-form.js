@@ -97,11 +97,20 @@
               (document.getElementById('form-server-error').style.display = 'none');
 
             var formData = new FormData(form);
+            /* Serialize to JSON for the AWS endpoint. Falls back to the form's
+               action attribute if SITE_CONFIG.CONTACT_API_URL is not set. */
+            var payload = {};
+            formData.forEach(function (v, k) { payload[k] = v; });
+            payload.name = ((payload.first_name || '') + ' ' + (payload.last_name || '')).trim();
+            payload.page = window.location.href;
+            payload.language = 'en';
+            var endpoint = (window.SITE_CONFIG && window.SITE_CONFIG.CONTACT_API_URL)
+                           || form.getAttribute('action');
 
-            fetch(form.getAttribute('action'), {
+            fetch(endpoint, {
               method: 'POST',
-              body: formData,
-              headers: { 'Accept': 'application/json' }
+              body: JSON.stringify(payload),
+              headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' }
             })
             .then(function(res) { return res.json(); })
             .then(function(data) {

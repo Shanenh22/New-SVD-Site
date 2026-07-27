@@ -100,10 +100,19 @@
     var errEl = document.getElementById('form-server-error');
     if (errEl) errEl.style.display = 'none';
 
-    fetch(form.getAttribute('action'), {
+    var _fd = new FormData(form);
+    var _p = {};
+    _fd.forEach(function (v, k) { _p[k] = v; });
+    _p.name = ((_p.first_name || '') + ' ' + (_p.last_name || '')).trim();
+    _p.page = window.location.href;
+    _p.language = 'es';
+    var _endpoint = (window.SITE_CONFIG && window.SITE_CONFIG.CONTACT_API_URL)
+                    || form.getAttribute('action');
+
+    fetch(_endpoint, {
       method: 'POST',
-      body: new FormData(form),
-      headers: { 'Accept': 'application/json' }
+      body: JSON.stringify(_p),
+      headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' }
     })
     .then(function(res) { return res.json(); })
     .then(function(data) {
