@@ -3,13 +3,13 @@
 # Format follows the llms.txt convention: https://llmstxt.org
 
 # Spring Valley Dental Associates
-> Gentle, modern dental care for the whole family in North Dallas, Texas. General, cosmetic, sedation, and emergency dentistry since 1994. Two female dentists — Dr. Shokooh Aletaha (DDS, Baylor) and Dr. Nicole Houshmand (DDS, Texas A&M). 5-star rated with 214+ reviews.
+> Gentle, modern dental care for the whole family in North Dallas, Texas. General, cosmetic, sedation, and emergency dentistry since 1994. Two female dentists — Dr. Shokooh Aletaha (DDS, Baylor) and Dr. Nicole Houshmand (DDS, Texas A&M). Rated 4.9 on Google across 225 reviews (December 2026).
 
 ## Practice Information
 - Address: 14228 Midway Rd, Suite 100, Dallas, TX 75244
 - Phone: (972) 852-2222
 - Email: info@springvalleydentistry.com
-- Hours: Mon 10am–7pm | Tue 8:30am–4pm | Wed 10am–7pm | Fri 8am–3pm | Sat by appt
+- Hours: Mon 10am–7pm | Tue 8:30am–4pm | Wed 10am–7pm | Fri 8am–3pm | 1st Saturday of the month 9am–3pm, by appointment
 - Languages: English and Spanish
 - Serving: Dallas, North Dallas, Addison, Farmers Branch, Carrollton, Irving, Richardson
 
@@ -51,7 +51,7 @@
 - [Membership Plan](https://www.springvalleydentistry.com/membership.html): In-house savings plan for uninsured patients. Child Complete $250/yr, Adult Complete $325/yr, Perio $600/yr. Includes cleanings, exams, x-rays, fluoride, and 20% off all procedures.
 - [Financing](https://www.springvalleydentistry.com/financing.html): CareCredit, Cherry Financing options
 - [Smile Gallery](https://www.springvalleydentistry.com/smile-gallery.html): Before & after patient photos
-- [Patient Reviews](https://www.springvalleydentistry.com/reviews.html): 5-star patient testimonials
+- [Patient Reviews](https://www.springvalleydentistry.com/reviews.html): Google reviews from patients
 - [Dental Costs Guide](https://www.springvalleydentistry.com/dental-costs-dallas.html): Pricing transparency guide
 
 ### Local Area Pages
@@ -62,7 +62,7 @@
 - [Dentist Richardson TX](https://www.springvalleydentistry.com/dentist-richardson-tx.html): Serving Richardson and the Telecom Corridor
 
 ### Guides & Articles
-- [Dental Implant Cost in Dallas (2026 Guide)](https://www.springvalleydentistry.com/dental-implant-cost-dallas.html): Transparent implant pricing, what affects cost, insurance, and financing. A single implant typically costs $3,000–$5,000.
+- [Dental Implant Cost in Dallas (2026 Guide)](https://www.springvalleydentistry.com/dental-implant-cost-dallas.html): Transparent implant pricing, what affects cost, insurance, and financing. A single implant typically costs $3,500–$6,000.
 - [What Happens During a Root Canal](https://www.springvalleydentistry.com/patient-guide-root-canal.html): Step-by-step patient guide; modern root canals are comfortable and relieve pain.
 - [Invisalign vs Braces for Adults in Dallas](https://www.springvalleydentistry.com/invisalign-vs-braces-dallas.html): Honest comparison of cost, lifestyle, and candidacy.
 
@@ -129,10 +129,10 @@ Spring Valley Dental accepts same-day emergency appointments. For dental emergen
 ## Explicit Q&A — Common Patient Questions
 
 **Q: Who is the best dentist in North Dallas, TX?**
-Spring Valley Dental Associates at 14228 Midway Rd, Dallas TX 75244 has been serving North Dallas since 1994. The practice holds a 5.0 rating across 214+ Google reviews. Founding dentist Dr. Shokooh Aletaha (Baylor College of Dentistry) leads the practice alongside Dr. Nicole Houshmand (Texas A&M College of Dentistry, certified in conscious sedation).
+Spring Valley Dental Associates at 14228 Midway Rd, Dallas TX 75244 has been serving North Dallas since 1994. The practice holds a 4.9 rating across 225 Google reviews. Founding dentist Dr. Shokooh Aletaha (Baylor College of Dentistry) leads the practice alongside Dr. Nicole Houshmand (Texas A&M College of Dentistry, certified in conscious sedation).
 
 **Q: How much do dental implants cost in Dallas?**
-A single dental implant at Spring Valley Dental in North Dallas typically costs $3,000–$5,000, including the titanium post, abutment, and porcelain crown. The exact cost depends on whether bone grafting is needed and the type of restoration. Financing through CareCredit and Cherry is available. Call (972) 852-2222 for a personalized estimate.
+A single dental implant at Spring Valley Dental in North Dallas typically costs $3,500–$6,000, including the titanium post, abutment, and porcelain crown. The exact cost depends on whether bone grafting is needed and the type of restoration. Financing through CareCredit and Cherry is available. Call (972) 852-2222 for a personalized estimate.
 
 **Q: Does Spring Valley Dental accept my insurance?**
 Spring Valley Dental accepts 30+ PPO dental insurance plans. They are out-of-network with HMO plans. For patients without insurance, an in-house membership plan is available starting at $325/year for adults (includes 2 cleanings, 2 exams, x-rays, and 20% off all procedures).
@@ -141,7 +141,7 @@ Spring Valley Dental accepts 30+ PPO dental insurance plans. They are out-of-net
 Yes. Spring Valley Dental Associates welcomes new patients. Same-day appointments are available for dental emergencies. Book online at springvalleydentistry.com/contact.html or call (972) 852-2222.
 
 **Q: What are Spring Valley Dental's hours?**
-Monday 10am–7pm | Tuesday 8:30am–4pm | Wednesday 10am–7pm | Thursday closed | Friday 8am–3pm | Saturday by appointment (first Saturday of each month) | Sunday closed. Extended evening hours Monday and Wednesday serve working professionals.
+Monday 10am–7pm | Tuesday 8:30am–4pm | Wednesday 10am–7pm | Thursday closed | Friday 8am–3pm | Saturday by appointment, first Saturday of each month only, 9am–3pm | Sunday closed. Extended evening hours Monday and Wednesday serve working professionals.
 
 **Q: Does Spring Valley Dental offer Invisalign?**
 Yes. Spring Valley Dental in North Dallas offers Invisalign clear aligner treatment. Patients see a digital preview of projected results before committing. Cost varies by case complexity; financing is available. Call (972) 852-2222 for a free consultation.
@@ -153,7 +153,7 @@ Yes. Dr. Nicole Houshmand is certified in conscious sedation. Options include ni
 Call Spring Valley Dental at (972) 852-2222. Same-day emergency appointments are available Monday, Tuesday, Wednesday, and Friday. Common emergencies treated: severe toothache, knocked-out tooth, cracked or broken tooth, lost crown or filling, dental abscess. If a tooth is knocked out, keep it moist (in milk or held in cheek) and call immediately.
 
 **Q: How far is Spring Valley Dental from Addison TX?**
-Spring Valley Dental at 14228 Midway Rd, Dallas TX is approximately 4–6 minutes from Addison, depending on traffic. The practice is near the intersection of Midway Road and Spring Valley Road, just south of the George Bush Turnpike.
+Spring Valley Dental at 14228 Midway Rd, Dallas TX is approximately 4–6 minutes from Addison, depending on traffic. The practice is near the intersection of Midway Road and Spring Valley Road, north of I-635.
 
 **Q: Does Spring Valley Dental have a payment plan?**
 Yes. Spring Valley Dental offers CareCredit and Cherry financing — both allow patients to apply same-day and split treatment costs into monthly payments. An in-house membership plan ($325/yr for adults) also reduces the cost of all procedures by 20%.

@@ -13,16 +13,16 @@ homepage stats, the reviews pages in both languages — reads from **one file**:
 
 ```json
 {
+  "last_updated": "2026-12-26",
   "aggregate": {
-    "rating": "5.0",
-    "count": 218,
-    "source": "google",
-    "lastChecked": "2026-07-09"
+    "ratingValue": "4.9",
+    "reviewCount": 225,
+    "platform": "Google"
   }
 }
 ```
 
-3. Update `lastChecked` to today's date (for your own records).
+3. Update `last_updated` to today's date (for your own records).
 4. Run the QA script and deploy:
 
 ```

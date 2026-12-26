@@ -167,21 +167,28 @@
   // ══════════════════════════════════════════════════════════════════════════
 
 
-  // ── data-track attribute CTA tracking ────────────────────────────────────
+  // ── CTA tracking: ONE event per click (Dec 2026) ─────────────────────────
+  // Phone links, text links and booking CTAs are each counted exactly once.
+  // Phone and text links are identified by href, so they are tracked even
+  // when a page author forgets the data-track attribute. Submit buttons are
+  // never counted here: a lead is only counted in svdFormSuccess(), after the
+  // form provider confirms the message was accepted.
   document.addEventListener('click', function (e) {
-    var el = e.target.closest && e.target.closest('[data-track]');
+    var el = e.target.closest && e.target.closest('a[href^="tel:"], a[href^="sms:"], [data-track], #cta-hero-book, #cta-header-book');
     if (!el) return;
-    var trackType = el.getAttribute('data-track');
-    var trackLoc  = el.getAttribute('data-track-location') || 'unknown';
-    if (trackType === 'call-emergency') {
-      plausible('Emergency Call', { location: trackLoc });
-      ga('emergency_call', { event_category: 'conversion', event_label: trackLoc, value: 5 });
-    } else if (trackType === 'call') {
-      plausible('Phone Call', { location: trackLoc });
-      ga('phone_call', { event_category: 'conversion', event_label: trackLoc, value: 1 });
-    } else if (trackType === 'appointment') {
-      plausible('Appointment Click', { location: trackLoc });
-      ga('appointment_click', { event_category: 'conversion', event_label: trackLoc, value: 1 });
+    var href  = el.getAttribute('href') || '';
+    var type  = el.getAttribute('data-track') || '';
+    var loc   = el.getAttribute('data-track-location') || el.id || 'unlabeled';
+    if (href.indexOf('tel:') === 0) {
+      var emergency = /emergency/.test(type + ' ' + loc) || /emergenc/.test(location.pathname);
+      plausible('Phone Call', { location: loc });
+      ga('phone_call', { event_category: 'conversion', event_label: loc, call_type: emergency ? 'emergency' : 'standard', value: 1 });
+    } else if (href.indexOf('sms:') === 0 || type === 'sms') {
+      plausible('Text Click', { location: loc });
+      ga('text_click', { event_category: 'conversion', event_label: loc, value: 1 });
+    } else if ((type === 'appointment' || el.id === 'cta-hero-book' || el.id === 'cta-header-book') && el.getAttribute('type') !== 'submit') {
+      plausible('Appointment Click', { location: loc });
+      ga('appointment_click', { event_category: 'conversion', event_label: loc, value: 1 });
     }
   });
 
@@ -210,6 +217,9 @@
   // Call window.svdFormSuccess() from your form provider callback
   window.svdFormSuccess = function () {
     plausible('Form Success');
+    // generate_lead is GA4's standard lead event. It used to fire on every submit
+    // attempt, including empty forms; it now fires only on a confirmed send.
+    ga('generate_lead', { event_category: 'conversion', event_label: 'contact_form', value: 1 });
     ga('form_submission_success', { event_category: 'conversion', event_label: 'contact_form', value: 10 });
     // Google Ads conversion hook — replace AW-XXXXXXX/XXXXXXX with real IDs when ready
     // if (window.gtag) gtag('event', 'conversion', { send_to: 'AW-XXXXXXX/XXXXXXX' });
@@ -222,40 +232,12 @@
     }
   };
 
-  // ── Phone clicks ──────────────────────────────────────────────────────────
-  document.addEventListener('click', function (e) {
-    var a = e.target.closest && e.target.closest('a[href^="tel:"]');
-    if (!a) return;
-    var num = a.getAttribute('href').replace('tel:', '');
-    plausible('Phone Click', { number: num });
-    ga('phone_call', { event_category: 'conversion', event_label: num, value: 1 });
-  });
-
   // ── Directions / Maps clicks ──────────────────────────────────────────────
   document.addEventListener('click', function (e) {
     var a = e.target.closest && e.target.closest('a[href*="google.com/maps"], a[id="cta-directions"]');
     if (!a) return;
     plausible('Directions Click');
     ga('get_directions', { event_category: 'conversion', value: 1 });
-  });
-
-  // ── Contact form submission ────────────────────────────────────────────────
-  document.addEventListener('submit', function (e) {
-    var form = e.target.closest && e.target.closest('form#contact-form');
-    if (!form) return;
-    plausible('Form Submit');
-    ga('generate_lead', { event_category: 'conversion', event_label: 'contact_form', value: 1 });
-  }, true);
-
-  // ── Book / CTA button clicks ───────────────────────────────────────────────
-  document.addEventListener('click', function (e) {
-    var a = e.target.closest && e.target.closest(
-      '#cta-hero-book, #cta-header-book, #cta-hero-call, #cta-mobile-call, #cta-emergency-call, #cta-form-submit'
-    );
-    if (!a) return;
-    var label = a.id || a.textContent.trim().slice(0, 60);
-    plausible('CTA Click', { label: label });
-    ga('appointment_click', { event_category: 'conversion', event_label: label, value: 1 });
   });
 
   /* Scroll depth removed June 2026 (v5): GA4 Enhanced Measurement already
