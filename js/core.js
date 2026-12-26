@@ -16,7 +16,7 @@
     4: { label: 'Thursday',  open: null,  close: null  }, // closed
     5: { label: 'Friday',    open: 480,   close: 900   }, // 8am–3pm
     6: { label: 'Saturday',  open: null,  close: null,
-         note: 'First Saturday of each month by appointment only. Call (972) 852-2222 to schedule.' }
+         note: 'First Saturday of each month only, 9 AM to 3 PM, by appointment. Call (972) 852-2222 to schedule.' }
   };
 
   function isOpen(day) {

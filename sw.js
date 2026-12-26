@@ -5,7 +5,7 @@
  * IMPORTANT: bump CACHE_VERSION on every release so old caches are purged.
  */
 
-const CACHE_VERSION = 'svd-v50'; /* v50 July 2026: forms on AWS API Gateway (/prod/contact); repo docs updated; Web3Forms fully removed */
+const CACHE_VERSION = 'svd-v51'; /* v51 Jan 2027: visibility release (see BUILD_NOTES.md) */
 const STATIC_CACHE  = CACHE_VERSION + '-static';
 const PAGE_CACHE    = CACHE_VERSION + '-pages';
 

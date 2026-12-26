@@ -1,7 +1,38 @@
+# January 2027 visibility release (prepared Dec 26, 2026)
+
+**Hosting:** the live site is AWS S3 + CloudFront, not GitHub Pages. Update GitHub first, then the
+company developer uploads to S3. See `deploy-config/AWS_DEPLOY_JAN_2027.md`.
+
+What changed:
+- **Review numbers** now 4.9 / 225 (Google, Dec 26, 2026). All of them, including the homepage, read from
+  `data/reviews.json`. Never write "five-star reviews" next to the total count: not every review is 5 stars.
+- **Saturday:** first Saturday of the month only, 9 AM to 3 PM, by appointment. Saturday is left out of the
+  schema on purpose, because `openingHoursSpecification` would tell Google we open every Saturday.
+- **Emergency targeting:** `emergency-dentist-*-tx.html` own "emergency dentist + city" searches. The general
+  `dentist-*-tx.html` pages mention emergencies once and link to the emergency page. Keep it that way.
+- **Breadcrumb schema:** six pages told Google they were "Dentist near Addison". Fixed.
+- **FAQ schema** must match the visible questions and answers. Only the Smile Planner pages are exempt (script-rendered).
+- **GA4:** one event per click. `phone_call` (with `call_type`), `text_click`, `appointment_click`.
+  `generate_lead` fires only after a confirmed send. Mark `generate_lead` as the key event, not also
+  `form_submission_success`, or English leads count twice.
+- **Spanish pages:** missing accents restored on six pages; nine pages expanded; `.btn-white` and
+  `.btn-outline-white` now exist (the closing buttons were invisible on six pages).
+- **`--fix` and the sitemap:** in a fresh clone every file looks new, so `--fix` stamps today's date on every
+  page. Restore `<lastmod>` for pages you did not change.
+
+Needs a decision from the practice (the site still contradicts itself):
+1. Invisalign: $3,500 to $6,000 or $3,500 to $7,000?
+2. In-office whitening: $300 to $500 or $400 to $800?
+3. Implant timeline: 3 to 6 months or 3 to 9 months?
+4. Are first consultations really free? Several pages say so.
+5. Emergency slots: every open day, or most business days?
+
+---
+
 # SVD Site — Build Notes & Template Migration
 
 ## Current State
-This is a flat-file static HTML site (41 pages). Global elements — nav, footer, 
+This is a flat-file static HTML site (about 95 pages). Global elements — nav, footer, 
 mobile bar, cookie banner — are duplicated across all files. Any change to these
 elements requires editing all 41 pages.
 
