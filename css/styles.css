@@ -3976,3 +3976,17 @@ textarea:focus-visible,
   .m-only { display: inline-flex !important; }
   .d-only { display: none !important; }
 }
+
+/* ── Dec 2026: buttons on navy panels ─────────────────────────────────────
+   .btn-white / .btn-outline-white were used on six Spanish pages but never
+   defined, so the phone and booking buttons rendered dark-on-navy. */
+.btn-white { background: var(--white); color: var(--navy); border: 2px solid var(--white); }
+.btn-white:hover { background: var(--porcelain); color: var(--navy); }
+.btn-outline-white { background: transparent; color: var(--white); border: 2px solid rgba(255,255,255,.7); }
+.btn-outline-white:hover { background: rgba(255,255,255,.12); color: var(--white); }
+.btn-white:focus-visible, .btn-outline-white:focus-visible { outline: 3px solid var(--mint); outline-offset: 3px; }
+
+/* Grid columns may shrink below their widest table, so wide tables scroll
+   inside their own box instead of pushing page text off small screens. */
+.section-inner > div[style*="grid-template-columns"] > div,
+.service-layout > div { min-width: 0; }
