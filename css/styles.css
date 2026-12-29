@@ -3990,3 +3990,35 @@ textarea:focus-visible,
    inside their own box instead of pushing page text off small screens. */
 .section-inner > div[style*="grid-template-columns"] > div,
 .service-layout > div { min-width: 0; }
+
+/* ── Dec 2026: header and doctor photos on tablets and small laptops ───────
+   From 769px to 1023px the header hid "More" without showing the menu button,
+   so those links could not be reached, and Book Online ran off the edge.
+   Up to 1100px the header now shows language, Book Online and the menu button.
+   The full menu needs about 1060px. Test 769-1100px after any nav change. */
+@media (max-width: 1100px) {
+  .hamburger { display: flex; }
+}
+@media (min-width: 769px) and (max-width: 1100px) {
+  .nav-links { margin-left: auto; margin-right: 12px; }
+  .nav-links > *:not(.nav-cta):not(.lang-toggle) { display: none !important; }
+}
+/* Doctor photos are square. Never put them in a wide, short box. */
+@media (max-width: 1024px) {
+  .doc-img { height: auto !important; aspect-ratio: 1 / 1; }
+}
+@media (min-width: 601px) and (max-width: 1024px) {
+  .team-grid { grid-template-columns: 1fr 1fr !important; }
+}
+@media (max-width: 768px) {
+  .doctor-panel > div:first-child img {
+    height: auto !important; aspect-ratio: 1 / 1;
+    max-width: 320px !important; margin: 0 auto !important; display: block !important;
+  }
+}
+/* Long Spanish words must wrap inside related-link cards on small phones. */
+.related-link-card { min-width: 0; }
+.related-link-card span { min-width: 0; overflow-wrap: anywhere; }
+@media (max-width: 400px) {
+  .related-links-grid { grid-template-columns: 1fr; }
+}

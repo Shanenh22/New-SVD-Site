@@ -20,12 +20,23 @@ What changed:
 - **`--fix` and the sitemap:** in a fresh clone every file looks new, so `--fix` stamps today's date on every
   page. Restore `<lastmod>` for pages you did not change.
 
-Needs a decision from the practice (the site still contradicts itself):
-1. Invisalign: $3,500 to $6,000 or $3,500 to $7,000?
-2. In-office whitening: $300 to $500 or $400 to $800?
-3. Implant timeline: 3 to 6 months or 3 to 9 months?
-4. Are first consultations really free? Several pages say so.
-5. Emergency slots: every open day, or most business days?
+Confirmed by Shane on Dec 29, 2026. Use these everywhere, in both languages, including schema and the Smile Planner:
+1. Invisalign, full treatment: $3,500 to $7,000.
+2. In-office whitening: $400 to $800. Take-home trays stay at $200 to $400 (not reconfirmed).
+3. Implant timeline: 3 to 9 months.
+4. Never write "free consultation" or "consulta gratuita".
+5. Emergency slots: "most business days" / "la mayoría de los días hábiles". Never "every day" or "daily".
+6. Reply time: "within one business day". Never "one hour".
+7. Never promise an exact cosmetic result, painless treatment, "today", or "no surprise bills".
+8. New patient visit: "a cleaning if your gums are healthy". Deep cleaning is not in the membership.
+9. Do not mention sedation for children.
+10. Price labels say 2027. The cost guides disclose that ranges are based on 2026 market data.
+11. Never write "board-certified" for sedation. Permit level still to be confirmed.
+12. Doctor names carry "General Dentist" / "Dentista General" after DDS, or after the first mention on the page. Do not edit patient reviews.
+13. Never write "specializes", "specialty" or "pediatric dentistry" about our own dentists. Use "focuses on".
+14. Pain medicine: publish package label limits only (ibuprofen 1,200 mg, Extra Strength Tylenol 3,000 mg in 24 hours). No higher doses on public pages.
+15. Header: full menu above 1100px, menu button at 1100px and below. Every "More" link must also be in the mobile drawer, in both languages.
+16. Doctor photos are square. Keep the box square at 1024px and below.
 
 ---
 

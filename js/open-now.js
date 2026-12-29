@@ -16,7 +16,7 @@
   var open = !!(h && h.open !== null && mins >= h.open && mins < h.close);
 
   var T = es ? {
-    openMsg: 'Abiertos ahora — llame y lo atendemos hoy',
+    openMsg: 'Abiertos ahora — llame para una cita',
     soonSuffix: ' (cerramos pronto — llame ya)',
     closedMsg: 'Cerrados en este momento — env\u00edenos su solicitud y le llamamos',
     call: 'Llamar (972) 852-2222',
