@@ -5,7 +5,7 @@
  * IMPORTANT: bump CACHE_VERSION on every release so old caches are purged.
  */
 
-const CACHE_VERSION = 'svd-v58'; /* v58 Jan 2027: owner-confirmed prices, timeline, consultations, slots (see BUILD_NOTES.md) */
+const CACHE_VERSION = 'svd-v59'; /* v59 Jan 2027: owner-confirmed prices, timeline, consultations, slots (see BUILD_NOTES.md) */
 const STATIC_CACHE  = CACHE_VERSION + '-static';
 const PAGE_CACHE    = CACHE_VERSION + '-pages';
 

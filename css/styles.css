@@ -4067,7 +4067,7 @@ textarea:focus-visible,
 .drawer-overlay { z-index: 9999; }
 .mobile-drawer { z-index: 10000; }
 /* Found on the GitHub copy with the real fonts (Dec 29 2026) */
-.nav-more-menu { width: max-content; min-width: 190px; }
+.nav-more-menu { width: max-content; min-width: 190px; max-width: none; }
 .nav-more-menu li a { white-space: nowrap; }
 .nav-more-btn { color: var(--gray); }
 .btn { white-space: normal; text-align: center; }
