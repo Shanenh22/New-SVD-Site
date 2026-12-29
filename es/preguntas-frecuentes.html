@@ -144,13 +144,13 @@
   </div>
   <div class="mb-status-ribbon" id="mb-status-ribbon" aria-live="polite" aria-label="Estado de apertura"></div>
 </nav>
-<div class="cookie-banner hidden" id="cookie-banner" role="region" aria-live="polite" aria-label="Consentimiento de cookies">
+<div class="cookie-banner hidden" id="cookie-banner" role="region" aria-label="Consentimiento de cookies">
   <div class="cookie-inner">
-    <p class="cookie-text" id="cookie-desc"><strong>Usamos cookies de análisis</strong> (Google Analytics 4) para entender el tráfico del sitio. No enviamos a Google sus respuestas ni resultados del verificador de síntomas. Bajo la ley de privacidad de Texas puede rechazar en cualquier momento. <a href="privacidad.html">Política de privacidad</a></p>
-    <div class="cookie-actions"><button class="cookie-btn-decline" id="cookie-decline">Rechazar</button><button class="cookie-btn-accept" id="cookie-accept">Aceptar análisis</button></div>
+    <p class="cookie-text" id="cookie-desc"><strong>¿Podemos usar cookies de análisis?</strong> Google Analytics nos ayuda a entender el tráfico del sitio. Se carga solo si usted acepta. No enviamos a Google sus respuestas ni resultados del verificador de síntomas. <a href="privacidad.html">Política de privacidad</a></p>
+    <div class="cookie-actions"><button class="cookie-btn-decline" id="cookie-decline">No, gracias</button><button class="cookie-btn-accept" id="cookie-accept">Aceptar análisis</button></div>
   </div>
 </div>
-<main id="main">
+<main id="main" tabindex="-1">
 
 <div class="page-hero"><h1>Preguntas Frecuentes</h1><p>Respuestas honestas y completas a todo lo que nos preguntan, organizadas por tema.</p></div>
 <nav class="breadcrumb" aria-label="Ruta"><a href="index.html">Inicio</a> <span aria-hidden="true">&rsaquo;</span> <span aria-current="page">Preguntas Frecuentes</span></nav>
@@ -160,13 +160,13 @@
   <span class="proof-strip-item"><svg class="svgi" aria-hidden="true" focusable="false"><use href="../images/icons-sprite.svg#i-shield-check"/></svg>Se aceptan la mayor&iacute;a de planes PPO</span>
 </div>
 <nav class="faq-mobile-jump" aria-label="Ir a una categoría" id="faq-mobile-jump">
-  <a href="#cat-general" class="faq-jump-btn active" data-target="cat-general">General</a>
-  <a href="#cat-insurance" class="faq-jump-btn" data-target="cat-insurance">Seguros</a>
-  <a href="#cat-appointments" class="faq-jump-btn" data-target="cat-appointments">Citas</a>
-  <a href="#cat-procedures" class="faq-jump-btn" data-target="cat-procedures">Procedimientos</a>
-  <a href="#cat-anxiety" class="faq-jump-btn" data-target="cat-anxiety">Ansiedad</a>
-  <a href="#cat-costs" class="faq-jump-btn" data-target="cat-costs">Costos</a>
-  <a href="#cat-postop" class="faq-jump-btn" data-target="cat-postop">Post-Op</a>
+  <button type="button" class="faq-jump-btn active" data-target="cat-general" aria-pressed="true">General</button>
+  <button type="button" class="faq-jump-btn" data-target="cat-insurance" aria-pressed="false">Seguros</button>
+  <button type="button" class="faq-jump-btn" data-target="cat-appointments" aria-pressed="false">Citas</button>
+  <button type="button" class="faq-jump-btn" data-target="cat-procedures" aria-pressed="false">Procedimientos</button>
+  <button type="button" class="faq-jump-btn" data-target="cat-anxiety" aria-pressed="false">Ansiedad</button>
+  <button type="button" class="faq-jump-btn" data-target="cat-costs" aria-pressed="false">Costos</button>
+  <button type="button" class="faq-jump-btn" data-target="cat-postop" aria-pressed="false">Post-Op</button>
 </nav>
 <section class="section" style="background:var(--white)">
   <div class="section-inner">
@@ -313,7 +313,7 @@ document.querySelectorAll('.faq-jump-btn').forEach(function(btn){
       t.classList.toggle('active',m); t.setAttribute('aria-pressed',m?'true':'false');
     });
     document.querySelectorAll('.faq-category').forEach(function(c){c.classList.toggle('active',c.id===target);});
-    document.querySelectorAll('.faq-jump-btn').forEach(function(b){b.classList.toggle('active',b.getAttribute('data-target')===target);});
+    document.querySelectorAll('.faq-jump-btn').forEach(function(b){b.classList.toggle('active',b.getAttribute('data-target')===target);b.setAttribute('aria-pressed',b.getAttribute('data-target')===target?'true':'false');});
     var panel=document.getElementById(target);
     if(panel){
       var navH=parseInt(getComputedStyle(document.documentElement).getPropertyValue('--nav-h'))||68;

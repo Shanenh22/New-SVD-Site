@@ -240,14 +240,14 @@
   padding: 9px 15px; border-radius: 999px; margin-bottom: 14px;
 }
 .sn-badge.is-critical { background: var(--coral); color: var(--white); }
-.sn-badge.is-moderate { background: var(--blue-pale); color: var(--blue); }
-.sn-badge.is-routine { background: var(--mint-pale); color: var(--mint-dk); }
+.sn-badge.is-moderate { background: var(--blue-pale); color: #00527F; }
+.sn-badge.is-routine { background: var(--mint-pale); color: #0F6E56; }
 .sn-result h3 { font-size: clamp(20px, 5vw, 24px); font-weight: 700; color: var(--navy); line-height: 1.28; letter-spacing: -.015em; margin-bottom: 14px; }
 
 /* recap chips */
 .sn-recap { display: flex; flex-wrap: wrap; gap: 7px; margin-bottom: 18px; }
 .sn-chip { font-size: 12.5px; font-weight: 600; color: var(--navy); background: var(--cloud); border-radius: 999px; padding: 6px 13px; }
-.sn-chip.is-flag { color: var(--coral); background: rgba(181,90,10,.08); }
+.sn-chip.is-flag { color: #944808; background: rgba(181,90,10,.08); }
 
 /* assessment blocks */
 .sn-block { border-top: 1px solid var(--border); padding: 18px 0 4px; }
@@ -399,35 +399,33 @@
 </style>
 <style>#standalone-sitebar[hidden]{display:none!important}</style>
 <script>
-/* On a phone, moving keyboard focus inside this embedded tool can make the next
-   tap outside it do nothing. After a touch, announce the new heading to screen
-   readers instead of focusing it. Keyboard and mouse still move focus. */
+/* Move focus to each new question so screen readers and keyboards follow it.
+   After a finger tap, let go of that focus again: on iPhones, focus held inside
+   an embedded tool can swallow the next tap outside it. */
 (function () {
-  var touch = false, live;
-  document.addEventListener('pointerdown', function (e) { touch = e.pointerType === 'touch'; window.svdUsed = true; }, true);
-  document.addEventListener('keydown', function () { touch = false; window.svdUsed = true; }, true);
-  /* Bring the new question into view, in the page that holds this tool too. */
+  var finger = false;
+  document.addEventListener('pointerdown', function (e) { finger = e.pointerType === 'touch'; window.svdUsed = true; }, true);
+  document.addEventListener('click', function (e) { window.svdUsed = true; if (!e.detail) finger = false; }, true);
+  document.addEventListener('keydown', function () { finger = false; window.svdUsed = true; }, true);
   function reveal(el) {
     try {
       var frame = window.frameElement, host = frame ? window.parent : window;
+      var calm = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
       var y = el.getBoundingClientRect().top + (frame ? frame.getBoundingClientRect().top : 0);
-      if (y < 76 || y > host.innerHeight - 260) host.scrollBy({ top: y - 110, behavior: 'smooth' });
+      if (y < 76 || y > host.innerHeight - 260) host.scrollBy({ top: y - 110, behavior: calm ? 'auto' : 'smooth' });
     } catch (e) {}
   }
   window.svdFocus = function (el) {
     if (!el) return;
+    var byFinger = finger;
     setTimeout(function () { reveal(el); }, 120);
-    if (!touch) { el.focus({ preventScroll: true }); return; }
-    if (document.activeElement && document.activeElement.blur) document.activeElement.blur();
-    if (!live) {
-      live = document.createElement('div'); live.setAttribute('role', 'status');
-      live.style.cssText = 'position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap';
-      document.body.appendChild(live);
-    }
-    live.textContent = ''; setTimeout(function () { live.textContent = el.textContent; }, 60);
+    el.setAttribute('tabindex', '-1');
+    el.focus({ preventScroll: true });
+    if (byFinger) setTimeout(function () { if (document.activeElement === el) el.blur(); }, 700);
   };
 })();
 </script>
+<style>.sn-cta:focus-visible,.sp-cta:focus-visible{outline:3px solid #fff;outline-offset:2px}@media (forced-colors:active){.sn-opt[aria-pressed="true"],.sn-scale-btn[aria-pressed="true"],.sp-opt[aria-pressed="true"]{outline:3px solid Highlight}}</style>
 </head>
 <body style="margin:0;background:transparent;">
 <noscript><p style="padding:20px;font-size:17px">This tool needs JavaScript. Please call <a href="tel:+19728522222">(972) 852-2222</a> or <a href="contact.html">send us a message</a>.</p></noscript>
@@ -480,14 +478,16 @@
     <p>Six quick questions, then a clear read on what's likely going on and how soon to be seen.</p>
   </div>
 
-  <div class="sn-progress-wrap" id="sn-progress" aria-hidden="true">
+  <div class="sn-progress-wrap" id="sn-progress">
     <div class="sn-progress-meta"><strong id="sn-step-label">Question 1 of 6</strong><span id="sn-step-name">Location</span></div>
     <div class="sn-track"><div class="sn-fill" id="sn-fill"></div></div>
   </div>
 
   <!-- STEP 0: PRE-SCREEN — critical flags -->
   <div class="sn-prescreen" data-step="0">
-    <p class="sn-prescreen-q">Before we start, are you experiencing any of these right now?</p>
+    <p style="font-size:14px;line-height:1.5;color:var(--navy);background:rgba(181,90,10,.08);border-left:3px solid #944808;padding:10px 12px;margin-bottom:14px">Go to an emergency room now for swelling that is spreading or reaches your eye or neck, a high fever, heavy bleeding, a face or jaw injury, or trouble breathing or swallowing. Call 911 for chest pain with jaw pain.</p>
+    <p style="font-size:13px;color:var(--gray);margin-bottom:14px">For adults. This is general information, not a diagnosis.</p>
+    <h3 class="sn-prescreen-q">Before we start, are you experiencing any of these right now?</h3>
     <p class="sn-prescreen-hint">These are signs we treat as same-day emergencies. Select all that apply.</p>
     <div class="sn-options" role="group" aria-label="Emergency signs — select all that apply">
       <button type="button" class="sn-opt sn-opt-flag" data-preflag="swelling" aria-pressed="false">
@@ -531,7 +531,7 @@
 
   <!-- STEP 1: LOCATION -->
   <div class="sn-step" data-step="1">
-    <p class="sn-q">Where is the discomfort?</p>
+    <h3 class="sn-q">Where is the discomfort?</h3>
     <p class="sn-hint">Tap the area of your mouth that's bothering you.</p>
 
     <div class="sn-mouth-wrap">
@@ -592,7 +592,7 @@
 
   <!-- STEP 2: SENSATION -->
   <div class="sn-step" data-step="2" hidden>
-    <p class="sn-q">What does it feel like?</p>
+    <h3 class="sn-q">What does it feel like?</h3>
     <p class="sn-hint">Select everything that applies, combinations help us narrow it down.</p>
     <div class="sn-options" role="group" aria-label="Sensations — select all that apply">
       <button type="button" class="sn-opt" data-sensation="cold" aria-pressed="false">
@@ -634,14 +634,14 @@
 
   <!-- STEP 3: SEVERITY -->
   <div class="sn-step" data-step="3" hidden>
-    <p class="sn-q">At its worst, how intense is it?</p>
+    <h3 class="sn-q">At its worst, how intense is it?</h3>
     <p class="sn-hint">1 is barely noticeable, 5 is hard to think about anything else.</p>
     <div class="sn-scale" role="group" aria-label="Severity — choose one">
-      <button type="button" class="sn-scale-btn" data-severity="1" aria-pressed="false" aria-label="1, barely noticeable"><span class="sn-scale-n">1</span><span class="sn-scale-l">Mild</span></button>
-      <button type="button" class="sn-scale-btn" data-severity="2" aria-pressed="false" aria-label="2, noticeable"><span class="sn-scale-n">2</span><span class="sn-scale-l">Low</span></button>
-      <button type="button" class="sn-scale-btn" data-severity="3" aria-pressed="false" aria-label="3, distracting"><span class="sn-scale-n">3</span><span class="sn-scale-l">Moderate</span></button>
-      <button type="button" class="sn-scale-btn" data-severity="4" aria-pressed="false" aria-label="4, hard to ignore"><span class="sn-scale-n">4</span><span class="sn-scale-l">High</span></button>
-      <button type="button" class="sn-scale-btn" data-severity="5" aria-pressed="false" aria-label="5, severe"><span class="sn-scale-n">5</span><span class="sn-scale-l">Severe</span></button>
+      <button type="button" class="sn-scale-btn" data-severity="1" aria-pressed="false" aria-label="1 Mild, barely noticeable"><span class="sn-scale-n">1</span> <span class="sn-scale-l">Mild</span></button>
+      <button type="button" class="sn-scale-btn" data-severity="2" aria-pressed="false" aria-label="2 Low, noticeable"><span class="sn-scale-n">2</span> <span class="sn-scale-l">Low</span></button>
+      <button type="button" class="sn-scale-btn" data-severity="3" aria-pressed="false" aria-label="3 Moderate, distracting"><span class="sn-scale-n">3</span> <span class="sn-scale-l">Moderate</span></button>
+      <button type="button" class="sn-scale-btn" data-severity="4" aria-pressed="false" aria-label="4 High, hard to ignore"><span class="sn-scale-n">4</span> <span class="sn-scale-l">High</span></button>
+      <button type="button" class="sn-scale-btn" data-severity="5" aria-pressed="false" aria-label="5 Severe"><span class="sn-scale-n">5</span> <span class="sn-scale-l">Severe</span></button>
     </div>
     <div class="sn-scale-labels" aria-hidden="true"><span>Barely noticeable</span><span>Can't ignore it</span></div>
     <div class="sn-nav">
@@ -652,7 +652,7 @@
 
   <!-- STEP 4: WARNING SIGNS -->
   <div class="sn-step" data-step="4" hidden>
-    <p class="sn-q">Any of these warning signs?</p>
+    <h3 class="sn-q">Any of these warning signs?</h3>
     <p class="sn-hint">These help rule infection in or out. Select all that apply.</p>
     <div class="sn-options" role="group" aria-label="Warning signs — select all that apply">
       <button type="button" class="sn-opt sn-opt-flag" data-flag="swelling" aria-pressed="false">
@@ -689,7 +689,7 @@
 
   <!-- STEP 5: DURATION -->
   <div class="sn-step" data-step="5" hidden>
-    <p class="sn-q">How long has this been going on?</p>
+    <h3 class="sn-q">How long has this been going on?</h3>
     <p class="sn-hint">Choose the closest match.</p>
     <div class="sn-options" role="group" aria-label="Duration — choose one">
       <button type="button" class="sn-opt" data-duration="sudden" aria-pressed="false">
@@ -716,7 +716,7 @@
 
   <!-- STEP 6: IMPACT -->
   <div class="sn-step" data-step="6" hidden>
-    <p class="sn-q">Is it affecting your daily life?</p>
+    <h3 class="sn-q">Is it affecting your daily life?</h3>
     <p class="sn-hint">Select all that apply, this sharpens the urgency.</p>
     <div class="sn-options" role="group" aria-label="Daily impact — select all that apply">
       <button type="button" class="sn-opt sn-opt-flag" data-impact="sleep" aria-pressed="false">
@@ -742,12 +742,12 @@
     </div>
     <div class="sn-nav">
       <button type="button" class="sn-btn sn-btn-ghost" data-back="6">Back</button>
-      <button type="button" class="sn-btn sn-btn-primary" data-next="6" disabled>See My Assessment</button>
+      <button type="button" class="sn-btn sn-btn-primary" data-next="6" disabled>See general guidance</button>
     </div>
   </div>
 
   <!-- RESULT -->
-  <div class="sn-result" data-step="result" hidden aria-live="polite">
+  <div class="sn-result" data-step="result" hidden>
     <span class="sn-badge" id="sn-badge"></span>
     <h3 id="sn-result-title"></h3>
     <div class="sn-recap" id="sn-recap" aria-label="Your reported symptoms"></div>
@@ -1188,10 +1188,10 @@
       ctaWrap.appendChild(a);
     });
 
-    if (preflags.has('swallowing')) {
+    if (preflags.has('swallowing') || (preflags.has('opening') && (preflags.has('swelling') || preflags.has('fever')))) {
       badge.innerHTML = ICONS.shield + '<span>Go to an emergency room now</span>';
-      $('#sn-result-title').textContent = 'Trouble swallowing or breathing can be a medical emergency';
-      fill($('#sn-assess-body'), ['Call 911 or go to the nearest emergency room now. Do not wait for a dental appointment. This can mean swelling is close to your airway.']);
+      $('#sn-result-title').textContent = 'Your answers can be signs of a medical emergency';
+      fill($('#sn-assess-body'), ['Call 911 or go to the nearest emergency room now. Do not wait for a dental appointment. These signs can mean swelling is close to your airway.']);
       fill($('#sn-visit-body'), ['Once the emergency is over, call us so we can treat the tooth that caused it.']);
       $('#sn-cta-head').textContent = 'Call 911 or go to an emergency room';
       $('#sn-cta-sub').textContent = 'Do not wait for a dental appointment.';

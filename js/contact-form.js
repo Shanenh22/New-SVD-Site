@@ -12,12 +12,12 @@
 
           function showErr(id, show) {
             var el    = document.getElementById(id + '-err');
-            var input = document.querySelector('[aria-describedby="' + id + '-err"]');
+            var input = document.getElementById(id);
             if (el) {
               el.style.display = show ? 'flex' : 'none';
               el.setAttribute('aria-live', 'assertive');
             }
-            if (input) { input.setAttribute('aria-invalid', show ? 'true' : 'false');
+            if (input) { input.setAttribute('aria-invalid', show ? 'true' : 'false'); if (show) input.setAttribute('aria-describedby', id + '-err'); else input.removeAttribute('aria-describedby');
               if (show) input.classList.add('form-field-error');
               else      input.classList.remove('form-field-error');
             }
@@ -62,7 +62,7 @@
             if (el) {
               el.textContent = msg || 'Something went wrong. Please call us at (972) 852-2222.';
               el.style.display = 'flex';
-              el.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+              el.scrollIntoView({ behavior: 'smooth', block: 'nearest' }); el.tabIndex = -1; el.focus({ preventScroll: true });
             }
           }
 

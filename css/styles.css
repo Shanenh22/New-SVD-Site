@@ -4079,3 +4079,22 @@ textarea:focus-visible,
   .btn-outline:hover { background: transparent; color: var(--blue); }
   .btn-outline-dark:hover { background: transparent; color: var(--navy); }
 }
+
+main:focus { outline: none; }
+/* ── Accessibility review, Dec 29 2026 ───────────────────────────────────── */
+html { scroll-padding-top: 84px; scroll-padding-bottom: 110px; }
+.btn:focus-visible, .nav-cta:focus-visible, .nav-links a.nav-cta:focus-visible, .drawer-quick-btn:focus-visible, .mb-btn:focus-visible, .faq-tab:focus-visible { outline: 3px solid #0E365A; outline-offset: 2px; box-shadow: 0 0 0 2px #fff, 0 0 0 7px #fff; }
+.faq-btn:focus-visible, .faq-item summary:focus-visible { outline: 3px solid #0E365A; outline-offset: -4px; }
+.svc-card:focus-within { outline: 3px solid #0E365A; outline-offset: 3px; }
+.cookie-banner { visibility: visible; }
+.cookie-banner.hidden { visibility: hidden; transition: transform .4s, visibility 0s .4s; }
+.lang-toast strong { color: #fff; }
+.lang-toast .lang-toast-x { min-width: 32px; min-height: 32px; }
+.svc-label { background: rgba(14,54,90,.88); padding: 3px 7px; border-radius: 4px; font-size: 11px; }
+.form-error-msg, .field-error { color: #944808 !important; }
+#contact-form input, #contact-form select, #contact-form textarea { border-color: #6B7F90 !important; }
+#contact-form .form-field-error { border-color: #944808 !important; }
+.proof-strip-item { flex-wrap: wrap; max-width: 100%; }
+.hero-d-proof { flex-wrap: wrap; }
+.hero-d-proof span { white-space: normal; }
+.faq-jump-btn { font-family: var(--sans); cursor: pointer; }

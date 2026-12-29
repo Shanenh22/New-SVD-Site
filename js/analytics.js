@@ -37,11 +37,10 @@
 
   // ── Set up dataLayer and consent defaults BEFORE loading GA4 script ───────
   // This is the correct GA4 Consent Mode v2 pattern.
-  // Visitors who opted out (or send Global Privacy Control) never load GA4.
-  // Before a visitor chooses, GA4 runs without analytics cookies.
   window.dataLayer = window.dataLayer || [];
   function gtag() { window.dataLayer.push(arguments); }
-  window.gtag = gtag;
+  /* Other page scripts call window.gtag('event', …): drop events before consent. */
+  window.gtag = function () { if (arguments[0] === 'event' && !gaStarted) return; window.dataLayer.push(arguments); };
 
   gtag('consent', 'default', {
     analytics_storage:  stored === 'granted' ? 'granted' : 'denied',
@@ -51,33 +50,20 @@
 
   // ── Load GA4 script (only if enabled and ID is set) ───────────────────────
   if (stored === 'denied') window['ga-disable-' + ID] = true;
-  if (A.ENABLE_GA && ID && stored !== 'denied') {
-    /* Queue config immediately (these buffer in dataLayer); defer the heavy
-       gtag.js download until the visitor interacts or the page has been idle
-       ~4s. Keeps ~159 KB of third-party JS out of the initial/LCP path
-       without losing analytics for real sessions. */
+  /* Nothing is requested from Google, and no event is queued, until the
+     visitor presses Accept (or accepted on an earlier visit). */
+  var gaStarted = false;
+  function startGA() {
+    if (gaStarted || !A.ENABLE_GA || !ID) return;
+    gaStarted = true;
     gtag('js', new Date());
-    gtag('config', ID, {
-      anonymize_ip:   true,
-      transport_type: 'beacon'
-    });
-    var gaLoaded = false;
-    function loadGA() {
-      if (gaLoaded || window['ga-disable-' + ID]) return; gaLoaded = true;
-      var s = document.createElement('script');
-      s.async = true;
-      s.src = 'https://www.googletagmanager.com/gtag/js?id=' + encodeURIComponent(ID);
-      document.head.appendChild(s);
-    }
-    var gaEvents = ['scroll', 'pointerdown', 'keydown', 'touchstart'];
-    function gaKick(e) {
-      if (e && e.target && e.target.closest && e.target.closest('#cookie-banner')) return;
-      loadGA();
-      gaEvents.forEach(function (n) { window.removeEventListener(n, gaKick); });
-    }
-    gaEvents.forEach(function (e) { window.addEventListener(e, gaKick, { passive: true }); });
-    setTimeout(loadGA, 4000);
+    gtag('config', ID, { anonymize_ip: true, transport_type: 'beacon' });
+    var s = document.createElement('script');
+    s.async = true;
+    s.src = 'https://www.googletagmanager.com/gtag/js?id=' + encodeURIComponent(ID);
+    document.head.appendChild(s);
   }
+  if (stored === 'granted') startGA();
 
   // ── Load Plausible (optional, privacy-friendly) ───────────────────────────
   if (A.ENABLE_PLAUSIBLE && A.DOMAIN) {
@@ -92,7 +78,7 @@
   // Automatically attaches service_category from <body data-page-category="…">
   // so every conversion/event can be segmented by the page the visitor was on.
   function ga(eventName, params) {
-    if (window.gtag && ID) {
+    if (gaStarted && window.gtag && ID) {
       params = params || {};
       try {
         var cat = document.body && document.body.dataset ? document.body.dataset.pageCategory : '';
@@ -116,6 +102,7 @@
       window.gtag('consent', 'update', { analytics_storage: 'granted' });
     }
     window['ga-disable-' + ID] = false;
+    startGA();
   }
 
   // ── Deny consent ──────────────────────────────────────────────────────────

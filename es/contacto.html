@@ -262,13 +262,13 @@
   </div>
   <div class="mb-status-ribbon" id="mb-status-ribbon" aria-live="polite" aria-label="Estado de apertura"></div>
 </nav>
-<div class="cookie-banner hidden" id="cookie-banner" role="region" aria-live="polite" aria-label="Consentimiento de cookies">
+<div class="cookie-banner hidden" id="cookie-banner" role="region" aria-label="Consentimiento de cookies">
   <div class="cookie-inner">
-    <p class="cookie-text" id="cookie-desc"><strong>Usamos cookies de análisis</strong> (Google Analytics 4) para entender el tráfico del sitio. No enviamos a Google sus respuestas ni resultados del verificador de síntomas. Bajo la ley de privacidad de Texas puede rechazar en cualquier momento. <a href="privacidad.html">Política de privacidad</a></p>
-    <div class="cookie-actions"><button class="cookie-btn-decline" id="cookie-decline">Rechazar</button><button class="cookie-btn-accept" id="cookie-accept">Aceptar análisis</button></div>
+    <p class="cookie-text" id="cookie-desc"><strong>¿Podemos usar cookies de análisis?</strong> Google Analytics nos ayuda a entender el tráfico del sitio. Se carga solo si usted acepta. No enviamos a Google sus respuestas ni resultados del verificador de síntomas. <a href="privacidad.html">Política de privacidad</a></p>
+    <div class="cookie-actions"><button class="cookie-btn-decline" id="cookie-decline">No, gracias</button><button class="cookie-btn-accept" id="cookie-accept">Aceptar análisis</button></div>
   </div>
 </div>
-<main id="main">
+<main id="main" tabindex="-1">
 <div class="page-hero">
   <h1>Contáctenos</h1>
   <p>Se habla español &nbsp;·&nbsp; Normalmente confirmamos dentro de un día hábil</p>
@@ -299,14 +299,14 @@
           <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px">
             <div>
               <label for="fname" style="display:block;font-size:14px;font-weight:600;color:var(--navy);margin-bottom:5px">Nombre <span style="color:var(--coral-dk)" aria-hidden="true">*</span></label>
-              <input type="text" id="fname" name="first_name" required autocomplete="given-name" aria-describedby="fname-err" style="width:100%;padding:10px 14px;border:1.5px solid var(--border-mid);border-radius:var(--r);font-size:16px;font-family:var(--sans);color:var(--ink)"/>
+              <input type="text" id="fname" name="first_name" required autocomplete="given-name" style="width:100%;padding:10px 14px;border:1.5px solid var(--border-mid);border-radius:var(--r);font-size:16px;font-family:var(--sans);color:var(--ink)"/>
               <div id="fname-err" class="form-error-msg" role="alert" aria-live="polite" style="display:none">
                 <svg class="svgi" aria-hidden="true" focusable="false"><use href="../images/icons-sprite.svg#i-alert-circle"/></svg> El nombre es obligatorio
               </div>
             </div>
             <div>
               <label for="lname" style="display:block;font-size:14px;font-weight:600;color:var(--navy);margin-bottom:5px">Apellido <span style="color:var(--coral-dk)" aria-hidden="true">*</span></label>
-              <input type="text" id="lname" name="last_name" required autocomplete="family-name" aria-describedby="lname-err" style="width:100%;padding:10px 14px;border:1.5px solid var(--border-mid);border-radius:var(--r);font-size:16px;font-family:var(--sans);color:var(--ink)"/>
+              <input type="text" id="lname" name="last_name" required autocomplete="family-name" style="width:100%;padding:10px 14px;border:1.5px solid var(--border-mid);border-radius:var(--r);font-size:16px;font-family:var(--sans);color:var(--ink)"/>
               <div id="lname-err" class="form-error-msg" role="alert" aria-live="polite" style="display:none">
                 <svg class="svgi" aria-hidden="true" focusable="false"><use href="../images/icons-sprite.svg#i-alert-circle"/></svg> El apellido es obligatorio
               </div>
@@ -315,7 +315,7 @@
 
           <div>
             <label for="phone" style="display:block;font-size:14px;font-weight:600;color:var(--navy);margin-bottom:5px">Teléfono <span style="color:var(--coral-dk)" aria-hidden="true">*</span></label>
-            <input type="tel" id="phone" name="phone" required autocomplete="tel" aria-describedby="phone-err" style="width:100%;padding:10px 14px;border:1.5px solid var(--border-mid);border-radius:var(--r);font-size:16px;font-family:var(--sans);color:var(--ink)"/>
+            <input type="tel" id="phone" name="phone" required autocomplete="tel" style="width:100%;padding:10px 14px;border:1.5px solid var(--border-mid);border-radius:var(--r);font-size:16px;font-family:var(--sans);color:var(--ink)"/>
             <div id="phone-err" class="form-error-msg" role="alert" aria-live="polite" style="display:none">
               <svg class="svgi" aria-hidden="true" focusable="false"><use href="../images/icons-sprite.svg#i-alert-circle"/></svg> Se requiere un número de teléfono válido (10 dígitos)
             </div>
@@ -323,7 +323,7 @@
 
           <div>
             <label for="email" style="display:block;font-size:14px;font-weight:600;color:var(--navy);margin-bottom:5px">Correo electrónico <span style="color:var(--coral-dk)" aria-hidden="true">*</span></label>
-            <input type="email" id="email" name="email" required autocomplete="email" aria-describedby="email-err" style="width:100%;padding:10px 14px;border:1.5px solid var(--border-mid);border-radius:var(--r);font-size:16px;font-family:var(--sans);color:var(--ink)"/>
+            <input type="email" id="email" name="email" required autocomplete="email" style="width:100%;padding:10px 14px;border:1.5px solid var(--border-mid);border-radius:var(--r);font-size:16px;font-family:var(--sans);color:var(--ink)"/>
             <div id="email-err" class="form-error-msg" role="alert" aria-live="polite" style="display:none">
               <svg class="svgi" aria-hidden="true" focusable="false"><use href="../images/icons-sprite.svg#i-alert-circle"/></svg> Se requiere una dirección de correo válida
             </div>
@@ -331,7 +331,7 @@
 
           <div>
             <label for="service" style="display:block;font-size:14px;font-weight:600;color:var(--navy);margin-bottom:5px">¿Cómo podemos ayudarle? <span style="color:var(--coral-dk)" aria-hidden="true">*</span></label>
-            <select id="service" name="service" required aria-describedby="service-err" style="width:100%;padding:10px 14px;border:1.5px solid var(--border-mid);border-radius:var(--r);font-size:16px;font-family:var(--sans);color:var(--ink);background:var(--white)">
+            <select id="service" name="service" required style="width:100%;padding:10px 14px;border:1.5px solid var(--border-mid);border-radius:var(--r);font-size:16px;font-family:var(--sans);color:var(--ink);background:var(--white)">
               <option value="">Seleccione...</option>
               <option value="emergency">Emergencia dental, necesito ayuda hoy</option>
               <option value="new-patient">Nuevo paciente, limpieza y examen</option>
@@ -376,7 +376,7 @@
             </select>
           </div>
 
-          <div class="phi-warning" role="alert">
+          <div class="phi-warning" role="note">
             <svg class="svgi" aria-hidden="true" focusable="false"><use href="../images/icons-sprite.svg#i-shield-exclamation"/></svg>
             <div>
               <strong>Aviso de privacidad:</strong> No incluya detalles m&eacute;dicos sensibles, diagn&oacute;sticos ni historial de tratamiento en este formulario. Este formulario es solo para solicitudes de cita. Para dolor urgente o una emergencia dental, llame al <a href="tel:+19728522222">(972) 852-2222</a>.

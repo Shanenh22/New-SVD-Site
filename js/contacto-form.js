@@ -32,9 +32,9 @@
 
   function showErr(id, show) {
     var el    = document.getElementById(id + '-err');
-    var input = document.querySelector('[aria-describedby="' + id + '-err"]');
+    var input = document.getElementById(id);
     if (el) { el.style.display = show ? 'flex' : 'none'; el.setAttribute('aria-live', 'assertive'); }
-    if (input) { input.setAttribute('aria-invalid', show ? 'true' : 'false'); show ? input.classList.add('form-field-error') : input.classList.remove('form-field-error'); }
+    if (input) { input.setAttribute('aria-invalid', show ? 'true' : 'false'); if (show) input.setAttribute('aria-describedby', id + '-err'); else input.removeAttribute('aria-describedby'); show ? input.classList.add('form-field-error') : input.classList.remove('form-field-error'); }
   }
 
   function validateEmail(v) { return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v.trim()); }
@@ -68,7 +68,7 @@
     if (el) {
       el.querySelector('span').textContent = msg || 'Algo salió mal. Por favor llámenos al (972) 852-2222.';
       el.style.display = 'flex';
-      el.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+      el.scrollIntoView({ behavior: 'smooth', block: 'nearest' }); el.tabIndex = -1; el.focus({ preventScroll: true });
     }
   }
 

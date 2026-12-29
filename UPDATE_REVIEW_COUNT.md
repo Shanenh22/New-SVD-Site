@@ -28,7 +28,8 @@ homepage stats, the reviews pages in both languages — reads from **one file**:
 ```
 python3 build.py
 # if clean:
-aws s3 sync . s3://YOUR-BUCKET --delete --exclude ".git/*"
+# use the full upload command in deploy-config/AWS_DEPLOY_JAN_2027.md, step 1
+# (a shorter one would publish internal notes)
 ```
 
 That's it. Every page updates automatically — the numbers in the HTML are

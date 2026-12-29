@@ -173,7 +173,7 @@ html, body { margin: 0; padding: 0; background: transparent; }
   display: inline-flex; align-items: center; gap: 8px;
   font-size: 12px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase;
   padding: 9px 15px; border-radius: 999px; margin-bottom: 14px;
-  background: var(--mint-pale); color: var(--mint-dk);
+  background: var(--mint-pale); color: #0F6E56;
 }
 .sp-result h3 { font-size: clamp(20px, 5vw, 24px); font-weight: 700; color: var(--navy); line-height: 1.28; letter-spacing: -.015em; margin-bottom: 14px; }
 
@@ -272,7 +272,7 @@ html, body { margin: 0; padding: 0; background: transparent; }
 .sp-email-row { display: flex; gap: 9px; }
 .sp-email-input {
   flex: 1; min-width: 0; min-height: 48px; padding: 0 14px;
-  border: 1.5px solid var(--border-mid); border-radius: var(--r);
+  border: 1.5px solid #6B7F90; border-radius: var(--r);
   font: 400 16px var(--sans); color: var(--ink); background: var(--white);
 }
 .sp-email-input:focus-visible { outline: 3px solid var(--blue); outline-offset: 1px; border-color: var(--blue); }
@@ -286,7 +286,7 @@ html, body { margin: 0; padding: 0; background: transparent; }
 .sp-email-btn:focus-visible { outline: 3px solid var(--blue); outline-offset: 2px; }
 .sp-email-msg { font-size: 13px; line-height: 1.5; margin-top: 9px; }
 .sp-email-msg.is-ok { color: #1d6b5f; font-weight: 600; }
-.sp-email-msg.is-err { color: var(--coral); font-weight: 600; }
+.sp-email-msg.is-err { color: #944808; font-weight: 600; }
 .sp-email-msg[hidden] { display: none; }
 @media (max-width: 560px) {
   .sp-email-row { flex-direction: column; }
@@ -320,35 +320,33 @@ html, body { margin: 0; padding: 0; background: transparent; }
 </style>
 <style>#standalone-sitebar[hidden]{display:none!important}</style>
 <script>
-/* On a phone, moving keyboard focus inside this embedded tool can make the next
-   tap outside it do nothing. After a touch, announce the new heading to screen
-   readers instead of focusing it. Keyboard and mouse still move focus. */
+/* Move focus to each new question so screen readers and keyboards follow it.
+   After a finger tap, let go of that focus again: on iPhones, focus held inside
+   an embedded tool can swallow the next tap outside it. */
 (function () {
-  var touch = false, live;
-  document.addEventListener('pointerdown', function (e) { touch = e.pointerType === 'touch'; }, true);
-  document.addEventListener('keydown', function () { touch = false; }, true);
-  /* Bring the new question into view, in the page that holds this tool too. */
+  var finger = false;
+  document.addEventListener('pointerdown', function (e) { finger = e.pointerType === 'touch'; window.svdUsed = true; }, true);
+  document.addEventListener('click', function (e) { window.svdUsed = true; if (!e.detail) finger = false; }, true);
+  document.addEventListener('keydown', function () { finger = false; window.svdUsed = true; }, true);
   function reveal(el) {
     try {
       var frame = window.frameElement, host = frame ? window.parent : window;
+      var calm = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
       var y = el.getBoundingClientRect().top + (frame ? frame.getBoundingClientRect().top : 0);
-      if (y < 76 || y > host.innerHeight - 260) host.scrollBy({ top: y - 110, behavior: 'smooth' });
+      if (y < 76 || y > host.innerHeight - 260) host.scrollBy({ top: y - 110, behavior: calm ? 'auto' : 'smooth' });
     } catch (e) {}
   }
   window.svdFocus = function (el) {
     if (!el) return;
+    var byFinger = finger;
     setTimeout(function () { reveal(el); }, 120);
-    if (!touch) { el.focus({ preventScroll: true }); return; }
-    if (document.activeElement && document.activeElement.blur) document.activeElement.blur();
-    if (!live) {
-      live = document.createElement('div'); live.setAttribute('role', 'status');
-      live.style.cssText = 'position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap';
-      document.body.appendChild(live);
-    }
-    live.textContent = ''; setTimeout(function () { live.textContent = el.textContent; }, 60);
+    el.setAttribute('tabindex', '-1');
+    el.focus({ preventScroll: true });
+    if (byFinger) setTimeout(function () { if (document.activeElement === el) el.blur(); }, 700);
   };
 })();
 </script>
+<style>.sn-cta:focus-visible,.sp-cta:focus-visible{outline:3px solid #fff;outline-offset:2px}@media (forced-colors:active){.sn-opt[aria-pressed="true"],.sn-scale-btn[aria-pressed="true"],.sp-opt[aria-pressed="true"]{outline:3px solid Highlight}}</style>
 </head>
 <body>
 <noscript><p style="padding:20px;font-size:17px">Esta herramienta necesita JavaScript. Llame al <a href="tel:+19728522222">(972) 852-2222</a> o <a href="contacto.html">envíenos un mensaje</a>.</p></noscript>
@@ -382,21 +380,21 @@ html, body { margin: 0; padding: 0; background: transparent; }
     <p id="sp-sub"></p>
   </div>
 
-  <div class="sp-progress-wrap" id="sp-progress" hidden aria-hidden="true">
+  <div class="sp-progress-wrap" id="sp-progress" hidden>
     <div class="sp-progress-meta"><strong id="sp-step-label"></strong><span id="sp-step-name"></span></div>
     <div class="sp-track"><div class="sp-fill" id="sp-fill"></div></div>
   </div>
 
   <!-- pre-screen -->
   <div class="sp-prescreen" id="sp-prescreen">
-    <p class="sp-q" id="sp-pre-q"></p>
+    <h3 class="sp-q" id="sp-pre-q"></h3>
     <p class="sp-hint" id="sp-pre-sub"></p>
-    <div class="sp-options" id="sp-pre-opts"></div>
+    <div class="sp-options" id="sp-pre-opts" role="group" aria-labelledby="sp-pre-q"></div>
   </div>
 
   <!-- pain redirect -->
   <div class="sp-redirect" id="sp-redirect" hidden>
-    <p class="sp-q" id="sp-redir-title"></p>
+    <h3 class="sp-q" id="sp-redir-title"></h3>
     <p id="sp-redir-body"></p>
     <a class="sp-btn sp-btn-primary" id="sp-redir-cta" target="_top" href="symptom-navigator.html"></a>
     <div class="sp-nav">
@@ -406,16 +404,16 @@ html, body { margin: 0; padding: 0; background: transparent; }
 
   <!-- question card -->
   <div class="sp-step" id="sp-qcard" hidden>
-    <p class="sp-q" id="sp-q-text"></p>
+    <h3 class="sp-q" id="sp-q-text"></h3>
     <p class="sp-hint" id="sp-q-sub"></p>
-    <div class="sp-options" id="sp-opts" role="group"></div>
+    <div class="sp-options" id="sp-opts" role="group" aria-labelledby="sp-q-text"></div>
     <div class="sp-nav">
       <button type="button" class="sp-btn sp-btn-ghost" id="sp-back"></button>
     </div>
   </div>
 
   <!-- result -->
-  <div class="sp-result" id="sp-result" hidden aria-live="polite">
+  <div class="sp-result" id="sp-result" hidden>
     <span class="sp-badge" id="sp-badge"></span>
     <h3 id="sp-result-title"></h3>
     <div class="sp-recap" id="sp-recap"></div>
@@ -453,7 +451,7 @@ html, body { margin: 0; padding: 0; background: transparent; }
       <p class="sp-email-h" id="sp-email-h"></p>
       <p class="sp-email-sub" id="sp-email-sub"></p>
       <div class="sp-email-row">
-        <input type="email" class="sp-email-input" id="sp-email-input" aria-labelledby="sp-email-h" autocomplete="email" inputmode="email"/>
+        <input type="email" class="sp-email-input" id="sp-email-input" aria-labelledby="sp-email-h" aria-describedby="sp-email-msg" autocomplete="email" inputmode="email"/>
         <button type="button" class="sp-email-btn" id="sp-email-btn"></button>
       </div>
       <p class="sp-email-msg" id="sp-email-msg" role="status" hidden></p>
@@ -831,7 +829,7 @@ html, body { margin: 0; padding: 0; background: transparent; }
     el.redirect.hidden = true;
     el.prescreen.hidden = false;
     el.prescreen.querySelectorAll('.sp-opt').forEach(function (b) { b.setAttribute('aria-pressed', 'false'); });
-    reportHeight();
+    reportHeight(); focusOn('sp-pre-q');
   });
   $('sp-redir-cta').addEventListener('click', function () { track('navigator-crosslink', 'planner'); });
 
@@ -873,8 +871,8 @@ html, body { margin: 0; padding: 0; background: transparent; }
       step = -1; el.qcard.hidden = true; el.progress.hidden = true;
       el.prescreen.hidden = false;
       el.prescreen.querySelectorAll('.sp-opt').forEach(function (b) { b.setAttribute('aria-pressed', 'false'); });
-      reportHeight();
-    } else { step--; render(); }
+      reportHeight(); focusOn('sp-pre-q');
+    } else { step--; render(); focusOn('sp-q-text'); }
   });
 
   /* ── result ──────────────────────────────────────────────────────── */
@@ -957,7 +955,7 @@ html, body { margin: 0; padding: 0; background: transparent; }
   /* ── email capture (optional) ────────────────────────────── */
   var EMAIL = {
     head: '¿Quiere este plan por escrito?',
-    sub: 'Ingrese su correo y nuestro equipo le enviará su plan y opciones para el siguiente paso. Un solo correo, sin spam.',
+    sub: 'Escriba su correo y nuestro equipo le enviar\u00e1 su plan. Su correo y sus respuestas se env\u00edan a nuestro consultorio.',
     placeholder: 'usted@correo.com',
     btn: 'Enviar mi plan',
     sending: 'Enviando…',
@@ -976,8 +974,9 @@ html, body { margin: 0; padding: 0; background: transparent; }
     var val = (input.value || '').trim();
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(val)) {
       msg.textContent = EMAIL.invalid; msg.className = 'sp-email-msg is-err'; msg.hidden = false;
-      input.focus(); reportHeight(); return;
+      input.setAttribute('aria-invalid', 'true'); input.focus(); reportHeight(); return;
     }
+    input.removeAttribute('aria-invalid');
     btn.disabled = true; btn.textContent = EMAIL.sending; msg.hidden = true;
     var r = C.results[resultKey] || {};
     var recap = keys.map(function (k) { return answers[k] ? (C.recapLabels[answers[k]] || answers[k]) : null; })

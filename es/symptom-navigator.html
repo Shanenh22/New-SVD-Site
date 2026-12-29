@@ -241,14 +241,14 @@
   padding: 9px 15px; border-radius: 999px; margin-bottom: 14px;
 }
 .sn-badge.is-critical { background: var(--coral); color: var(--white); }
-.sn-badge.is-moderate { background: var(--blue-pale); color: var(--blue); }
-.sn-badge.is-routine { background: var(--mint-pale); color: var(--mint-dk); }
+.sn-badge.is-moderate { background: var(--blue-pale); color: #00527F; }
+.sn-badge.is-routine { background: var(--mint-pale); color: #0F6E56; }
 .sn-result h3 { font-size: clamp(20px, 5vw, 24px); font-weight: 700; color: var(--navy); line-height: 1.28; letter-spacing: -.015em; margin-bottom: 14px; }
 
 /* recap chips */
 .sn-recap { display: flex; flex-wrap: wrap; gap: 7px; margin-bottom: 18px; }
 .sn-chip { font-size: 12.5px; font-weight: 600; color: var(--navy); background: var(--cloud); border-radius: 999px; padding: 6px 13px; }
-.sn-chip.is-flag { color: var(--coral); background: rgba(181,90,10,.08); }
+.sn-chip.is-flag { color: #944808; background: rgba(181,90,10,.08); }
 
 /* assessment blocks */
 .sn-block { border-top: 1px solid var(--border); padding: 18px 0 4px; }
@@ -396,35 +396,33 @@
 </style>
 <style>#standalone-sitebar[hidden]{display:none!important}</style>
 <script>
-/* On a phone, moving keyboard focus inside this embedded tool can make the next
-   tap outside it do nothing. After a touch, announce the new heading to screen
-   readers instead of focusing it. Keyboard and mouse still move focus. */
+/* Move focus to each new question so screen readers and keyboards follow it.
+   After a finger tap, let go of that focus again: on iPhones, focus held inside
+   an embedded tool can swallow the next tap outside it. */
 (function () {
-  var touch = false, live;
-  document.addEventListener('pointerdown', function (e) { touch = e.pointerType === 'touch'; window.svdUsed = true; }, true);
-  document.addEventListener('keydown', function () { touch = false; window.svdUsed = true; }, true);
-  /* Bring the new question into view, in the page that holds this tool too. */
+  var finger = false;
+  document.addEventListener('pointerdown', function (e) { finger = e.pointerType === 'touch'; window.svdUsed = true; }, true);
+  document.addEventListener('click', function (e) { window.svdUsed = true; if (!e.detail) finger = false; }, true);
+  document.addEventListener('keydown', function () { finger = false; window.svdUsed = true; }, true);
   function reveal(el) {
     try {
       var frame = window.frameElement, host = frame ? window.parent : window;
+      var calm = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
       var y = el.getBoundingClientRect().top + (frame ? frame.getBoundingClientRect().top : 0);
-      if (y < 76 || y > host.innerHeight - 260) host.scrollBy({ top: y - 110, behavior: 'smooth' });
+      if (y < 76 || y > host.innerHeight - 260) host.scrollBy({ top: y - 110, behavior: calm ? 'auto' : 'smooth' });
     } catch (e) {}
   }
   window.svdFocus = function (el) {
     if (!el) return;
+    var byFinger = finger;
     setTimeout(function () { reveal(el); }, 120);
-    if (!touch) { el.focus({ preventScroll: true }); return; }
-    if (document.activeElement && document.activeElement.blur) document.activeElement.blur();
-    if (!live) {
-      live = document.createElement('div'); live.setAttribute('role', 'status');
-      live.style.cssText = 'position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap';
-      document.body.appendChild(live);
-    }
-    live.textContent = ''; setTimeout(function () { live.textContent = el.textContent; }, 60);
+    el.setAttribute('tabindex', '-1');
+    el.focus({ preventScroll: true });
+    if (byFinger) setTimeout(function () { if (document.activeElement === el) el.blur(); }, 700);
   };
 })();
 </script>
+<style>.sn-cta:focus-visible,.sp-cta:focus-visible{outline:3px solid #fff;outline-offset:2px}@media (forced-colors:active){.sn-opt[aria-pressed="true"],.sn-scale-btn[aria-pressed="true"],.sp-opt[aria-pressed="true"]{outline:3px solid Highlight}}</style>
 </head>
 <body style="margin:0;background:transparent;">
 <noscript><p style="padding:20px;font-size:17px">Esta herramienta necesita JavaScript. Llame al <a href="tel:+19728522222">(972) 852-2222</a> o <a href="contacto.html">envíenos un mensaje</a>.</p></noscript>
@@ -477,14 +475,16 @@
     <p>Seis preguntas rápidas y una lectura clara de lo que probablemente ocurre y qué tan pronto debe atenderse.</p>
   </div>
 
-  <div class="sn-progress-wrap" id="sn-progress" aria-hidden="true">
+  <div class="sn-progress-wrap" id="sn-progress">
     <div class="sn-progress-meta"><strong id="sn-step-label">Pregunta 1 de 6</strong><span id="sn-step-name">Ubicación</span></div>
     <div class="sn-track"><div class="sn-fill" id="sn-fill"></div></div>
   </div>
 
   <!-- PASO 0: PRE-PANTALLA — señales críticas -->
   <div class="sn-prescreen" data-step="0">
-    <p class="sn-prescreen-q">Antes de comenzar, ¿está experimentando alguno de estos síntomas ahora?</p>
+    <p style="font-size:14px;line-height:1.5;color:var(--navy);background:rgba(181,90,10,.08);border-left:3px solid #944808;padding:10px 12px;margin-bottom:14px">Vaya a una sala de emergencias ahora si la hinchazón se extiende o llega al ojo o al cuello, o si tiene fiebre alta, sangrado abundante, una lesión en la cara o la mandíbula, o dificultad para respirar o tragar. Llame al 911 si tiene dolor en el pecho junto con dolor de mandíbula.</p>
+    <p style="font-size:13px;color:var(--gray);margin-bottom:14px">Para adultos. Es información general, no un diagnóstico.</p>
+    <h3 class="sn-prescreen-q">Antes de comenzar, ¿está experimentando alguno de estos síntomas ahora?</h3>
     <p class="sn-prescreen-hint">Estas son señales que tratamos como emergencias del mismo día. Seleccione todas las que apliquen.</p>
     <div class="sn-options" role="group" aria-label="Señales de emergencia — seleccione todas las que apliquen">
       <button type="button" class="sn-opt sn-opt-flag" data-preflag="swelling" aria-pressed="false">
@@ -528,7 +528,7 @@
 
   <!-- PASO 1: UBICACIÓN -->
   <div class="sn-step" data-step="1">
-    <p class="sn-q">¿Dónde está la molestia?</p>
+    <h3 class="sn-q">¿Dónde está la molestia?</h3>
     <p class="sn-hint">Toque la zona de su boca que le molesta.</p>
 
     <div class="sn-mouth-wrap">
@@ -551,7 +551,7 @@
         <path d="M148 120c0-7 5-11 12-11s12 4 12 11c0 4-2 7-4 8l-1.5 17h-3l-1-11h-5l-1 11h-3l-1.5-17c-2-1-4-4-4-8Z" fill="none" stroke="#5BBFB0" stroke-width="2.2" stroke-linejoin="round"/>
         <path d="M153 134c2 2.4 5 2.4 7 0" fill="none" stroke="#5BBFB0" stroke-width="2" stroke-linecap="round"/>
       </g>
-      <g class="sn-zone seg seg-upper" data-zone="front" role="button" tabindex="0" aria-pressed="false" aria-label="Arriba al frente">
+      <g class="sn-zone seg seg-upper" data-zone="front" role="button" tabindex="0" aria-pressed="false" aria-label="Arriba Frente">
         <path d="M 119.2 12.7 A 128 128 0 0 1 200.8 12.7 Q 211.0 16.6 206.7 26.7 L 191.5 61.6 Q 187.1 71.6 176.7 68.1 A 68 68 0 0 0 143.3 68.1 Q 132.9 71.6 128.5 61.6 L 113.3 26.7 Q 109.0 16.6 119.2 12.7 Z"/>
         <text x="160.0" y="31.0" text-anchor="middle">Arriba</text><text x="160.0" y="46.0" text-anchor="middle">Frente</text>
       </g>
@@ -563,7 +563,7 @@
         <path d="M 285.5 159.4 A 128 128 0 0 1 244.7 230.0 Q 236.1 236.9 229.6 228.1 L 207.0 197.5 Q 200.4 188.7 208.7 181.4 A 68 68 0 0 0 225.4 152.5 Q 227.6 141.7 238.5 142.9 L 276.2 147.2 Q 287.2 148.5 285.5 159.4 Z"/>
         <text x="244.9" y="178.0" text-anchor="middle">Abajo</text><text x="244.9" y="193.0" text-anchor="middle">Izquierda</text>
       </g>
-      <g class="sn-zone seg seg-lower" data-zone="lower-front" role="button" tabindex="0" aria-pressed="false" aria-label="Abajo al frente">
+      <g class="sn-zone seg seg-lower" data-zone="lower-front" role="button" tabindex="0" aria-pressed="false" aria-label="Abajo Frente">
         <path d="M 200.8 255.3 A 128 128 0 0 1 119.2 255.3 Q 109.0 251.4 113.3 241.3 L 128.5 206.4 Q 132.9 196.4 143.3 199.9 A 68 68 0 0 0 176.7 199.9 Q 187.1 196.4 191.5 206.4 L 206.7 241.3 Q 211.0 251.4 200.8 255.3 Z"/>
         <text x="160.0" y="227.0" text-anchor="middle">Abajo</text><text x="160.0" y="242.0" text-anchor="middle">Frente</text>
       </g>
@@ -589,7 +589,7 @@
 
   <!-- STEP 2: SENSATION -->
   <div class="sn-step" data-step="2" hidden>
-    <p class="sn-q">¿Qué siente?</p>
+    <h3 class="sn-q">¿Qué siente?</h3>
     <p class="sn-hint">Seleccione todo lo que corresponda, las combinaciones ayudan a precisar.</p>
     <div class="sn-options" role="group" aria-label="Sensaciones — seleccione todo lo que corresponda">
       <button type="button" class="sn-opt" data-sensation="cold" aria-pressed="false">
@@ -631,14 +631,14 @@
 
   <!-- STEP 3: SEVERITY -->
   <div class="sn-step" data-step="3" hidden>
-    <p class="sn-q">En su peor momento, ¿qué tan intenso es?</p>
+    <h3 class="sn-q">En su peor momento, ¿qué tan intenso es?</h3>
     <p class="sn-hint">1 es apenas perceptible, 5 es difícil pensar en otra cosa.</p>
     <div class="sn-scale" role="group" aria-label="Intensidad — elija una">
-      <button type="button" class="sn-scale-btn" data-severity="1" aria-pressed="false" aria-label="1, apenas perceptible"><span class="sn-scale-n">1</span><span class="sn-scale-l">Leve</span></button>
-      <button type="button" class="sn-scale-btn" data-severity="2" aria-pressed="false" aria-label="2, perceptible"><span class="sn-scale-n">2</span><span class="sn-scale-l">Bajo</span></button>
-      <button type="button" class="sn-scale-btn" data-severity="3" aria-pressed="false" aria-label="3, molesto"><span class="sn-scale-n">3</span><span class="sn-scale-l">Medio</span></button>
-      <button type="button" class="sn-scale-btn" data-severity="4" aria-pressed="false" aria-label="4, difícil de ignorar"><span class="sn-scale-n">4</span><span class="sn-scale-l">Alto</span></button>
-      <button type="button" class="sn-scale-btn" data-severity="5" aria-pressed="false" aria-label="5, intenso"><span class="sn-scale-n">5</span><span class="sn-scale-l">Intenso</span></button>
+      <button type="button" class="sn-scale-btn" data-severity="1" aria-pressed="false" aria-label="1 Leve, apenas perceptible"><span class="sn-scale-n">1</span> <span class="sn-scale-l">Leve</span></button>
+      <button type="button" class="sn-scale-btn" data-severity="2" aria-pressed="false" aria-label="2 Bajo, perceptible"><span class="sn-scale-n">2</span> <span class="sn-scale-l">Bajo</span></button>
+      <button type="button" class="sn-scale-btn" data-severity="3" aria-pressed="false" aria-label="3 Medio, molesto"><span class="sn-scale-n">3</span> <span class="sn-scale-l">Medio</span></button>
+      <button type="button" class="sn-scale-btn" data-severity="4" aria-pressed="false" aria-label="4 Alto, difícil de ignorar"><span class="sn-scale-n">4</span> <span class="sn-scale-l">Alto</span></button>
+      <button type="button" class="sn-scale-btn" data-severity="5" aria-pressed="false" aria-label="5 Intenso"><span class="sn-scale-n">5</span> <span class="sn-scale-l">Intenso</span></button>
     </div>
     <div class="sn-scale-labels" aria-hidden="true"><span>Apenas perceptible</span><span>Imposible ignorarlo</span></div>
     <div class="sn-nav">
@@ -649,7 +649,7 @@
 
   <!-- STEP 4: WARNING SIGNS -->
   <div class="sn-step" data-step="4" hidden>
-    <p class="sn-q">¿Alguna de estas señales de alarma?</p>
+    <h3 class="sn-q">¿Alguna de estas señales de alarma?</h3>
     <p class="sn-hint">Ayudan a descartar o confirmar una infección. Seleccione todo lo que corresponda.</p>
     <div class="sn-options" role="group" aria-label="Señales de alarma — seleccione todo lo que corresponda">
       <button type="button" class="sn-opt sn-opt-flag" data-flag="swelling" aria-pressed="false">
@@ -686,7 +686,7 @@
 
   <!-- STEP 5: DURATION -->
   <div class="sn-step" data-step="5" hidden>
-    <p class="sn-q">¿Desde hace cuánto ocurre?</p>
+    <h3 class="sn-q">¿Desde hace cuánto ocurre?</h3>
     <p class="sn-hint">Elija la opción más cercana.</p>
     <div class="sn-options" role="group" aria-label="Duración — elija una">
       <button type="button" class="sn-opt" data-duration="sudden" aria-pressed="false">
@@ -713,7 +713,7 @@
 
   <!-- STEP 6: IMPACT -->
   <div class="sn-step" data-step="6" hidden>
-    <p class="sn-q">¿Está afectando su vida diaria?</p>
+    <h3 class="sn-q">¿Está afectando su vida diaria?</h3>
     <p class="sn-hint">Seleccione todo lo que corresponda, esto precisa la urgencia.</p>
     <div class="sn-options" role="group" aria-label="Impacto diario — seleccione todo lo que corresponda">
       <button type="button" class="sn-opt sn-opt-flag" data-impact="sleep" aria-pressed="false">
@@ -739,12 +739,12 @@
     </div>
     <div class="sn-nav">
       <button type="button" class="sn-btn sn-btn-ghost" data-back="6">Atrás</button>
-      <button type="button" class="sn-btn sn-btn-primary" data-next="6" disabled>Ver mi evaluación</button>
+      <button type="button" class="sn-btn sn-btn-primary" data-next="6" disabled>Ver orientación general</button>
     </div>
   </div>
 
   <!-- RESULT -->
-  <div class="sn-result" data-step="result" hidden aria-live="polite">
+  <div class="sn-result" data-step="result" hidden>
     <span class="sn-badge" id="sn-badge"></span>
     <h3 id="sn-result-title"></h3>
     <div class="sn-recap" id="sn-recap" aria-label="Sus síntomas reportados"></div>
@@ -1184,10 +1184,10 @@
       ctaWrap.appendChild(a);
     });
 
-    if (preflags.has('swallowing')) {
+    if (preflags.has('swallowing') || (preflags.has('opening') && (preflags.has('swelling') || preflags.has('fever')))) {
       badge.innerHTML = ICONS.shield + '<span>Vaya a una sala de emergencias ahora</span>';
-      $('#sn-result-title').textContent = 'La dificultad para tragar o respirar puede ser una emergencia médica';
-      fill($('#sn-assess-body'), ['Llame al 911 o vaya ahora a la sala de emergencias más cercana. No espere una cita dental. Esta dificultad puede indicar que la hinchazón está cerca de las vías respiratorias.']);
+      $('#sn-result-title').textContent = 'Sus respuestas pueden ser señales de una emergencia médica';
+      fill($('#sn-assess-body'), ['Llame al 911 o vaya ahora a la sala de emergencias más cercana. No espere una cita dental. Estas señales pueden indicar que la hinchazón está cerca de las vías respiratorias.']);
       fill($('#sn-visit-body'), ['Cuando haya pasado la emergencia, llámenos para tratar el diente que la causó.']);
       $('#sn-cta-head').textContent = 'Llame al 911 o vaya a emergencias';
       $('#sn-cta-sub').textContent = 'No espere una cita dental.';

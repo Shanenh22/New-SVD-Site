@@ -284,16 +284,16 @@
   <!-- Status ribbon above bar -->
   <div class="mb-status-ribbon" id="mb-status-ribbon" aria-live="polite" aria-label="Office open status"></div>
 </nav>
-<div class="cookie-banner hidden" id="cookie-banner" role="region" aria-live="polite" aria-label="Cookie and analytics consent" aria-describedby="cookie-desc">
+<div class="cookie-banner hidden" id="cookie-banner" role="region" aria-label="Cookie and analytics consent" aria-describedby="cookie-desc">
   <div class="cookie-inner">
-    <p class="cookie-text" id="cookie-desc"><strong>We use analytics cookies</strong> (Google Analytics 4) to understand site traffic. We do not send your symptom checker answers or results to Google. Under Texas privacy law you may opt out. <a href="privacy.html">Privacy policy</a></p>
+    <p class="cookie-text" id="cookie-desc"><strong>May we use analytics cookies?</strong> Google Analytics helps us understand site traffic. It loads only if you accept. We do not send your symptom checker answers or results to Google. <a href="privacy.html">Privacy policy</a></p>
     <div class="cookie-actions">
-      <button class="cookie-btn-decline" id="cookie-decline" aria-label="Opt out of analytics tracking">Opt out</button>
-      <button class="cookie-btn-accept" id="cookie-accept" aria-label="Accept analytics cookies">Accept analytics</button>
+      <button class="cookie-btn-decline" id="cookie-decline" >No thanks</button>
+      <button class="cookie-btn-accept" id="cookie-accept">Accept analytics</button>
     </div>
   </div>
 </div>
-<main id="main">
+<main id="main" tabindex="-1">
 <div class="page-hero">
   <h1>Book Your Appointment</h1>
   <p>Sign in to our patient portal, call or text us, or send a message &mdash; we typically confirm within one business day.</p>
@@ -327,7 +327,7 @@
               </label>
               <input type="text" id="fname" name="first_name" required autocomplete="given-name"
                 style="width:100%;padding:11px 14px;border:1.5px solid var(--border-mid);border-radius:var(--r);font-size:16px;font-family:var(--sans);color:var(--ink);background:var(--white);transition:border-color .18s"
-                aria-required="true" aria-describedby="fname-err"/>
+                aria-required="true"/>
               <div id="fname-err" class="form-error-msg is-hidden" role="alert" aria-live="polite" >
                 <svg class="svgi" aria-hidden="true" focusable="false"><use href="images/icons-sprite.svg#i-alert-circle"/></svg> First name is required
               </div>
@@ -338,7 +338,7 @@
               </label>
               <input type="text" id="lname" name="last_name" required autocomplete="family-name"
                 style="width:100%;padding:11px 14px;border:1.5px solid var(--border-mid);border-radius:var(--r);font-size:16px;font-family:var(--sans);color:var(--ink);background:var(--white);transition:border-color .18s"
-                aria-required="true" aria-describedby="lname-err"/>
+                aria-required="true"/>
               <div id="lname-err" class="form-error-msg is-hidden" role="alert" aria-live="polite" >
                 <svg class="svgi" aria-hidden="true" focusable="false"><use href="images/icons-sprite.svg#i-alert-circle"/></svg> Last name is required
               </div>
@@ -352,7 +352,7 @@
             <input type="tel" id="phone" name="phone" required autocomplete="tel"
               placeholder="(214) 555-0100"
               style="width:100%;padding:11px 14px;border:1.5px solid var(--border-mid);border-radius:var(--r);font-size:16px;font-family:var(--sans);color:var(--ink);background:var(--white);transition:border-color .18s"
-              aria-required="true" aria-describedby="phone-err"/>
+              aria-required="true"/>
             <div id="phone-err" class="form-error-msg is-hidden" role="alert" aria-live="polite" >
               <svg class="svgi" aria-hidden="true" focusable="false"><use href="images/icons-sprite.svg#i-alert-circle"/></svg> Enter a phone number with at least 10 digits
             </div>
@@ -365,7 +365,7 @@
             <input type="email" id="email" name="email" required autocomplete="email"
               placeholder="you@example.com"
               style="width:100%;padding:11px 14px;border:1.5px solid var(--border-mid);border-radius:var(--r);font-size:16px;font-family:var(--sans);color:var(--ink);background:var(--white);transition:border-color .18s"
-              aria-required="true" aria-describedby="email-err"/>
+              aria-required="true"/>
             <div id="email-err" class="form-error-msg is-hidden" role="alert" aria-live="polite" >
               <svg class="svgi" aria-hidden="true" focusable="false"><use href="images/icons-sprite.svg#i-alert-circle"/></svg> A valid email address is required
             </div>
@@ -377,7 +377,7 @@
             </label>
             <select id="service" name="service" required
               style="width:100%;padding:11px 14px;border:1.5px solid var(--border-mid);border-radius:var(--r);font-size:16px;font-family:var(--sans);color:var(--ink);background:var(--white)"
-              aria-required="true" aria-describedby="service-err">
+              aria-required="true">
               <option value="">Select the reason for your visit &hellip;</option>
               <option value="emergency">Dental emergency, I need help today</option>
               <option value="new-patient">New patient, checkup &amp; cleaning</option>
@@ -443,7 +443,7 @@
           </div>
 
 
-          <div class="phi-warning" role="alert">
+          <div class="phi-warning" role="note">
             <svg class="svgi" aria-hidden="true" focusable="false"><use href="images/icons-sprite.svg#i-shield-exclamation"/></svg>
             <div>
               <strong>Privacy notice:</strong> Do not include sensitive medical details, diagnoses, or treatment history in this form. This form is for scheduling requests only. For urgent pain or a dental emergency, <a href="tel:+19728522222">(972) 852-2222</a>.

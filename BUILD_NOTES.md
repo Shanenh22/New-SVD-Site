@@ -43,7 +43,7 @@ Confirmed by Shane on Dec 29, 2026. Use these everywhere, in both languages, inc
 20. good-faith-estimate.html follows the CMS notice. Check it against cms.gov/nosurprises once a year.
 21. No unsourced statistics, response times in hours, or "never sent to a specialist".
 22. Symptom Checker links to other pages carry no campaign tags and all go to the same contact page. Links inside the embedded checker and Smile Planner need `target="_top"`.
-23. Google Analytics must not load after a visitor opts out or sends Global Privacy Control (`js/analytics.js`).
+23. Google Analytics loads only after a visitor presses Accept (`startGA` in `js/analytics.js`). Nothing is requested from Google and no event is queued before that.
 24. Office hours use Dallas time (`SVD_NOW` in `js/core.js`). Saturday shows "By appt" on the first Saturday of the month only.
 25. Any "same-day" promise is limited to "most business days" / "la mayoría de los días hábiles".
 26. Every quote shown as a Google review must be a named review the practice can point to. Never publish an unnamed one.
@@ -54,6 +54,11 @@ Confirmed by Shane on Dec 29, 2026. Use these everywhere, in both languages, inc
 31. The cookie banner must never take keyboard focus.
 32. Before/after photos need a matching chart and signed release.
 33. Form boxes use text of at least 16px, or iPhones zoom the page when a box is tapped.
+34. Run axe in every state, not only on page load: menus, FAQ open, form errors, cookie notice, every Symptom Checker and Smile Planner step.
+35. Keep keyboard focus visible (dark ring), and never leave a hidden control in the tab order.
+36. Say "Google review", never "Verified". Ask all patients for reviews, not only happy ones.
+37. Every image needs a license or release on file. No stock photo previews.
+38. Trouble opening the mouth together with swelling or fever goes to the emergency result.
 
 ---
 

@@ -185,26 +185,26 @@
   <!-- Status ribbon above bar -->
   <div class="mb-status-ribbon" id="mb-status-ribbon" aria-live="polite" aria-label="Office open status"></div>
 </nav>
-<div class="cookie-banner hidden" id="cookie-banner" role="region" aria-live="polite" aria-label="Cookie and analytics consent" aria-describedby="cookie-desc">
+<div class="cookie-banner hidden" id="cookie-banner" role="region" aria-label="Cookie and analytics consent" aria-describedby="cookie-desc">
   <div class="cookie-inner">
-    <p class="cookie-text" id="cookie-desc"><strong>We use analytics cookies</strong> (Google Analytics 4) to understand site traffic. We do not send your symptom checker answers or results to Google. Under Texas privacy law you may opt out. <a href="privacy.html">Privacy policy</a></p>
+    <p class="cookie-text" id="cookie-desc"><strong>May we use analytics cookies?</strong> Google Analytics helps us understand site traffic. It loads only if you accept. We do not send your symptom checker answers or results to Google. <a href="privacy.html">Privacy policy</a></p>
     <div class="cookie-actions">
-      <button class="cookie-btn-decline" id="cookie-decline" aria-label="Opt out of analytics tracking">Opt out</button>
-      <button class="cookie-btn-accept" id="cookie-accept" aria-label="Accept analytics cookies">Accept analytics</button>
+      <button class="cookie-btn-decline" id="cookie-decline" >No thanks</button>
+      <button class="cookie-btn-accept" id="cookie-accept">Accept analytics</button>
     </div>
   </div>
 </div>
-<main id="main">
+<main id="main" tabindex="-1">
 <div class="page-hero"><h1>Frequently Asked Questions</h1><p>Honest, complete answers to every question we get asked, organized by topic.</p></div>
 <nav class="breadcrumb" aria-label="Breadcrumb"><a href="index.html">Home</a> <span aria-hidden="true">&rsaquo;</span> <span aria-current="page">FAQ</span></nav>
 <nav class="faq-mobile-jump" aria-label="Jump to FAQ category" id="faq-mobile-jump">
-  <a href="#cat-general" class="faq-jump-btn active" data-target="cat-general">General</a>
-  <a href="#cat-insurance" class="faq-jump-btn" data-target="cat-insurance">Insurance</a>
-  <a href="#cat-appointments" class="faq-jump-btn" data-target="cat-appointments">Appointments</a>
-  <a href="#cat-procedures" class="faq-jump-btn" data-target="cat-procedures">Procedures</a>
-  <a href="#cat-anxiety" class="faq-jump-btn" data-target="cat-anxiety">Anxiety &amp; Comfort</a>
-  <a href="#cat-costs" class="faq-jump-btn" data-target="cat-costs">Costs</a>
-  <a href="#cat-postop" class="faq-jump-btn" data-target="cat-postop">Post-Op Care</a>
+  <button type="button" class="faq-jump-btn active" data-target="cat-general" aria-pressed="true">General</button>
+  <button type="button" class="faq-jump-btn" data-target="cat-insurance" aria-pressed="false">Insurance</button>
+  <button type="button" class="faq-jump-btn" data-target="cat-appointments" aria-pressed="false">Appointments</button>
+  <button type="button" class="faq-jump-btn" data-target="cat-procedures" aria-pressed="false">Procedures</button>
+  <button type="button" class="faq-jump-btn" data-target="cat-anxiety" aria-pressed="false">Anxiety &amp; Comfort</button>
+  <button type="button" class="faq-jump-btn" data-target="cat-costs" aria-pressed="false">Costs</button>
+  <button type="button" class="faq-jump-btn" data-target="cat-postop" aria-pressed="false">Post-Op Care</button>
 </nav>
 <section class="section" style="background:var(--white)">
   <div class="section-inner">
@@ -437,6 +437,7 @@ document.querySelectorAll('.faq-jump-btn').forEach(function(btn) {
     // Update jump btn active state
     document.querySelectorAll('.faq-jump-btn').forEach(function(b) {
       b.classList.toggle('active', b.getAttribute('data-target') === target);
+      b.setAttribute('aria-pressed', b.getAttribute('data-target') === target ? 'true' : 'false');
     });
     // Scroll the section into view below the sticky nav
     var panel = document.getElementById(target);

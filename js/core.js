@@ -661,7 +661,7 @@
     ribbon.textContent = ES ? ('\u25cb Cerrado \u2014 abre ' + nextOpenText() + ' \u00b7 Env\u00edenos un mensaje')
                             : ('\u25cb Closed \u2014 opens ' + nextOpenText() + ' \u00b7 Message us');
     ribbon.style.cssText = 'background:#1A4D6B;color:rgba(255,255,255,.82);font-size:11px;font-weight:500;text-align:center;padding:4px 8px;display:block';
-    if (callLabel) callLabel.textContent = ES ? 'Dejar msj' : 'Leave msg';
+    if (callLabel) callLabel.textContent = ES ? 'Llamar' : 'Call';
   }
 })();
 
@@ -717,6 +717,7 @@
     var toast = document.createElement('div');
     toast.className = 'lang-toast';
     toast.setAttribute('role', 'region');
+    toast.setAttribute('lang', 'es');
     toast.setAttribute('aria-label', 'Sugerencia de idioma');
     toast.innerHTML = '<strong>\u00bfPrefiere espa\u00f1ol?</strong>' +
       '<a href="' + link.href + '" data-track="lang-suggest" data-track-location="toast">Ver esta p\u00e1gina en espa\u00f1ol \u2192</a>' +
@@ -724,12 +725,17 @@
     function remember() { try { localStorage.setItem('svd-lang-suggest', '1'); } catch (e) {} }
     toast.querySelector('a').addEventListener('click', remember);
     toast.querySelector('button').addEventListener('click', function () { remember(); toast.remove(); });
-    setTimeout(function () {
+    /* Wait for the cookie choice: the notice would cover this message. */
+    function show() {
+      var ck = document.getElementById('cookie-banner');
+      var asked = true; try { asked = !!localStorage.getItem('svd_analytics_consent'); } catch (e) {}
+      if (ck && (!asked || !ck.classList.contains('hidden'))) { setTimeout(show, 1200); return; }
       var bar = document.querySelector('.mobile-bar');
       var barShown = bar && window.getComputedStyle(bar).display !== 'none';
       toast.style.bottom = (barShown ? bar.offsetHeight + 10 : 16) + 'px';
       document.body.appendChild(toast);
-    }, 800);
+    }
+    setTimeout(show, 1000);
   } catch (e) {}
 })();
 
