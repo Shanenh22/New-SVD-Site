@@ -65,10 +65,10 @@
 }
 
 html, body { margin: 0; padding: 0; background: transparent; }
-#smile-planner, #smile-planner * { box-sizing: border-box; }
-#smile-planner h2, #smile-planner h3, #smile-planner h4,
-#smile-planner p, #smile-planner button, #smile-planner svg,
-#smile-planner div, #smile-planner span, #smile-planner a, #smile-planner ul, #smile-planner li { margin: 0; }
+#smile-planner, :where(#smile-planner) * { box-sizing: border-box; }
+:where(#smile-planner) h2, :where(#smile-planner) h3, :where(#smile-planner) h4,
+:where(#smile-planner) p, :where(#smile-planner) button, :where(#smile-planner) svg,
+:where(#smile-planner) div, :where(#smile-planner) span, :where(#smile-planner) a, :where(#smile-planner) ul, :where(#smile-planner) li { margin: 0; }
 #smile-planner ul, #smile-planner li { padding: 0; list-style: none; }
 
 #smile-planner {

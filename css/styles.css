@@ -4047,3 +4047,22 @@ textarea:focus-visible,
 @media (max-width: 340px) { .carousel-pause { top: 64px; } }
 @media (scripting: none) { .faq-answer { max-height: none; visibility: visible; padding: 0 20px 18px; } }
 @media (forced-colors: active) { .hamburger span { background: ButtonText; forced-color-adjust: none; } }
+
+/* ── Dec 29 2026: phone and tablet layout ────────────────────────────────── */
+.doctor-band { padding-left: var(--pad-x); padding-right: var(--pad-x); }
+#symptom-navigator-section, #smile-planner-section { scroll-margin-top: calc(var(--nav-h, 68px) + 8px); }
+.text-link { color: var(--blue); text-decoration: underline; font-weight: 600; }
+.wp .why-title { font-family: var(--sans); }
+.why-callout-quote { line-height: 1.55; margin-bottom: 10px; }
+.why-callout-attr { font-size: 14px; font-weight: 600; color: var(--mint-dk); }
+@media (max-width: 768px) {
+  .btn { white-space: normal; text-align: center; padding-left: 1.1rem; padding-right: 1.1rem; }
+  .footer-bottom a { display: inline-block; padding: 7px 2px; }
+  [data-fit="phone"] table { table-layout: fixed; }
+  [data-fit="phone"] th:first-child { width: 32%; text-align: left; font-size: 12px !important; }
+  [data-fit="phone"] th, [data-fit="phone"] td { padding: 9px 5px !important; font-size: 12.5px !important; overflow-wrap: break-word; }
+}
+@media (max-width: 340px) { .dhr .live-pill { display: none; } }
+/* The open menu sits above the cookie notice. */
+.drawer-overlay { z-index: 9999; }
+.mobile-drawer { z-index: 10000; }

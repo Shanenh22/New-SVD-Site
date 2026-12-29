@@ -762,3 +762,16 @@
     }, 350);
   });
 })();
+
+/* ── LINKS TO A SECTION ON ANOTHER PAGE ────────────────────────────────────
+   Images and embedded tools above the section can grow after the browser has
+   jumped to it. Line it up again, unless the visitor has already moved. */
+(function () {
+  var id = location.hash.slice(1), el = id && document.getElementById(id), moved = false;
+  if (!el) return;
+  ['wheel', 'touchmove', 'keydown', 'pointerdown'].forEach(function (n) {
+    window.addEventListener(n, function () { moved = true; }, { passive: true });
+  });
+  function align() { if (!moved) el.scrollIntoView({ behavior: 'auto', block: 'start' }); }
+  window.addEventListener('load', function () { [100, 700, 1500].forEach(function (ms) { setTimeout(align, ms); }); });
+})();
