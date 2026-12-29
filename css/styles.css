@@ -4035,7 +4035,7 @@ textarea:focus-visible,
 
 /* ── Dec 29 2026: final check fixes ──────────────────────────────────────── */
 .reviewed-by { padding: 0 var(--pad-x) 10px; max-width: var(--max-w); margin-left: auto; margin-right: auto; }
-.breadcrumb { max-width: none; padding-left: max(var(--pad-x), calc((100vw - var(--max-w)) / 2 + var(--pad-x))); }
+.breadcrumb { max-width: none; padding-left: max(var(--pad-x), calc((100% - var(--max-w)) / 2)); }
 .live-pill { white-space: nowrap; }
 .legal-section ul { list-style: disc; }
 .legal-section p a, .legal-section li a { color: var(--blue); text-decoration: underline; }
@@ -4066,3 +4066,9 @@ textarea:focus-visible,
 /* The open menu sits above the cookie notice. */
 .drawer-overlay { z-index: 9999; }
 .mobile-drawer { z-index: 10000; }
+/* Found on the GitHub copy with the real fonts (Dec 29 2026) */
+.nav-more-menu { width: max-content; min-width: 190px; }
+.nav-more-menu li a { white-space: nowrap; }
+.nav-more-btn { color: var(--gray); }
+.btn { white-space: normal; text-align: center; }
+@media (min-width: 481px) { .carousel-pause { top: 16px; bottom: auto; } }
