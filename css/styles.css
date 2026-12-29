@@ -4072,3 +4072,10 @@ textarea:focus-visible,
 .nav-more-btn { color: var(--gray); }
 .btn { white-space: normal; text-align: center; }
 @media (min-width: 481px) { .carousel-pause { top: 16px; bottom: auto; } }
+/* Phones: show that a tap registered, and do not leave buttons stuck in their hover color */
+.btn:active, .mb-btn:active, .path-door:active, .drawer-nav-link:active { opacity: .6; transition: none; }
+@media (hover: none) {
+  .btn { -webkit-tap-highlight-color: rgba(0, 99, 154, .25); }
+  .btn-outline:hover { background: transparent; color: var(--blue); }
+  .btn-outline-dark:hover { background: transparent; color: var(--navy); }
+}

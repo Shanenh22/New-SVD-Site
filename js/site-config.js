@@ -57,7 +57,7 @@ if ('serviceWorker' in navigator) {
      and guards against reload loops. */
   var hadController = !!navigator.serviceWorker.controller;
   var reloading = false, typed = false;
-  document.addEventListener('input', function () { typed = true; }, true);
+  ['input', 'pointerdown'].forEach(function (n) { document.addEventListener(n, function () { typed = true; }, true); });
   navigator.serviceWorker.addEventListener('controllerchange', function () {
     if (hadController && !reloading && !typed) {
       reloading = true;
