@@ -53,6 +53,7 @@ Confirmed by Shane on Dec 29, 2026. Use these everywhere, in both languages, inc
 30. No "painless", "pressure, not pain", "permanent" (implants) or "medically supervised" claims.
 31. The cookie banner must never take keyboard focus.
 32. Before/after photos need a matching chart and signed release.
+33. Form boxes use text of at least 16px, or iPhones zoom the page when a box is tapped.
 
 ---
 

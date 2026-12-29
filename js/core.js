@@ -659,7 +659,7 @@
     if (callLabel) callLabel.textContent = ES ? 'Llamar ahora' : 'Call now';
   } else {
     ribbon.textContent = ES ? ('\u25cb Cerrado \u2014 abre ' + nextOpenText() + ' \u00b7 Env\u00edenos un mensaje')
-                            : ('\u25cb Closed \u2014 next open ' + nextOpenText() + ' \u00b7 Send a message anytime');
+                            : ('\u25cb Closed \u2014 opens ' + nextOpenText() + ' \u00b7 Message us');
     ribbon.style.cssText = 'background:#1A4D6B;color:rgba(255,255,255,.82);font-size:11px;font-weight:500;text-align:center;padding:4px 8px;display:block';
     if (callLabel) callLabel.textContent = ES ? 'Dejar msj' : 'Leave msg';
   }
