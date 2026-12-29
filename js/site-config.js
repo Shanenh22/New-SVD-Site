@@ -56,9 +56,10 @@ if ('serviceWorker' in navigator) {
      reloads when REPLACING an existing controller (never on first install),
      and guards against reload loops. */
   var hadController = !!navigator.serviceWorker.controller;
-  var reloading = false;
+  var reloading = false, typed = false;
+  document.addEventListener('input', function () { typed = true; }, true);
   navigator.serviceWorker.addEventListener('controllerchange', function () {
-    if (hadController && !reloading) {
+    if (hadController && !reloading && !typed) {
       reloading = true;
       window.location.reload();
     }

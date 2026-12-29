@@ -52,7 +52,7 @@
     {
       "@type": "Question",
       "name": "\u00bfDebo preocuparme si las enc\u00edas sangran al cepillarme o usar hilo dental?",
-      "acceptedAnswer": { "@type": "Answer", "text": "Las enc\u00edas sanas no sangran. El sangrado constante al cepillarse o usar hilo dental es la se\u00f1al temprana m\u00e1s com\u00fan de gingivitis, que afecta hasta al 90% de los adultos y es totalmente reversible con una limpieza profesional. Sin tratar, puede progresar a periodontitis, que destruye de forma permanente el hueso que sostiene los dientes." }
+      "acceptedAnswer": { "@type": "Answer", "text": "Las enc\u00edas sanas no sangran. El sangrado constante al cepillarse o usar hilo dental es la se\u00f1al temprana m\u00e1s com\u00fan de gingivitis, que es muy común y es totalmente reversible con una limpieza profesional. Sin tratar, puede progresar a periodontitis, que destruye de forma permanente el hueso que sostiene los dientes." }
     },
     {
       "@type": "Question",
@@ -365,7 +365,8 @@
     background: #0E365A !important; -webkit-print-color-adjust: exact; print-color-adjust: exact;
     page-break-inside: avoid;
   }
-  .sn-ctas, .sn-cta-foot { display: none !important; }
+  .sn-ctas { display: none !important; }
+  .sn-cta-foot { color: #fff !important; }
   .sn-cta-card::after { display: none !important; }
   .sn-cta-card h4::after {
     content: " — Llame al (972) 852-2222";
@@ -396,6 +397,7 @@
 <style>#standalone-sitebar[hidden]{display:none!important}</style>
 </head>
 <body style="margin:0;background:transparent;">
+<noscript><p style="padding:20px;font-size:17px">Esta herramienta necesita JavaScript. Llame al <a href="tel:+19728522222">(972) 852-2222</a> o <a href="contacto.html">envíenos un mensaje</a>.</p></noscript>
 
 <!-- ════════════════════════════════════════════════════════════════════
      AEO FALLBACK — crawler-readable static content
@@ -417,7 +419,7 @@
   <p>Un toque breve con los dulces suele significar que el azúcar llega a la dentina a través de esmalte desgastado, una caries en desarrollo o un empaste filtrado. Detectado a tiempo, es uno de los problemas más económicos de tratar. Si se deja, la caries avanza hacia el nervio y la solución se vuelve mayor. Un examen dental en pocos días es lo indicado.</p>
 
   <h3>¿Debo preocuparme si las encías sangran al cepillarme o usar hilo dental?</h3>
-  <p>Las encías sanas no sangran. El sangrado constante al cepillarse o usar hilo dental es la señal temprana más común de gingivitis, inflamación por placa a lo largo de la línea de las encías que afecta hasta al 90% de los adultos. En esta etapa es totalmente reversible con una limpieza profesional. Sin tratar, puede progresar a periodontitis, que destruye de forma permanente el hueso que sostiene los dientes.</p>
+  <p>Las encías sanas no sangran. El sangrado constante al cepillarse o usar hilo dental es la señal temprana más común de gingivitis, inflamación por placa a lo largo de la línea de las encías que es muy común. En esta etapa es totalmente reversible con una limpieza profesional. Sin tratar, puede progresar a periodontitis, que destruye de forma permanente el hueso que sostiene los dientes.</p>
 
   <h3>¿Cuándo es una emergencia dental un dolor de muelas?</h3>
   <p>Trate el dolor dental como urgente cuando es constante y pulsante, viene con hinchazón facial o de las encías, fiebre, un sabor malo o salado cerca del diente, un diente permanente flojo, o un dolor lo bastante fuerte como para despertarlo. Esto apunta a una infección activa que puede extenderse a la mandíbula, los senos paranasales o el cuello. Llame a un dentista de urgencias el mismo día al (972) 852-2222.</p>
@@ -467,12 +469,17 @@
       </button>
       <button type="button" class="sn-opt sn-opt-flag" data-preflag="taste" aria-pressed="false">
         <span class="sn-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 8c2.5 5 5.5 7.5 8 7.5S17.5 13 20 8" stroke="#B55A0A" stroke-width="1.8" stroke-linecap="round"/><path d="M12 15.5V20" stroke="#B55A0A" stroke-width="1.8" stroke-linecap="round"/></svg></span>
-        Sabor amargo o salado que viene de un diente
+        Mal sabor o sabor salado que viene de un diente
         <span class="sn-check"><svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M2 6.5 5 9.5 10 3" stroke="#fff" stroke-width="2.2" fill="none" stroke-linecap="round"/></svg></span>
       </button>
       <button type="button" class="sn-opt sn-opt-flag" data-preflag="swallowing" aria-pressed="false">
         <span class="sn-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 3c-4 0-7 2.5-7 6 0 2 1 3.5 2.5 4.5L7 20h2l1-5h4l1 5h2l-.5-6.5C18 12.5 19 11 19 9c0-3.5-3-6-7-6Z" stroke="#B55A0A" stroke-width="1.8" stroke-linejoin="round"/></svg></span>
-        Dificultad para tragar o abrir la boca
+        Dificultad para tragar o respirar
+        <span class="sn-check"><svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M2 6.5 5 9.5 10 3" stroke="#fff" stroke-width="2.2" fill="none" stroke-linecap="round"/></svg></span>
+      </button>
+      <button type="button" class="sn-opt sn-opt-flag" data-preflag="opening" aria-pressed="false">
+        <span class="sn-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 3c-4 0-7 2.5-7 6 0 2 1 3.5 2.5 4.5L7 20h2l1-5h4l1 5h2l-.5-6.5C18 12.5 19 11 19 9c0-3.5-3-6-7-6Z" stroke="#B55A0A" stroke-width="1.8" stroke-linejoin="round"/></svg></span>
+        Dificultad para abrir la boca
         <span class="sn-check"><svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M2 6.5 5 9.5 10 3" stroke="#fff" stroke-width="2.2" fill="none" stroke-linecap="round"/></svg></span>
       </button>
     </div>
@@ -799,7 +806,7 @@
         if (!s.sensations.has('throbbing')) ps.push('Sus respuestas incluyen se\u00f1ales de alarma que pueden indicar un nervio inflamado o una infecci\u00f3n.');
         else ps.push('Un dolor constante y pulsante que aparece por s\u00ed solo \u2014 sin que nada caliente, fr\u00edo o duro toque el diente \u2014 es el cuadro cl\u00e1sico de una pulpitis irreversible: el nervio dentro del diente se ha inflamado m\u00e1s all\u00e1 del punto en que puede calmarse por s\u00ed solo. Como la pulpa est\u00e1 sellada dentro de un diente r\u00edgido, la inflamaci\u00f3n no tiene a d\u00f3nde ir, y por eso el dolor se siente firme y profundo en lugar de una punzada breve.');
         if (s.flags.has('swelling') || s.flags.has('fever') || s.flags.has('taste') || s.flags.has('loose')) {
-          ps.push('Tambi\u00e9n indic\u00f3 ' + flagList(s) + '. Esas pueden ser se\u00f1ales de un absceso dental \u2014 una bolsa de infecci\u00f3n en la ra\u00edz. Las infecciones as\u00ed no se quedan quietas; pueden extenderse a la mand\u00edbula y los tejidos cercanos, por eso necesitan atenci\u00f3n pronta.');
+          ps.push('Tambi\u00e9n indic\u00f3 ' + flagList(s) + '. Esto puede indicar un absceso dental \u2014 una bolsa de infecci\u00f3n en la ra\u00edz. Las infecciones as\u00ed no se quedan quietas; pueden extenderse a la mand\u00edbula y los tejidos cercanos, por eso necesitan atenci\u00f3n pronta.');
         }
         if (s.impacts.has('sleep')) {
           ps.push('El dolor que lo despierta, o que empeora al acostarse, es un dato revelador. Estar acostado aumenta la presi\u00f3n en la cabeza y dentro de un diente ya inflamado, y ese patr\u00f3n casi nunca acompa\u00f1a a problemas menores.');
@@ -812,7 +819,7 @@
       },
       visit: [
         'Buscamos atenderlo el mismo d\u00eda. Una radiograf\u00eda digital localizada toma segundos y nos muestra exactamente qu\u00e9 ocurre en la ra\u00edz.',
-        'La primera meta es que est\u00e9 c\u00f3modo \u2014 tratando el diente, iniciando antibi\u00f3ticos si hay infecci\u00f3n, o ambos. Si lo correcto es una endodoncia o una extracci\u00f3n, le explicamos cada opci\u00f3n, el costo y lo que cubre su seguro antes de comenzar.'
+        'La primera meta es que est\u00e9 c\u00f3modo \u2014 tratando el diente, con antibi\u00f3ticos cuando hacen falta. Si lo correcto es una endodoncia o una extracci\u00f3n, le explicamos cada opci\u00f3n, el costo y lo que cubre su seguro antes de comenzar.'
       ],
       timing: [
         'Un diente infectado no sana solo. Los antibi\u00f3ticos por s\u00ed solos pueden calmarlo un tiempo, pero el origen permanece y el dolor regresa \u2014 a menudo peor. Atendido a tiempo, la soluci\u00f3n suele ser m\u00e1s sencilla y menos costosa que esperar.',
@@ -845,7 +852,7 @@
           ps.push('Su combinaci\u00f3n de s\u00edntomas sugiere que el esmalte protector se ha visto comprometido, exponiendo la capa sensible que hay debajo. Las causas habituales son una caries en desarrollo, un empaste desgastado o filtrado, o erosi\u00f3n del esmalte.');
         }
         if (s.sensations.has('hot')) {
-          ps.push('Un detalle que vale la pena se\u00f1alar: un dolor por calor que persiste despu\u00e9s de retirar la comida es una se\u00f1al m\u00e1s fuerte que una reacci\u00f3n breve al fr\u00edo. Los dentistas usan justo esa distinci\u00f3n \u2014 el dolor que desaparece en uno o dos segundos apunta a un nervio sano, mientras que el dolor que persiste puede significar que el nervio se est\u00e1 inflamando. Probablemente sigue del lado correcto de esa l\u00ednea, lo cual es la buena noticia, pero la ventana para mantenerlo sencillo es ahora.');
+          ps.push('Un detalle que vale la pena se\u00f1alar: un dolor por calor que persiste despu\u00e9s de retirar la comida es una se\u00f1al m\u00e1s fuerte que una reacci\u00f3n breve al fr\u00edo. Los dentistas usan justo esa distinci\u00f3n \u2014 el dolor que desaparece en uno o dos segundos apunta a un nervio sano, mientras que el dolor que persiste puede significar que el nervio se est\u00e1 inflamando. Venga en uno o dos d\u00edas.');
         }
         if (s.sensations.has('biting')) {
           ps.push('El dolor al morder suele apuntar a un diente fisurado \u2014 una fractura que se flexiona bajo la presi\u00f3n de la masticaci\u00f3n. Las fisuras rara vez se ven en las radiograf\u00edas, por eso una prueba de mordida es la forma fiable de encontrarlas, y por eso es f\u00e1cil restarles importancia hasta que se extienden.');
@@ -879,17 +886,18 @@
 
     routine: {
       badge: 'Una revisi\u00f3n lo resolver\u00e1', badgeClass: 'is-routine', icon: 'leaf',
-      title: 'Sus respuestas sugieren una inflamaci\u00f3n temprana de las enc\u00edas \u2014 la reversible, si act\u00faa ahora',
+      title: 'Sus respuestas sugieren una inflamaci\u00f3n de las enc\u00edas',
       schemaName: 'Limpieza de rutina y examen de salud de las enc\u00edas',
       assess: (s) => {
         const ps = [];
         if (s.sensations.has('bleeding')) {
-          ps.push('El sangrado o la sensibilidad al cepillarse o usar hilo dental es la se\u00f1al temprana m\u00e1s com\u00fan de gingivitis \u2014 inflamaci\u00f3n por placa a lo largo de la l\u00ednea de las enc\u00edas. Las enc\u00edas sanas no sangran, ni siquiera con hilo firme, as\u00ed que esto es su cuerpo avisando del problema a tiempo. La gingivitis es muy com\u00fan y afecta hasta al 90% de los adultos en alg\u00fan momento.');
-          ps.push('Lo m\u00e1s importante: la gingivitis es la \u00fanica etapa de la enfermedad de las enc\u00edas que es totalmente reversible. Una limpieza profesional elimina el sarro endurecido que impulsa la inflamaci\u00f3n, y las enc\u00edas suelen recuperarse en un par de semanas. La etapa siguiente \u2014 la periodontitis \u2014 es distinta: destruye el hueso que sostiene los dientes, y ese hueso no vuelve a crecer. Casi la mitad de los adultos mayores de 35 ya tienen algo de esa p\u00e9rdida \u00f3sea, la mayor\u00eda sin saberlo.');
+          ps.push('El sangrado o la sensibilidad al cepillarse o usar hilo dental es la se\u00f1al temprana m\u00e1s com\u00fan de gingivitis \u2014 inflamaci\u00f3n por placa a lo largo de la l\u00ednea de las enc\u00edas. Las enc\u00edas sanas no sangran, ni siquiera con hilo firme, as\u00ed que esto es su cuerpo avisando del problema a tiempo. La gingivitis es muy com\u00fan.');
+          ps.push('Lo m\u00e1s importante: la gingivitis es la \u00fanica etapa de la enfermedad de las enc\u00edas que es totalmente reversible. Una limpieza profesional elimina el sarro endurecido que impulsa la inflamaci\u00f3n, y las enc\u00edas suelen recuperarse en un par de semanas. La etapa siguiente \u2014 la periodontitis \u2014 es distinta: destruye el hueso que sostiene los dientes, y ese hueso no vuelve a crecer. Un examen puede mostrar en qu\u00e9 etapa est\u00e1.');
         } else {
           ps.push('Seg\u00fan sus respuestas, sus s\u00edntomas son leves, de larga duraci\u00f3n y no muestran las se\u00f1ales de alarma de un problema del nervio o una infecci\u00f3n \u2014 lo cual es una buena noticia. A\u00fan as\u00ed, una molestia leve que persiste es su boca se\u00f1alando un cambio: caries temprana, algo de retracci\u00f3n de enc\u00edas, desgaste por apretar los dientes o un empaste viejo.');
           ps.push('Los s\u00edntomas leves y cr\u00f3nicos son los que m\u00e1s se suelen pasar por alto \u2014 y donde m\u00e1s rinde un examen de rutina, porque los problemas peque\u00f1os detectados ahora son los m\u00e1s baratos y f\u00e1ciles de tratar.');
         }
+        if (s.severity >= 4) ps.push('Le puso ' + s.severity + ' de 5. Con ese nivel de molestia, le recomendamos que lo vean esta semana.');
         if (s.duration === 'chronic') {
           ps.push('Algo que dura m\u00e1s de un mes, por definici\u00f3n, dej\u00f3 de ser una molestia pasajera. Un examen localizado puede identificar la causa en una sola visita y descartar cualquier cosa que requiera m\u00e1s que una limpieza.');
         }
@@ -976,7 +984,7 @@
     var url = location.href.split('#')[0];
     var text = 'Spring Valley Dental \u2014 Verificador de S\u00edntomas\n\n' + title +
       (recap ? '\n\nReportado: ' + recap : '') +
-      '\n\n\u00bfPreguntas? Llame a Spring Valley Dental al (972) 852-2222.';
+      '\n\n\u00bfPreguntas? Llame a Spring Valley Dental al (972) 852-2222.\n\nDificultad para respirar o tragar, o hinchazón que crece rápido: vaya a una sala de emergencias.';
     if (navigator.share) {
       try { await navigator.share({ title: 'Spring Valley Dental \u2014 Verificador de S\u00edntomas', text: text, url: url }); return; }
       catch (e) { if (e && e.name === 'AbortError') return; }
@@ -999,10 +1007,9 @@
     const s = state;
     const hardFlags = ['swelling','fever','taste','loose'].some(f => s.flags.has(f));
     if (hardFlags) return 'critical';
-    if (s.sensations.has('throbbing') && (s.duration==='sudden' || s.severity===5 || s.impacts.has('sleep'))) return 'critical';
-    if (s.sensations.has('throbbing')) return 'moderate';
+    if (s.sensations.has('throbbing') || s.impacts.has('sleep') || s.severity === 5) return 'critical';
     if (s.sensations.has('cold')||s.sensations.has('hot')||s.sensations.has('sweet')||s.sensations.has('biting')) return 'moderate';
-    if (s.severity >= 4) return 'moderate';
+    if (s.severity >= 4 && !s.sensations.has('bleeding')) return 'moderate';
     return 'routine';
   }
 
@@ -1070,8 +1077,9 @@
   const PREFLAG_LABELS = {
     swelling: 'Hinchazón',
     fever: 'Fiebre',
-    taste: 'Sabor amargo',
-    swallowing: 'Dificultad para tragar'
+    taste: 'Mal sabor',
+    swallowing: 'Dificultad para tragar o respirar',
+    opening: 'Dificultad para abrir la boca'
   };
 
   function buildPrescreenChips() {
@@ -1145,6 +1153,23 @@
       a.innerHTML = ICONS[cta.icon] + '<span>' + cta.label + '</span>';
       ctaWrap.appendChild(a);
     });
+
+    if (preflags.has('swallowing')) {
+      badge.innerHTML = ICONS.shield + '<span>Vaya a una sala de emergencias ahora</span>';
+      $('#sn-result-title').textContent = 'La dificultad para tragar o respirar puede ser una emergencia médica';
+      fill($('#sn-assess-body'), ['Llame al 911 o vaya ahora a la sala de emergencias más cercana. No espere una cita dental. Esta dificultad puede indicar que la hinchazón está cerca de las vías respiratorias.']);
+      fill($('#sn-visit-body'), ['Cuando haya pasado la emergencia, llámenos para tratar el diente que la causó.']);
+      $('#sn-cta-head').textContent = 'Llame al 911 o vaya a emergencias';
+      $('#sn-cta-sub').textContent = 'No espere una cita dental.';
+      $('#sn-cta-foot').textContent = '';
+      ctaWrap.innerHTML = '';
+      [['sn-cta-primary', 'Llamar al 911', 'tel:911'], ['sn-cta-ghost', 'Llamar al (972) 852-2222', 'tel:+19728522222']].forEach((x) => {
+        const a = document.createElement('a');
+        a.className = 'sn-cta ' + x[0]; a.href = x[2];
+        a.innerHTML = ICONS.phone + '<span>' + x[1] + '</span>';
+        ctaWrap.appendChild(a);
+      });
+    }
 
     updateSchema('critical');
     showStep('result');

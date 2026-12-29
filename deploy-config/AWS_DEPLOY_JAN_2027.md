@@ -6,10 +6,10 @@ Uploading the files is not enough. Steps 2 to 4 fix problems that can only be fi
 
 ## 1. Upload the site files
 
-First copy the current bucket, so it can be put back exactly as it was:
+First copy the current bucket, so it can be put back exactly as it was. Save the copy **outside** the site folder (note the `../`), or the next command will publish it:
 
 ```
-aws s3 sync s3://YOUR-BUCKET ./backup-before-jan-2027
+aws s3 sync s3://YOUR-BUCKET ../backup-before-jan-2027
 ```
 
 Then upload the website only. Leave out repository files:
@@ -17,7 +17,7 @@ Then upload the website only. Leave out repository files:
 ```
 aws s3 sync . s3://YOUR-BUCKET --delete \
   --exclude ".git/*" --exclude ".gitattributes" --exclude "*.md" \
-  --exclude "build.py" --exclude "templates/*" --exclude "deploy-config/*" --exclude ".nojekyll"
+  --exclude "build.py" --exclude "templates/*" --exclude "deploy-config/*" --exclude ".nojekyll" --exclude "backup-*/*"
 ```
 
 `--delete` does not remove files that match an `--exclude` rule. If `build.py`, `templates/`, `deploy-config/` or `*.md` files from an earlier upload are already in the bucket, delete them by hand.
@@ -74,7 +74,7 @@ Then send one test message from `/contact.html` and one from `/es/contacto.html`
 
 ## Optional: security headers
 
-`cloudfront-response-headers-policy.json` was corrected in this release. The earlier version would have blocked the symptom checker and Smile Planner, and still listed the retired form service. Its content policy is report-only: watch the reports for 2 to 4 weeks before enforcing it. Create it with `aws cloudfront create-response-headers-policy --response-headers-policy-config file://cloudfront-response-headers-policy.json`, then attach it to the default behavior.
+`cloudfront-response-headers-policy.json` was corrected in this release. The earlier version would have blocked the symptom checker and Smile Planner, and still listed the retired form service. Its content policy is report-only and has no reporting address. Before enforcing it, open the main pages, the contact forms and both tools with the browser console open, and look for Content-Security-Policy messages. Create it with `aws cloudfront create-response-headers-policy --response-headers-policy-config file://deploy-config/cloudfront-response-headers-policy.json`, then attach it to the default behavior.
 
 ## Rollback
 

@@ -15,17 +15,17 @@
   // Show/hide message field requirement based on "Otro" selection
   if (serviceEl) {
     serviceEl.addEventListener('change', function() {
-      var isOther = this.value === 'other';
+  var isOther = this.value === 'other'; showErr('message', false);
       if (isOther) {
         msgOptional.style.display = 'none';
         msgRequiredStar.style.display = 'inline';
         messageEl.setAttribute('required', '');
-        messageEl.placeholder = 'Por favor descríba su consulta...';
+        messageEl.placeholder = 'Por favor describa su consulta...';
       } else {
         msgOptional.style.display = '';
         msgRequiredStar.style.display = 'none';
         messageEl.removeAttribute('required');
-        messageEl.placeholder = 'Cuéntenos más sobre su consulta...';
+        messageEl.placeholder = '¿Algo más sobre su cita? No incluya información médica.';
       }
     });
   }
@@ -109,24 +109,29 @@
     var _endpoint = (window.SITE_CONFIG && window.SITE_CONFIG.CONTACT_API_URL)
                     || form.getAttribute('action');
 
+    var ctl = window.AbortController ? new AbortController() : null;
+    var timer = setTimeout(function () { if (ctl) ctl.abort(); }, 15000);
     fetch(_endpoint, {
+      signal: ctl ? ctl.signal : undefined,
       method: 'POST',
       body: JSON.stringify(_p),
       headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' }
     })
     .then(function(res) { return res.json(); })
     .then(function(data) {
+      clearTimeout(timer);
       if (data.success) {
         showSuccess();
         if (window.gtag) gtag('event', 'generate_lead', { event_category: 'conversion', event_label: 'es_contact_form', value: 1 });
       } else {
         setLoading(false);
-        showError(data.message || null);
+        showError(null);
       }
     })
     .catch(function() {
+      clearTimeout(timer);
       setLoading(false);
-      showError('Error de red. Por favor verifique su conexión e intente de nuevo.');
+      showError('No pudimos confirmar el envío de su solicitud. Llame al (972) 852-2222 antes de enviarla otra vez.');
     });
   });
 

@@ -63,18 +63,19 @@
     });
     var gaLoaded = false;
     function loadGA() {
-      if (gaLoaded) return; gaLoaded = true;
+      if (gaLoaded || window['ga-disable-' + ID]) return; gaLoaded = true;
       var s = document.createElement('script');
       s.async = true;
       s.src = 'https://www.googletagmanager.com/gtag/js?id=' + encodeURIComponent(ID);
       document.head.appendChild(s);
     }
     var gaEvents = ['scroll', 'pointerdown', 'keydown', 'touchstart'];
-    function gaKick() {
+    function gaKick(e) {
+      if (e && e.target && e.target.closest && e.target.closest('#cookie-banner')) return;
       loadGA();
-      gaEvents.forEach(function (e) { window.removeEventListener(e, gaKick); });
+      gaEvents.forEach(function (n) { window.removeEventListener(n, gaKick); });
     }
-    gaEvents.forEach(function (e) { window.addEventListener(e, gaKick, { passive: true, once: true }); });
+    gaEvents.forEach(function (e) { window.addEventListener(e, gaKick, { passive: true }); });
     setTimeout(loadGA, 4000);
   }
 
@@ -144,9 +145,6 @@
       // Show after 800ms — non-intrusive
       setTimeout(function () {
         banner.classList.remove('hidden');
-        // Focus first button for accessibility
-        var firstBtn = banner.querySelector('button');
-        if (firstBtn) firstBtn.focus();
       }, 800);
 
       if (btnOk) btnOk.addEventListener('click', function () {

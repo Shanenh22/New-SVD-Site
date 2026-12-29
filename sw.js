@@ -5,7 +5,7 @@
  * IMPORTANT: bump CACHE_VERSION on every release so old caches are purged.
  */
 
-const CACHE_VERSION = 'svd-v55'; /* v55 Jan 2027: owner-confirmed prices, timeline, consultations, slots (see BUILD_NOTES.md) */
+const CACHE_VERSION = 'svd-v56'; /* v56 Jan 2027: owner-confirmed prices, timeline, consultations, slots (see BUILD_NOTES.md) */
 const STATIC_CACHE  = CACHE_VERSION + '-static';
 const PAGE_CACHE    = CACHE_VERSION + '-pages';
 
@@ -63,11 +63,11 @@ self.addEventListener('fetch', event => {
       fetch(req)
         .then(res => {
           const clone = res.clone();
-          caches.open(PAGE_CACHE).then(c => c.put(req, clone));
+          if (res.ok) caches.open(PAGE_CACHE).then(c => c.put(req, clone));
           return res;
         })
         .catch(() =>
-          caches.match(req).then(cached => cached || caches.match('/offline.html'))
+          caches.match(req, { ignoreSearch: true }).then(cached => cached || caches.match('/offline.html'))
         )
     );
     return;

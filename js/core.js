@@ -178,7 +178,7 @@
     var today = dallasNow().getDay();
     var h     = HOURS[today] || {};
     var open  = isOpen(today);
-    var byAppt = firstSaturday(dallasNow());
+    var byAppt = firstSaturday(dallasNow()) && dallasNow().getHours() < 15;
     var ES = (document.documentElement.lang || '').indexOf('es') === 0;
 
     container.querySelectorAll(rowSel).forEach(function (row) {
@@ -195,7 +195,7 @@
       } else if (byAppt) {
         pill.className = 'live-pill appt';
         pill.textContent = ES ? 'Con cita' : 'By appt';
-        if (h.note) pill.setAttribute('title', h.note);
+        if (h.note) pill.setAttribute('title', ES ? 'Solo el primer s\u00e1bado de cada mes, de 9 AM a 3 PM, con cita. Llame al (972) 852-2222.' : h.note);
       } else {
         pill.className = 'live-pill closed';
         pill.textContent = ES ? 'Cerrado' : 'Closed';
@@ -218,6 +218,7 @@
 
   /* ── SCROLL REVEAL ──────────────────────────────────────────────────────── */
   function initReveal() {
+    document.documentElement.classList.add('js-reveal');
     if (!window.IntersectionObserver) {
       // fallback — show everything
       document.querySelectorAll('.reveal').forEach(function (el) {
@@ -368,7 +369,10 @@
         e.preventDefault();
         var navH = parseInt(getComputedStyle(document.documentElement).getPropertyValue('--nav-h')) || 68;
         var top  = el.getBoundingClientRect().top + window.scrollY - navH - 12;
-        window.scrollTo({ top: top, behavior: 'smooth' });
+        var calm = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+        window.scrollTo({ top: top, behavior: calm ? 'auto' : 'smooth' });
+        if (!el.hasAttribute('tabindex')) el.setAttribute('tabindex', '-1');
+        el.focus({ preventScroll: true });
       });
     });
   }

@@ -96,7 +96,7 @@
     {
       "@type": "Person",
       "name": "Dr. Shokooh Aletaha",
-      "jobTitle": "Dentista \u2014 Odontolog\u00eda General y Cosm\u00e9tica",
+      "jobTitle": "Dentista General",
       "hasCredential": [
         "DDS - Baylor College of Dentistry",
         "Miembro de la ADA",
@@ -106,7 +106,7 @@
     {
       "@type": "Person",
       "name": "Dr. Nicole Houshmand",
-      "jobTitle": "Dentista \u2014 Sedaci\u00f3n y Odontolog\u00eda Familiar",
+      "jobTitle": "Dentista General",
       "hasCredential": [
         "DDS - Texas A&M College of Dentistry",
         "Sedaci\u00f3n Consciente Certificada",
@@ -262,7 +262,7 @@
   </div>
   <div class="mb-status-ribbon" id="mb-status-ribbon" aria-live="polite" aria-label="Estado de apertura"></div>
 </nav>
-<div class="cookie-banner hidden" id="cookie-banner" role="dialog" aria-live="polite" aria-label="Consentimiento de cookies">
+<div class="cookie-banner hidden" id="cookie-banner" role="region" aria-live="polite" aria-label="Consentimiento de cookies">
   <div class="cookie-inner">
     <p class="cookie-text" id="cookie-desc"><strong>Usamos cookies de análisis</strong> (Google Analytics 4) para entender el tráfico del sitio. No enviamos a Google sus respuestas ni resultados del verificador de síntomas. Bajo la ley de privacidad de Texas puede rechazar en cualquier momento. <a href="privacidad.html">Política de privacidad</a></p>
     <div class="cookie-actions"><button class="cookie-btn-decline" id="cookie-decline">Rechazar</button><button class="cookie-btn-accept" id="cookie-accept">Aceptar análisis</button></div>
@@ -401,7 +401,7 @@
               Mensaje <span id="message-optional" style="font-weight:400;color:var(--mist)">(opcional)</span><span id="message-required-star" style="color:var(--coral-dk);display:none" aria-hidden="true"> *</span>
             </label>
             <div style="font-size:12.5px;color:var(--gray);margin:-2px 0 6px">¿Ansiedad dental o una mala experiencia pasada? Cuéntenos aquí — sin juicios, y planearemos su visita tomando eso en cuenta.</div>
-            <textarea id="message" name="message" rows="4" aria-describedby="message-err" placeholder="Cuéntenos más sobre su consulta..." style="width:100%;padding:10px 14px;border:1.5px solid var(--border-mid);border-radius:var(--r);font-size:14px;font-family:var(--sans);color:var(--ink);resize:vertical"></textarea>
+            <textarea id="message" name="message" rows="4" aria-describedby="message-err" placeholder="¿Algo más sobre su cita? No incluya información médica." style="width:100%;padding:10px 14px;border:1.5px solid var(--border-mid);border-radius:var(--r);font-size:14px;font-family:var(--sans);color:var(--ink);resize:vertical"></textarea>
             <div id="message-err" class="form-error-msg" role="alert" aria-live="polite" style="display:none">
               <svg class="svgi" aria-hidden="true" focusable="false"><use href="../images/icons-sprite.svg#i-alert-circle"/></svg> Por favor describa en qué podemos ayudarle
             </div>
@@ -409,7 +409,7 @@
 
           <div style="font-size:13px;color:var(--mist);line-height:1.6;display:flex;align-items:flex-start;gap:7px">
             <svg class="svgi" style="font-size:16px;color:var(--mint-dk);flex-shrink:0;margin-top:1px" aria-hidden="true" focusable="false"><use href="../images/icons-sprite.svg#i-shield-check"/></svg>
-            <span>Su información está segura y es confidencial. La usamos y compartimos solo como se describe en nuestro <a href="aviso-hipaa.html">Aviso de Prácticas de Privacidad</a>. No envíe información médica detallada en este formulario.</span>
+            <span>Tomamos medidas para proteger su información. La usamos y compartimos solo como se describe en nuestro <a href="aviso-hipaa.html">Aviso de Prácticas de Privacidad</a>. No envíe información médica detallada en este formulario.</span>
           </div>
 
           <div id="form-server-error" role="alert" aria-live="assertive" style="display:none;padding:13px 16px;border-radius:var(--r);background:#FEE8D6;border-left:4px solid var(--coral);font-size:15px;color:#5C1E00;align-items:center;gap:10px;margin-top:8px">
@@ -490,7 +490,7 @@
 <section class="section" style="background:var(--cloud)" aria-labelledby="forms-heading-es">
   <div class="section-inner">
     <div style="background:var(--white);border:1px solid var(--border);border-radius:var(--rl);padding:clamp(28px,4vw,40px);display:flex;gap:28px;align-items:center;flex-wrap:wrap;justify-content:space-between">
-      <div style="flex:1;min-width:280px">
+      <div style="flex:1;min-width:min(280px,100%)">
         <div class="section-label">Portal del paciente</div>
         <h2 class="section-h2 serif" id="forms-heading-es" style="margin-bottom:10px">Complete sus formularios antes de su cita.</h2>
         <p style="font-size:16px;color:var(--gray);line-height:1.7;margin:0">Sea paciente nuevo o de regreso, use nuestro portal seguro del paciente para completar los formularios que le enviamos, actualizar su información y pagar sus facturas — y pase menos tiempo en la sala de espera. Encontrará el portal en nuestra página de Información del paciente, junto con qué traer y qué esperar en su primera visita.</p>

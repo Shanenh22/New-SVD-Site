@@ -47,6 +47,12 @@ Confirmed by Shane on Dec 29, 2026. Use these everywhere, in both languages, inc
 24. Office hours use Dallas time (`SVD_NOW` in `js/core.js`). Saturday shows "By appt" on the first Saturday of the month only.
 25. Any "same-day" promise is limited to "most business days" / "la mayoría de los días hábiles".
 26. Every quote shown as a Google review must be a named review the practice can point to. Never publish an unnamed one.
+27. Symptom Checker: trouble swallowing or breathing always leads with 911 or an emergency room. Throbbing, pain that disturbs sleep, or 5 out of 5 is always urgent.
+28. CareCredit is never "0% APR". Say "no interest if paid in full by the end of the promotional period."
+29. Oral sedation: an adult brings the patient, takes them home and stays. No driving after taking the medicine.
+30. No "painless", "pressure, not pain", "permanent" (implants) or "medically supervised" claims.
+31. The cookie banner must never take keyboard focus.
+32. Before/after photos need a matching chart and signed release. OPEN: the 16 gallery photos look AI-generated. Do not launch the gallery until the practice proves them.
 
 ---
 

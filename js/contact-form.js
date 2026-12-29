@@ -113,13 +113,17 @@
             var endpoint = (window.SITE_CONFIG && window.SITE_CONFIG.CONTACT_API_URL)
                            || form.getAttribute('action');
 
-            fetch(endpoint, {
+            var ctl = window.AbortController ? new AbortController() : null;
+    var timer = setTimeout(function () { if (ctl) ctl.abort(); }, 15000);
+    fetch(endpoint, {
+      signal: ctl ? ctl.signal : undefined,
               method: 'POST',
               body: JSON.stringify(payload),
               headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' }
             })
             .then(function(res) { return res.json(); })
             .then(function(data) {
+      clearTimeout(timer);
               if (data.success) {
                 form.dataset.successHandled = 'true';
                 showSuccess({ fname: document.getElementById('fname').value.trim() });
@@ -130,18 +134,32 @@
                 }
               } else {
                 setLoading(false);
-                showError(data.message || null);
+                showError(null);
               }
             })
             .catch(function() {
+      clearTimeout(timer);
               setLoading(false);
-              showError('Your request didn’t go through. Check your connection and try again, or call (972) 852-2222.');
+              showError('We couldn’t confirm your request was sent. Please call (972) 852-2222 before sending it again.');
             });
           });
 
           Object.keys({ fname:1, lname:1, phone:1, email:1, service:1 }).forEach(function(id) {
             var el = document.getElementById(id);
             if (el) el.addEventListener('input', function() { showErr(id, false); });
+          });
+
+          /* "Other" needs a message: keep the label and the error in step. */
+          var svcEl = document.getElementById('service'), mEl = document.getElementById('message'),
+              mErr = document.getElementById('message-error'), mOpt = document.getElementById('message-optional');
+          function clearMsg() {
+            if (mErr) { mErr.hidden = true; mErr.textContent = ''; }
+            if (mEl) mEl.setAttribute('aria-invalid', 'false');
+          }
+          if (mEl) mEl.addEventListener('input', clearMsg);
+          if (svcEl) svcEl.addEventListener('change', function () {
+            clearMsg();
+            if (mOpt) mOpt.textContent = svcEl.value === 'other' ? '(required)' : '(optional)';
           });
         })();
         
