@@ -52,7 +52,7 @@ Confirmed by Shane on Dec 29, 2026. Use these everywhere, in both languages, inc
 29. Oral sedation: an adult brings the patient, takes them home and stays. No driving after taking the medicine.
 30. No "painless", "pressure, not pain", "permanent" (implants) or "medically supervised" claims.
 31. The cookie banner must never take keyboard focus.
-32. Before/after photos need a matching chart and signed release. OPEN: the 16 gallery photos look AI-generated. Do not launch the gallery until the practice proves them.
+32. Before/after photos need a matching chart and signed release.
 
 ---
 
