@@ -5,7 +5,7 @@
  * IMPORTANT: bump CACHE_VERSION on every release so old caches are purged.
  */
 
-const CACHE_VERSION = 'svd-v54'; /* v54 Jan 2027: owner-confirmed prices, timeline, consultations, slots (see BUILD_NOTES.md) */
+const CACHE_VERSION = 'svd-v55'; /* v55 Jan 2027: owner-confirmed prices, timeline, consultations, slots (see BUILD_NOTES.md) */
 const STATIC_CACHE  = CACHE_VERSION + '-static';
 const PAGE_CACHE    = CACHE_VERSION + '-pages';
 
@@ -16,8 +16,6 @@ const PRECACHE_ASSETS = [
   '/js/site-config.min.js',
   '/js/hero-carousel.min.js',
   '/js/contact-form.min.js',
-  '/js/page-extras.min.js',
-  '/js/open-now.min.js',
   '/js/contacto-form.min.js',
   '/images/icons-sprite.svg',
   '/images/spring-valley-logo-desktop.svg',
@@ -30,7 +28,7 @@ const PRECACHE_ASSETS = [
 self.addEventListener('install', event => {
   event.waitUntil(
     caches.open(STATIC_CACHE).then(cache =>
-      Promise.allSettled(PRECACHE_ASSETS.map(url => cache.add(url)))
+      Promise.allSettled(PRECACHE_ASSETS.map(url => cache.add(new Request(url, { cache: 'reload' }))))
     ).then(() => self.skipWaiting())
   );
 });

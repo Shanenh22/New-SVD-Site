@@ -393,6 +393,7 @@
   .sn-scale-labels span:first-child { max-width: 9ch; }
 }
 </style>
+<style>#standalone-sitebar[hidden]{display:none!important}</style>
 </head>
 <body style="margin:0;background:transparent;">
 
@@ -433,7 +434,7 @@
 <!-- ════════════════════════════════════════════════════════════════════
      WIDGET
      ════════════════════════════════════════════════════════════════════ -->
-<section id="symptom-navigator" aria-label="Dental Symptom Navigator">
+<section id="symptom-navigator" aria-label="Navegador de Síntomas Dentales">
 
   <div class="sn-header">
     <span class="sn-eyebrow">
@@ -445,7 +446,7 @@
   </div>
 
   <div class="sn-progress-wrap" id="sn-progress" aria-hidden="true">
-    <div class="sn-progress-meta"><strong id="sn-step-label">Question 1 of 6</strong><span id="sn-step-name">Location</span></div>
+    <div class="sn-progress-meta"><strong id="sn-step-label">Pregunta 1 de 6</strong><span id="sn-step-name">Ubicación</span></div>
     <div class="sn-track"><div class="sn-fill" id="sn-fill"></div></div>
   </div>
 
@@ -636,7 +637,7 @@
       </button>
       <button type="button" class="sn-opt" data-flag="none" aria-pressed="false">
         <span class="sn-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="8.5" stroke="#5BBFB0" stroke-width="1.8"/><path d="m8.5 12 2.5 2.5L15.5 9" stroke="#5BBFB0" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
-        None of these
+        Ninguno de estos
         <span class="sn-check"><svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M2 6.5 5 9.5 10 3" stroke="#fff" stroke-width="2.2" fill="none" stroke-linecap="round"/></svg></span>
       </button>
     </div>
@@ -774,8 +775,8 @@
     phone: '+19728522222',
     phoneDisplay: '(972) 852-2222',
     urls: {
-      contact: 'https://www.springvalleydentistry.com/es/contacto.html?utm_source=symptom_navigator&utm_medium=widget&utm_campaign=triage_es',
-      emergency: 'https://www.springvalleydentistry.com/es/emergencia.html?utm_source=symptom_navigator&utm_medium=widget&utm_campaign=triage_emergency_es'
+      contact: 'contacto.html',
+      emergency: 'contacto.html'
     },
     stepNames: ['Ubicaci\u00f3n', 'Sensaci\u00f3n', 'Intensidad', 'Se\u00f1ales de alarma', 'Duraci\u00f3n', 'Impacto diario'],
     labels: {
@@ -795,9 +796,10 @@
       schemaName: 'Evaluaci\u00f3n urgente de dolor de muelas \u2014 posible inflamaci\u00f3n del nervio o infecci\u00f3n dental',
       assess: (s) => {
         const ps = [];
-        ps.push('Un dolor constante y pulsante que aparece por s\u00ed solo \u2014 sin que nada caliente, fr\u00edo o duro toque el diente \u2014 es el cuadro cl\u00e1sico de una pulpitis irreversible: el nervio dentro del diente se ha inflamado m\u00e1s all\u00e1 del punto en que puede calmarse por s\u00ed solo. Como la pulpa est\u00e1 sellada dentro de un diente r\u00edgido, la inflamaci\u00f3n no tiene a d\u00f3nde ir, y por eso el dolor se siente firme y profundo en lugar de una punzada breve.');
+        if (!s.sensations.has('throbbing')) ps.push('Sus respuestas incluyen se\u00f1ales de alarma que pueden indicar un nervio inflamado o una infecci\u00f3n.');
+        else ps.push('Un dolor constante y pulsante que aparece por s\u00ed solo \u2014 sin que nada caliente, fr\u00edo o duro toque el diente \u2014 es el cuadro cl\u00e1sico de una pulpitis irreversible: el nervio dentro del diente se ha inflamado m\u00e1s all\u00e1 del punto en que puede calmarse por s\u00ed solo. Como la pulpa est\u00e1 sellada dentro de un diente r\u00edgido, la inflamaci\u00f3n no tiene a d\u00f3nde ir, y por eso el dolor se siente firme y profundo en lugar de una punzada breve.');
         if (s.flags.has('swelling') || s.flags.has('fever') || s.flags.has('taste') || s.flags.has('loose')) {
-          ps.push('Tambi\u00e9n indic\u00f3 ' + flagList(s) + '. Junto con un diente pulsante, esas son las se\u00f1ales que los dentistas asocian con un absceso dental \u2014 una bolsa de infecci\u00f3n en la ra\u00edz. Las infecciones as\u00ed no se quedan quietas; pueden extenderse a la mand\u00edbula y los tejidos cercanos, por eso son las que atendemos el mismo d\u00eda.');
+          ps.push('Tambi\u00e9n indic\u00f3 ' + flagList(s) + '. Esas pueden ser se\u00f1ales de un absceso dental \u2014 una bolsa de infecci\u00f3n en la ra\u00edz. Las infecciones as\u00ed no se quedan quietas; pueden extenderse a la mand\u00edbula y los tejidos cercanos, por eso necesitan atenci\u00f3n pronta.');
         }
         if (s.impacts.has('sleep')) {
           ps.push('El dolor que lo despierta, o que empeora al acostarse, es un dato revelador. Estar acostado aumenta la presi\u00f3n en la cabeza y dentro de un diente ya inflamado, y ese patr\u00f3n casi nunca acompa\u00f1a a problemas menores.');
@@ -817,8 +819,8 @@
         'Si presenta dificultad para tragar o respirar, hinchaz\u00f3n que le cierra un ojo o fiebre alta, tr\u00e1telo como una emergencia m\u00e9dica y acuda a la sala de urgencias m\u00e1s cercana.'
       ],
       cta: {
-        head: 'Vamos a quitarle el dolor', sub: 'Reservamos tiempo cada d\u00eda para visitas urgentes. Llame ahora y mencione los resultados de su Navegador de S\u00edntomas.',
-        foot: '\u00bfFuera de horario? Env\u00ede el formulario y le contactaremos a primera hora.',
+        head: 'Ll\u00e1menos lo m\u00e1s temprano posible', sub: 'Reservamos tiempo la mayor\u00eda de los d\u00edas h\u00e1biles para visitas urgentes. Llame ahora y mencione los resultados de su Navegador de S\u00edntomas.',
+        foot: '\u00bfFuera de horario? Si tiene hinchaz\u00f3n, fiebre o dificultad para respirar o tragar, vaya a una sala de emergencias. Si no, env\u00ede el formulario y le responderemos dentro de un d\u00eda h\u00e1bil.',
         buttons: [
           { style:'sn-cta-primary', icon:'phone', label:'Llamar (972) 852-2222', hrefKey:'tel' },
           { style:'sn-cta-ghost', icon:'mail', label:'Cont\u00e1ctenos', hrefKey:'emergency' }
@@ -970,7 +972,7 @@
   $('#sn-share').addEventListener('click', async () => {
     track('share-result', 'result');
     var title = (($('#sn-result-title') || {}).textContent || 'Mi resultado de s\u00edntomas dentales').trim();
-    var recap = (($('#sn-recap') || {}).textContent || '').replace(/\s+/g, ' ').trim();
+    var recap = Array.from(document.querySelectorAll('#sn-recap .sn-chip')).map((x) => x.textContent.trim()).join(', ');
     var url = location.href.split('#')[0];
     var text = 'Spring Valley Dental \u2014 Verificador de S\u00edntomas\n\n' + title +
       (recap ? '\n\nReportado: ' + recap : '') +
@@ -1012,7 +1014,6 @@
       name:'Navegador de S\u00edntomas Dentales \u2014 ' + r.schemaName,
       about:{ '@type':'MedicalCondition', name:r.schemaName },
       audience:{ '@type':'Patient' }, inLanguage:'es',
-      lastReviewed:new Date().toISOString().split('T')[0],
       mainContentOfPage:{ '@type':'WebPageElement', text:r.assess(state).join(' ') },
       provider:{ '@type':'Dentist', name:'Spring Valley Dental Associates', telephone:CONFIG.phoneDisplay, url:'https://www.springvalleydentistry.com/' }
     };
@@ -1086,13 +1087,13 @@
   function prescreenAssessCopy() {
     const singular = preflags.size === 1;
     const intro = singular
-      ? 'El síntoma que indicó — ' + prescreenFlagList() + ' — es'
-      : 'Los síntomas que indicó — ' + prescreenFlagList() + ' — son';
+      ? 'El síntoma que indicó — ' + prescreenFlagList() + ' — puede ser señal'
+      : 'Los síntomas que indicó — ' + prescreenFlagList() + ' — pueden ser señales';
     const ps = [];
-    ps.push(intro + ' las señales que los dentistas asocian con una infección dental que se está extendiendo, no una contenida. Un problema contenido permanece en el diente. Estas señales indican que ha avanzado más allá del diente hacia el tejido circundante, y esa diferencia importa para el momento de actuar.');
+    ps.push(intro + ' de una infección dental que necesita atención pronta. Solo un examen puede confirmar la causa, y es importante que le vean cuanto antes.');
     ps.push('Las infecciones dentales no se resuelven solas. Siguen un camino predecible: la presión aumenta, el dolor se intensifica y el área afectada crece. Cuanto antes le veamos, más opciones tenemos y más sencillo será el tratamiento.');
     if (preflags.has('swallowing')) {
-      ps.push('La dificultad para tragar o abrir la boca es la señal que tratamos con mayor urgencia — puede indicar que la infección está cerca de las vías respiratorias. Si ese síntoma es grave o empeora, vaya a la sala de emergencias más cercana en lugar de esperar una cita dental.');
+      ps.push('La dificultad para tragar o abrir la boca es la señal que tratamos con mayor urgencia — puede indicar que la infección está cerca de las vías respiratorias. Si le cuesta tragar o respirar, vaya ahora a la sala de emergencias más cercana.');
     }
     return ps;
   }
@@ -1119,18 +1120,18 @@
     fill($('#sn-assess-body'), prescreenAssessCopy());
 
     fill($('#sn-visit-body'), [
-      'Reservamos turnos del mismo día específicamente para situaciones como la suya. Cuando llame, mencione que tiene ' + prescreenFlagList() + ' — eso le coloca al frente de la lista.',
-      'En su visita haremos una radiografía digital enfocada, evaluaremos cuánto se ha extendido la infección y le daremos alivio. Si un tratamiento de conducto puede resolverlo, lo discutiremos de inmediato. Si una extracción es la decisión correcta, explicamos por qué antes de hacer nada. Si se necesitan antibióticos primero, los recetamos en el momento. No se irá sin un plan claro y sin estar fuera de dolor.'
+      'Reservamos espacios de emergencia la mayoría de los días hábiles. Cuando llame, mencione que tiene ' + prescreenFlagList() + ' para que le digamos qué tan pronto debe venir.',
+      'En su visita haremos una radiografía digital enfocada, buscaremos la causa y trataremos de aliviar su dolor. Si un tratamiento de conducto puede resolverlo, lo discutiremos de inmediato. Si una extracción es la decisión correcta, explicamos por qué antes de hacer nada. Si se necesitan antibióticos primero, los recetamos. Nuestra meta es aliviar su dolor y darle un plan claro antes de que se vaya.'
     ]);
 
     fill($('#sn-timing-body'), [
       'Un absceso dental sin tratar no se estabiliza — progresa. Lo que comienza como una infección localizada puede avanzar hacia la mandíbula, el cuello o, en casos raros, las vías respiratorias. Esos casos son emergencias médicas, no dentales.',
-      'No lo decimos para alarmarle — la mayoría de las personas que vemos en esta etapa se tratan con éxito en una sola visita. Lo decimos porque la diferencia entre una solución sencilla el mismo día y una complicada casi siempre depende de qué tan rápido llamó alguien.'
+      'No lo decimos para alarmarle. Lo decimos porque la diferencia entre una solución sencilla el mismo día y una complicada casi siempre depende de qué tan rápido llamó alguien.'
     ]);
 
-    $('#sn-cta-head').textContent = 'Que le saquemos del dolor';
+    $('#sn-cta-head').textContent = 'Llámenos lo más temprano posible';
     $('#sn-cta-sub').textContent = 'Reservamos tiempo la mayoría de los días hábiles para visitas urgentes. Llame ahora y mencione sus síntomas al hacer la cita.';
-    $('#sn-cta-foot').textContent = '¿Fuera de horario? Envíe el formulario y nos pondremos en contacto a primera hora.';
+    $('#sn-cta-foot').textContent = '¿Fuera de horario? Si tiene hinchazón, fiebre o dificultad para respirar o tragar, vaya a una sala de emergencias. Si no, envíe el formulario y le responderemos dentro de un día hábil.';
 
     const ctaWrap = $('#sn-ctas'); ctaWrap.innerHTML = '';
     [
@@ -1140,6 +1141,7 @@
       const a = document.createElement('a');
       a.className = 'sn-cta ' + cta.style;
       a.href = cta.href;
+      if (cta.href.indexOf('tel:') !== 0) a.target = '_top';
       a.innerHTML = ICONS[cta.icon] + '<span>' + cta.label + '</span>';
       ctaWrap.appendChild(a);
     });
@@ -1181,6 +1183,7 @@
       const a = document.createElement('a');
       a.className = 'sn-cta ' + cta.style;
       a.href = cta.hrefKey === 'tel' ? ('tel:' + CONFIG.phone) : CONFIG.urls[cta.hrefKey];
+      if (cta.hrefKey !== 'tel') a.target = '_top';
       a.innerHTML = ICONS[cta.icon] + '<span>' + cta.label + '</span>';
       a.addEventListener('click', function () {
         track(cta.hrefKey === 'tel' ? 'call' : 'appointment',
@@ -1266,10 +1269,12 @@
     $('#sn-selected').hidden = true;
     state.sensations.clear(); state.flags.clear(); state.impacts.clear();
     $$('[aria-pressed]').forEach((el) => el.setAttribute('aria-pressed','false'));
-    $$('.sn-btn-primary').forEach((b) => { b.disabled = true; });
+    $$('.sn-btn-primary').forEach((b) => { if (b.id !== 'sn-preflag-cta') b.disabled = true; });
+    $('#sn-preflag-cta').style.display = 'none';
+    $('#sn-prescreen-skip').style.display = 'flex';
     const dyn = document.getElementById('symptom-schema-dynamic');
     if (dyn) dyn.remove();
-    showStep(1);
+    showPrescreen();
   });
 
   showPrescreen();

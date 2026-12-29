@@ -56,7 +56,8 @@
     pauseBtn.addEventListener('click', function () {
       paused = !paused;
       pauseBtn.setAttribute('aria-pressed', paused ? 'true' : 'false');
-      pauseBtn.setAttribute('aria-label', paused ? 'Play slideshow' : 'Pause slideshow');
+      var ES = (document.documentElement.lang || '').indexOf('es') === 0;
+      pauseBtn.setAttribute('aria-label', paused ? (ES ? 'Reanudar presentaci\u00f3n' : 'Play slideshow') : (ES ? 'Pausar presentaci\u00f3n' : 'Pause slideshow'));
       var use = pauseBtn.querySelector('use');
       if (use) {
         use.setAttribute('href', PREFIX + 'images/icons-sprite.svg#i-player-' + (paused ? 'play' : 'pause'));

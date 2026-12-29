@@ -51,7 +51,7 @@
     {
       "@type": "Question",
       "name": "Should I worry about gums that bleed when I brush or floss?",
-      "acceptedAnswer": { "@type": "Answer", "text": "Healthy gums do not bleed. Consistent bleeding when brushing or flossing is the most common early sign of gingivitis, which affects up to 90% of adults and is fully reversible with a professional cleaning. Left untreated it can progress to periodontitis, which permanently destroys the bone that supports your teeth." }
+      "acceptedAnswer": { "@type": "Answer", "text": "Healthy gums do not bleed. Consistent bleeding when brushing or flossing is the most common early sign of gingivitis, which is common and is fully reversible with a professional cleaning. Left untreated it can progress to periodontitis, which permanently destroys the bone that supports your teeth." }
     },
     {
       "@type": "Question",
@@ -396,6 +396,7 @@
   .sn-scale-labels span:first-child { max-width: 9ch; }
 }
 </style>
+<style>#standalone-sitebar[hidden]{display:none!important}</style>
 </head>
 <body style="margin:0;background:transparent;">
 
@@ -419,7 +420,7 @@
   <p>A quick zing with sweets usually means sugar is reaching the dentin through worn enamel, a developing cavity, or a leaking filling. Caught early, this is one of the most affordable problems to treat. Left alone, the decay moves toward the nerve and the fix becomes larger. A dental exam within a few days is the right move.</p>
 
   <h3>Should I worry about gums that bleed when I brush or floss?</h3>
-  <p>Healthy gums do not bleed. Consistent bleeding while brushing or flossing is the most common early sign of gingivitis, plaque-driven inflammation along the gumline that affects up to 90% of adults. At this stage it is completely reversible with a professional cleaning. Untreated, it can progress to periodontitis, which permanently destroys the bone that holds your teeth in place.</p>
+  <p>Healthy gums do not bleed. Consistent bleeding while brushing or flossing is the most common early sign of gingivitis, plaque-driven inflammation along the gumline that is very common. At this stage it is completely reversible with a professional cleaning. Untreated, it can progress to periodontitis, which permanently destroys the bone that holds your teeth in place.</p>
 
   <h3>When is a toothache a dental emergency?</h3>
   <p>Treat tooth pain as urgent when it is constant and throbbing, comes with facial or gum swelling, fever, a bad or salty taste near the tooth, a loose adult tooth, or pain bad enough to wake you from sleep. These point to active infection that can spread to the jaw, sinuses, or neck. Call an emergency dentist the same day at (972) 852-2222.</p>
@@ -777,8 +778,8 @@
     phone: '+19728522222',
     phoneDisplay: '(972) 852-2222',
     urls: {
-      contact: 'https://www.springvalleydentistry.com/contact.html?utm_source=symptom_navigator&utm_medium=widget&utm_campaign=triage',
-      emergency: 'https://www.springvalleydentistry.com/emergency.html?utm_source=symptom_navigator&utm_medium=widget&utm_campaign=triage_emergency'
+      contact: 'contact.html',
+      emergency: 'contact.html'
     },
     stepNames: ['Location', 'Sensation', 'Severity', 'Warning signs', 'Duration', 'Daily impact'],
     labels: {
@@ -798,9 +799,10 @@
       schemaName: 'Urgent toothache evaluation \u2014 possible nerve inflammation or dental infection',
       assess: (s) => {
         const ps = [];
-        ps.push('A constant, throbbing ache that shows up on its own \u2014 without anything hot, cold, or hard touching the tooth \u2014 is the classic picture of irreversible pulpitis: the nerve inside the tooth has become inflamed past the point where it can settle down on its own. Because the pulp is sealed inside a rigid tooth, the swelling has nowhere to go, which is exactly why the pain feels steady and deep rather than a quick twinge.');
+        if (!s.sensations.has('throbbing')) ps.push('Your answers include warning signs that can point to an inflamed nerve or an infection.');
+        else ps.push('A constant, throbbing ache that shows up on its own \u2014 without anything hot, cold, or hard touching the tooth \u2014 is the classic picture of irreversible pulpitis: the nerve inside the tooth has become inflamed past the point where it can settle down on its own. Because the pulp is sealed inside a rigid tooth, the swelling has nowhere to go, which is exactly why the pain feels steady and deep rather than a quick twinge.');
         if (s.flags.has('swelling') || s.flags.has('fever') || s.flags.has('taste') || s.flags.has('loose')) {
-          ps.push('You also flagged ' + flagList(s) + '. Alongside a throbbing tooth, those are the signs dentists associate with a dental abscess \u2014 a pocket of infection at the root. Infections like this don\u2019t stay put; they can move into the jaw and surrounding tissue, so they\u2019re the ones we make room for the same day.');
+          ps.push('You also flagged ' + flagList(s) + '. Those can be signs of a dental abscess \u2014 a pocket of infection at the root. Infections like this don\u2019t stay put; they can move into the jaw and surrounding tissue, so they need prompt care.');
         }
         if (s.impacts.has('sleep')) {
           ps.push('Pain that wakes you, or gets worse when you lie down, is a telling detail. Lying flat raises pressure in the head and inside an already-inflamed tooth, and that pattern almost never comes with minor problems.');
@@ -820,8 +822,8 @@
         'If you develop trouble swallowing or breathing, swelling that\u2019s closing an eye, or a high fever, treat it as a medical emergency and go to the nearest ER.'
       ],
       cta: {
-        head: 'Let\u2019s get you out of pain', sub: 'We hold time for urgent visits on most business days. Call now and mention your Symptom Navigator results.',
-        foot: 'After hours? Send the form and we\u2019ll reach out first thing.',
+        head: 'Call us as early as you can', sub: 'We hold time for urgent visits on most business days. Call now and mention your Symptom Navigator results.',
+        foot: 'After hours? For swelling, fever, or trouble breathing or swallowing, go to an emergency room. Otherwise send the form and we\u2019ll reply within one business day.',
         buttons: [
           { style:'sn-cta-primary', icon:'phone', label:'Call (972) 852-2222', hrefKey:'tel' },
           { style:'sn-cta-ghost', icon:'mail', label:'Contact Us', hrefKey:'emergency' }
@@ -946,7 +948,6 @@
       name:'Dental Symptom Navigator \u2014 ' + r.schemaName,
       about:{ '@type':'MedicalCondition', name:r.schemaName },
       audience:{ '@type':'Patient' },
-      lastReviewed:new Date().toISOString().split('T')[0],
       mainContentOfPage:{ '@type':'WebPageElement', text:r.assess(state).join(' ') },
       provider:{ '@type':'Dentist', name:'Spring Valley Dental Associates', telephone:CONFIG.phoneDisplay, url:'https://www.springvalleydentistry.com/' }
     };
@@ -1024,7 +1025,7 @@
   $('#sn-share').addEventListener('click', async () => {
     track('share-result', 'result');
     var title = (($('#sn-result-title') || {}).textContent || 'My dental symptom result').trim();
-    var recap = (($('#sn-recap') || {}).textContent || '').replace(/\s+/g, ' ').trim();
+    var recap = Array.from(document.querySelectorAll('#sn-recap .sn-chip')).map((x) => x.textContent.trim()).join(', ');
     var url = location.href.split('#')[0];
     var text = 'Spring Valley Dental \u2014 Symptom Check\n\n' + title +
       (recap ? '\n\nReported: ' + recap : '') +
@@ -1089,13 +1090,13 @@
   function prescreenAssessCopy() {
     const singular = preflags.size === 1;
     const intro = singular
-      ? 'The symptom you flagged — ' + prescreenFlagList() + ' — is'
-      : 'The symptoms you flagged — ' + prescreenFlagList() + ' — are';
+      ? 'The symptom you flagged — ' + prescreenFlagList() + ' — can be a sign'
+      : 'The symptoms you flagged — ' + prescreenFlagList() + ' — can be signs';
     const ps = [];
-    ps.push(intro + ' the signs dentists associate with a spreading dental infection, not a contained one. A contained problem stays in the tooth. These signs mean it has moved beyond the tooth into surrounding tissue, and that distinction matters for timing.');
+    ps.push(intro + ' of a dental infection that needs prompt care. Only an exam can confirm the cause, and how soon you are seen matters.');
     ps.push('Dental infections don’t resolve on their own. They follow a predictable path: the pressure builds, the pain intensifies, and the area of involvement grows. The earlier we see you, the more options we have and the simpler the treatment.');
     if (preflags.has('swallowing')) {
-      ps.push('Difficulty swallowing or opening your mouth is the one sign we treat as the most urgent — it can indicate the infection is near the airway. If that symptom is severe or worsening, go to the nearest emergency room rather than waiting for a dental appointment.');
+      ps.push('Difficulty swallowing is the one sign we treat as the most urgent — it can indicate the infection is near the airway. If you have trouble swallowing or breathing, go to the nearest emergency room now.');
     }
     return ps;
   }
@@ -1123,18 +1124,18 @@
     fill($('#sn-assess-body'), prescreenAssessCopy());
 
     fill($('#sn-visit-body'), [
-      'We reserve same-day slots specifically for situations like yours. When you call, mention that you have ' + prescreenFlagList() + ' — that moves you to the front of the line.',
-      'At your visit we’ll take a focused digital X-ray, assess how far the infection has spread, and get you comfortable. If a root canal can resolve it we’ll discuss that immediately. If an extraction is the right call, we explain why before we do anything. If antibiotics are needed first, we prescribe them on the spot. You won’t leave without a clear plan and without being out of pain.'
+      'We hold same-day emergency slots on most business days. When you call, mention that you have ' + prescreenFlagList() + ' so we can tell you how soon to come in.',
+      'At your visit we’ll take a focused digital X-ray, look for the cause, and work on easing your pain. If a root canal can resolve it we’ll discuss that immediately. If an extraction is the right call, we explain why before we do anything. If antibiotics are needed first, we prescribe them. Our goal is to ease your pain and give you a clear plan before you leave.'
     ]);
 
     fill($('#sn-timing-body'), [
       'A dental abscess left untreated doesn’t plateau — it progresses. What starts as a localized infection can move into the jaw, the neck, or in rare cases the airway. Those cases are medical emergencies, not dental ones.',
-      'We’re not saying that to alarm you — most people we see at this stage are treated successfully in one visit. We’re saying it because the difference between a straightforward same-day fix and a complicated one is almost always how quickly someone called.'
+      'We’re not saying that to alarm you. We’re saying it because the difference between a straightforward same-day fix and a complicated one is almost always how quickly someone called.'
     ]);
 
-    $('#sn-cta-head').textContent = 'Let’s get you out of pain';
+    $('#sn-cta-head').textContent = 'Call us as early as you can';
     $('#sn-cta-sub').textContent = 'We hold time for urgent visits on most business days. Call now and mention your symptoms when you book.';
-    $('#sn-cta-foot').textContent = 'After hours? Send the form and we’ll reach out first thing.';
+    $('#sn-cta-foot').textContent = 'After hours? For swelling, fever, or trouble breathing or swallowing, go to an emergency room. Otherwise send the form and we’ll reply within one business day.';
 
     const ctaWrap = $('#sn-ctas'); ctaWrap.innerHTML = '';
     [
@@ -1144,6 +1145,7 @@
       const a = document.createElement('a');
       a.className = 'sn-cta ' + cta.style;
       a.href = cta.href;
+      if (cta.href.indexOf('tel:') !== 0) a.target = '_top';
       a.innerHTML = ICONS[cta.icon] + '<span>' + cta.label + '</span>';
       ctaWrap.appendChild(a);
     });
@@ -1185,6 +1187,7 @@
       const a = document.createElement('a');
       a.className = 'sn-cta ' + cta.style;
       a.href = cta.hrefKey === 'tel' ? ('tel:' + CONFIG.phone) : CONFIG.urls[cta.hrefKey];
+      if (cta.hrefKey !== 'tel') a.target = '_top';
       a.innerHTML = ICONS[cta.icon] + '<span>' + cta.label + '</span>';
       a.addEventListener('click', function () {
         track(cta.hrefKey === 'tel' ? 'call' : 'appointment',

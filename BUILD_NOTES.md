@@ -42,6 +42,11 @@ Confirmed by Shane on Dec 29, 2026. Use these everywhere, in both languages, inc
 19. Text colors pass WCAG AA. Re-run an axe-core scan at 390, 988 and 1280px before each release, and keep accessibility.html accurate.
 20. good-faith-estimate.html follows the CMS notice. Check it against cms.gov/nosurprises once a year.
 21. No unsourced statistics, response times in hours, or "never sent to a specialist".
+22. Symptom Checker links to other pages carry no campaign tags and all go to the same contact page. Links inside the embedded checker and Smile Planner need `target="_top"`.
+23. Google Analytics must not load after a visitor opts out or sends Global Privacy Control (`js/analytics.js`).
+24. Office hours use Dallas time (`SVD_NOW` in `js/core.js`). Saturday shows "By appt" on the first Saturday of the month only.
+25. Any "same-day" promise is limited to "most business days" / "la mayoría de los días hábiles".
+26. Every quote shown as a Google review must be a named review the practice can point to. Never publish an unnamed one.
 
 ---
 

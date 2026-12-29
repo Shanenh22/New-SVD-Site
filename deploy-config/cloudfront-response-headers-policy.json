@@ -1,34 +1,43 @@
 {
-  "_comment": "CloudFront Response Headers Policy for springvalleydentistry.com (updated Dec 2026: SAMEORIGIN because the symptom checker and smile planner load in same-site frames). Create via: aws cloudfront create-response-headers-policy --response-headers-policy-config file://cloudfront-response-headers-policy.json  — then attach the policy to the distribution's default cache behavior. CSP is REPORT-ONLY on purpose: watch the console/reports for violations for 2-4 weeks, then move the same value to contentSecurityPolicy with override true.",
-  "ResponseHeadersPolicyConfig": {
-    "Name": "svd-security-headers-v5",
-    "Comment": "Security baseline for Spring Valley Dental static site",
-    "SecurityHeadersConfig": {
-      "StrictTransportSecurity": {
-        "Override": true,
-        "AccessControlMaxAgeSec": 31536000,
-        "IncludeSubdomains": true,
-        "Preload": false
-      },
-      "ContentTypeOptions": { "Override": true },
-      "FrameOptions": { "Override": true, "FrameOption": "SAMEORIGIN" },
-      "ReferrerPolicy": { "Override": true, "ReferrerPolicy": "strict-origin-when-cross-origin" },
-      "XSSProtection": { "Override": true, "Protection": true, "ModeBlock": true }
+  "Name": "svd-security-headers-v5",
+  "Comment": "Security baseline for Spring Valley Dental static site",
+  "SecurityHeadersConfig": {
+    "StrictTransportSecurity": {
+      "Override": true,
+      "AccessControlMaxAgeSec": 31536000,
+      "IncludeSubdomains": true,
+      "Preload": false
     },
-    "CustomHeadersConfig": {
-      "Quantity": 2,
-      "Items": [
-        {
-          "Header": "Content-Security-Policy-Report-Only",
-          "Value": "default-src 'self'; script-src 'self' https://www.googletagmanager.com https://files.withcherry.com https://plausible.io; connect-src 'self' https://cl60q7omuj.execute-api.us-east-2.amazonaws.com https://www.google-analytics.com https://analytics.google.com https://plausible.io; img-src 'self' data: https://www.google.com https://maps.gstatic.com https://maps.googleapis.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; frame-src 'self' https://www.google.com https://*.withcherry.com; base-uri 'self'; form-action 'self' https://cl60q7omuj.execute-api.us-east-2.amazonaws.com",
-          "Override": true
-        },
-        {
-          "Header": "Permissions-Policy",
-          "Value": "camera=(), microphone=(), geolocation=(), payment=()",
-          "Override": true
-        }
-      ]
+    "ContentTypeOptions": {
+      "Override": true
+    },
+    "FrameOptions": {
+      "Override": true,
+      "FrameOption": "SAMEORIGIN"
+    },
+    "ReferrerPolicy": {
+      "Override": true,
+      "ReferrerPolicy": "strict-origin-when-cross-origin"
+    },
+    "XSSProtection": {
+      "Override": true,
+      "Protection": true,
+      "ModeBlock": true
     }
+  },
+  "CustomHeadersConfig": {
+    "Quantity": 2,
+    "Items": [
+      {
+        "Header": "Content-Security-Policy-Report-Only",
+        "Value": "default-src 'self'; script-src 'self' 'unsafe-inline' https://www.googletagmanager.com https://files.withcherry.com https://plausible.io; connect-src 'self' https://cl60q7omuj.execute-api.us-east-2.amazonaws.com https://*.google-analytics.com https://*.analytics.google.com https://www.googletagmanager.com https://www.google.com https://plausible.io; img-src 'self' data: https://*.google-analytics.com https://www.googletagmanager.com https://www.google.com https://maps.gstatic.com https://maps.googleapis.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; frame-src 'self' https://www.google.com https://*.withcherry.com; base-uri 'self'; form-action 'self' https://cl60q7omuj.execute-api.us-east-2.amazonaws.com",
+        "Override": true
+      },
+      {
+        "Header": "Permissions-Policy",
+        "Value": "camera=(), microphone=(), geolocation=(), payment=()",
+        "Override": true
+      }
+    ]
   }
 }

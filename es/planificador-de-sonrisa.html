@@ -318,6 +318,7 @@ html, body { margin: 0; padding: 0; background: transparent; }
   .sp-nav { margin-top: 18px; }
 }
 </style>
+<style>#standalone-sitebar[hidden]{display:none!important}</style>
 </head>
 <body>
 
@@ -366,7 +367,7 @@ html, body { margin: 0; padding: 0; background: transparent; }
   <div class="sp-redirect" id="sp-redirect" hidden>
     <p class="sp-q" id="sp-redir-title"></p>
     <p id="sp-redir-body"></p>
-    <a class="sp-btn sp-btn-primary" id="sp-redir-cta" href="symptom-navigator.html"></a>
+    <a class="sp-btn sp-btn-primary" id="sp-redir-cta" target="_top" href="symptom-navigator.html"></a>
     <div class="sp-nav">
       <button type="button" class="sp-btn sp-btn-ghost" id="sp-redir-back" style="flex:1"></button>
     </div>
@@ -604,7 +605,7 @@ html, body { margin: 0; padding: 0; background: transparent; }
         what: [
           'Una revisi\u00f3n r\u00e1pida de que su esmalte y enc\u00edas est\u00e9n listos',
           'El tratamiento en consultorio aclara varios tonos en aproximadamente una hora',
-          'Hay guardas para llevar a casa si prefiere resultados graduales'
+          'Hay cubetas para usar en casa si prefiere resultados graduales'
         ],
         price: '$400\u2013$800', unit: 'sesi\u00f3n en consultorio',
         time: 'El blanqueamiento en consultorio da resultados visibles en una sola visita \u2014 ideal si tiene un evento pr\u00f3ximo.',
@@ -727,7 +728,7 @@ html, body { margin: 0; padding: 0; background: transparent; }
   /* ── postMessage bridge (mirrors symptom navigator) ─────────────── */
   function post(msg) { try { if (window.parent !== window) window.parent.postMessage(msg, '*'); } catch (e) {} }
   var GA_MAP = { 'planner-start':'planner_start',
-    'prescreen-pain-redirect':'planner_pain_redirect', 'call':'phone_call',
+ 'call':'phone_call',
     'appointment':'appointment_click', 'email-capture':'planner_email_capture' };
   function track(event, location) {
     if (window.parent !== window) {
@@ -803,6 +804,8 @@ html, body { margin: 0; padding: 0; background: transparent; }
   });
   $('sp-redir-cta').addEventListener('click', function () { track('navigator-crosslink', 'planner'); });
 
+  function focusOn(id) { var n = $(id); if (n) { n.setAttribute('tabindex', '-1'); n.focus({ preventScroll: true }); } }
+
   /* ── question flow ───────────────────────────────────────────────── */
   function render() {
     el.prescreen.hidden = true;
@@ -827,7 +830,7 @@ html, body { margin: 0; padding: 0; background: transparent; }
         setTimeout(function () {
           advancing = false;
           if (step === C.questions.length - 1) { showResult(); }
-          else { step++; render(); scrollTop(); }
+          else { step++; render(); scrollTop(); focusOn('sp-q-text'); }
         }, 200);
       }));
     });
@@ -849,6 +852,7 @@ html, body { margin: 0; padding: 0; background: transparent; }
     resultKey = route(answers);
     showResultFor(resultKey);
     scrollTop();
+    focusOn('sp-result-title');
   }
   function showResultFor(key) {
     resultKey = key;
@@ -884,8 +888,9 @@ html, body { margin: 0; padding: 0; background: transparent; }
     $('sp-h-invest').textContent = C.hInvest;
     $('sp-price').textContent = r.price;
     $('sp-price-unit').textContent = r.unit;
-    $('sp-price-note').innerHTML = C.financeNote + ' <a href="' + r.url + '">' + C.learnMore(r.title.replace('\u00AE', '')) + '</a>';
+    $('sp-price-note').innerHTML = C.financeNote + ' <a target="_top" href="' + r.url + '">' + C.learnMore(r.title.replace('\u00AE', '')) + '</a>';
 
+    $('sp-price-note').querySelectorAll('a').forEach(function (a) { a.target = '_top'; });
     $('sp-h-time').textContent = C.hTime;
     $('sp-time-body').textContent = (answers.when === 'soon' && r.timeSoon) ? r.timeSoon : r.time;
 
@@ -952,6 +957,7 @@ html, body { margin: 0; padding: 0; background: transparent; }
       body: JSON.stringify({
         subject: EMAIL.subject,
         from_name: 'Smile Planner — Spring Valley Dental Website',
+        name: 'Smile Planner visitor',
         email: val,
         message: 'Planner result: ' + (r.title || resultKey || '-') +
                  '\nAnswers: ' + (recap || '(opened via shared link — no answers)') +

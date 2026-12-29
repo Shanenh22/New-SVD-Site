@@ -6,13 +6,21 @@ Uploading the files is not enough. Steps 2 to 4 fix problems that can only be fi
 
 ## 1. Upload the site files
 
-Upload the website only. Leave out repository files:
+First copy the current bucket, so it can be put back exactly as it was:
+
+```
+aws s3 sync s3://YOUR-BUCKET ./backup-before-jan-2027
+```
+
+Then upload the website only. Leave out repository files:
 
 ```
 aws s3 sync . s3://YOUR-BUCKET --delete \
   --exclude ".git/*" --exclude ".gitattributes" --exclude "*.md" \
-  --exclude "build.py" --exclude "templates/*" --exclude "deploy-config/*"
+  --exclude "build.py" --exclude "templates/*" --exclude "deploy-config/*" --exclude ".nojekyll"
 ```
+
+`--delete` does not remove files that match an `--exclude` rule. If `build.py`, `templates/`, `deploy-config/` or `*.md` files from an earlier upload are already in the bucket, delete them by hand.
 
 Before you run it with `--delete`, run it once with `--dryrun` and check that nothing outside this site (for example, stored contact form messages) is in the same bucket.
 
@@ -62,12 +70,12 @@ curl -sI https://www.springvalleydentistry.com/no-such-page.html      # 404
 curl -s  https://www.springvalleydentistry.com/data/reviews.json | head -8   # 4.9 and 225
 ```
 
-Then send one test message from `/contact.html` and one from `/es/contacto.html`, and confirm the office receives both.
+Then send one test message from `/contact.html` and one from `/es/contacto.html`, and confirm the office receives both. Also finish the Smile Planner on `/smile-planner.html`, enter an email under "Want this plan in writing?", and confirm the office receives it.
 
 ## Optional: security headers
 
-`cloudfront-response-headers-policy.json` was corrected in this release. The earlier version would have blocked the symptom checker and Smile Planner, and still listed the retired form service. Test before you enforce it.
+`cloudfront-response-headers-policy.json` was corrected in this release. The earlier version would have blocked the symptom checker and Smile Planner, and still listed the retired form service. Its content policy is report-only: watch the reports for 2 to 4 weeks before enforcing it. Create it with `aws cloudfront create-response-headers-policy --response-headers-policy-config file://cloudfront-response-headers-policy.json`, then attach it to the default behavior.
 
 ## Rollback
 
-Upload the previous release from Git commit `24b186a`, then invalidate `/*`.
+Upload the backup from step 1 (or the previous release from Git commit `24b186a`), then invalidate `/*`.

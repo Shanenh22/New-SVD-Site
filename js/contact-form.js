@@ -17,7 +17,7 @@
               el.style.display = show ? 'flex' : 'none';
               el.setAttribute('aria-live', 'assertive');
             }
-            if (input) {
+            if (input) { input.setAttribute('aria-invalid', show ? 'true' : 'false');
               if (show) input.classList.add('form-field-error');
               else      input.classList.remove('form-field-error');
             }
@@ -87,6 +87,12 @@
               if (!ok) valid = false;
             });
 
+            var msgEl = document.getElementById('message'), msgErr = document.getElementById('message-error');
+            var needMsg = fields.service.el && fields.service.el.value === 'other' && msgEl && !msgEl.value.trim();
+            if (msgErr) { msgErr.textContent = needMsg ? 'Please tell us how we can help.' : ''; msgErr.hidden = !needMsg; }
+            if (msgEl) msgEl.setAttribute('aria-invalid', needMsg ? 'true' : 'false');
+            if (needMsg) { valid = false; if (!firstBad) firstBad = msgEl; }
+
             if (!valid) {
               if (firstBad) firstBad.focus();
               return;
@@ -129,7 +135,7 @@
             })
             .catch(function() {
               setLoading(false);
-              showError('Network error. Please check your connection and try again.');
+              showError('Your request didn’t go through. Check your connection and try again, or call (972) 852-2222.');
             });
           });
 

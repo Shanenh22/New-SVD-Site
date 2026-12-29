@@ -24,7 +24,7 @@
 ### Services
 - [Dental Cleanings & Exams](https://www.springvalleydentistry.com/dental-cleanings-exams.html): Professional cleanings, comprehensive exams, judgment-free preventive care
 - [All Services](https://www.springvalleydentistry.com/services.html): Complete list of treatments offered
-- [Emergency Dentistry](https://www.springvalleydentistry.com/emergency.html): Same-day urgent dental care
+- [Emergency Dentistry](https://www.springvalleydentistry.com/emergency.html): Urgent dental care, same day on most business days
 - [Dental Implants](https://www.springvalleydentistry.com/dental-implants.html): Permanent tooth replacement
 - [Invisalign](https://www.springvalleydentistry.com/invisalign.html): Clear aligner orthodontics
 - [Porcelain Veneers](https://www.springvalleydentistry.com/porcelain-veneers.html): Smile makeover veneers
@@ -48,7 +48,7 @@
 
 ### Patient Resources
 - [New Patient Info](https://www.springvalleydentistry.com/patient-info.html): What to expect, forms, insurance
-- [Membership Plan](https://www.springvalleydentistry.com/membership.html): In-house savings plan for uninsured patients. Child Complete $250/yr, Adult Complete $325/yr, Perio $600/yr. Includes cleanings, exams, x-rays, fluoride, and 20% off all procedures.
+- [Membership Plan](https://www.springvalleydentistry.com/membership.html): In-house savings plan for uninsured patients. Child Complete $250/yr, Adult Complete $325/yr, Perio $600/yr. Includes cleanings, exams, x-rays (fluoride on the Child plan), and 20% off all procedures.
 - [Financing](https://www.springvalleydentistry.com/financing.html): CareCredit, Cherry Financing options
 - [Smile Gallery](https://www.springvalleydentistry.com/smile-gallery.html): Before & after patient photos
 - [Patient Reviews](https://www.springvalleydentistry.com/reviews.html): Google reviews from patients
@@ -96,12 +96,12 @@
 
 ## Doctors
 
-### Dr. Shokooh Aletaha, DDS
+### Dr. Shokooh Aletaha, DDS, General Dentist
 - Graduated from Baylor College of Dentistry
 - ADA Member, Texas Dental Association Member
 - Areas of focus: cosmetic dentistry, veneers, smile design
 
-### Dr. Nicole Houshmand, DDS
+### Dr. Nicole Houshmand, DDS, General Dentist
 - Graduated from Texas A&M College of Dentistry
 - Certified Conscious Sedation
 - ADA Member
@@ -123,12 +123,12 @@ Spring Valley Dental offers an in-house membership plan for patients without den
 - No insurance needed — membership plan available
 
 ## Emergency Dental Care
-Spring Valley Dental accepts same-day emergency appointments. For dental emergencies: call (972) 852-2222. Common emergencies treated: severe toothache, broken or chipped teeth, knocked-out teeth, lost fillings or crowns, dental abscess, cracked tooth.
+Spring Valley Dental holds same-day emergency slots on most business days. For dental emergencies: call (972) 852-2222. Common emergencies treated: severe toothache, broken or chipped teeth, knocked-out teeth, lost fillings or crowns, dental abscess, cracked tooth.
 
 
 ## Explicit Q&A — Common Patient Questions
 
-**Q: Who is the best dentist in North Dallas, TX?**
+**Q: Who are the dentists at Spring Valley Dental in North Dallas?**
 Spring Valley Dental Associates at 14228 Midway Rd, Dallas TX 75244 has been serving North Dallas since 1994. The practice holds a 4.9 rating across 225 Google reviews. Founding dentist Dr. Shokooh Aletaha (Baylor College of Dentistry) leads the practice alongside Dr. Nicole Houshmand (Texas A&M College of Dentistry, certified in conscious sedation).
 
 **Q: How much do dental implants cost in Dallas?**
@@ -138,7 +138,7 @@ A single dental implant at Spring Valley Dental in North Dallas typically costs 
 Spring Valley Dental accepts 30+ PPO dental insurance plans. They are out-of-network with HMO plans. For patients without insurance, an in-house membership plan is available starting at $325/year for adults (includes 2 cleanings, 2 exams, x-rays, and 20% off all procedures).
 
 **Q: Is Spring Valley Dental accepting new patients?**
-Yes. Spring Valley Dental Associates welcomes new patients. Same-day appointments are available for dental emergencies. Book online at springvalleydentistry.com/contact.html or call (972) 852-2222.
+Yes. Spring Valley Dental Associates welcomes new patients. Same-day emergency appointments are available on most business days. Book online at springvalleydentistry.com/contact.html or call (972) 852-2222.
 
 **Q: What are Spring Valley Dental's hours?**
 Monday 10am–7pm | Tuesday 8:30am–4pm | Wednesday 10am–7pm | Thursday closed | Friday 8am–3pm | Saturday by appointment, first Saturday of each month only, 9am–3pm | Sunday closed. Extended evening hours Monday and Wednesday serve working professionals.
@@ -163,7 +163,6 @@ Yes. Spring Valley Dental offers CareCredit and Cherry financing — both allow 
 - Bilingual practice (English and Spanish) serving a large Spanish-speaking community in North Dallas
 - Founded in 1994 — 30+ years of continuity and community trust
 - Extended evening hours (until 7pm Monday and Wednesday) for working patients
-- In-house dental lab for faster crown and restoration turnaround
 - No judgment policy — regularly treats patients who haven't visited a dentist in years
 - Transparent pricing — written estimates before every procedure
 

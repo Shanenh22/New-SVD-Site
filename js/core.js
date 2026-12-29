@@ -19,10 +19,23 @@
          note: 'First Saturday of each month only, 9 AM to 3 PM, by appointment. Call (972) 852-2222 to schedule.' }
   };
 
+  /* Office time, whatever the visitor's own time zone is. */
+  function dallasNow() {
+    try {
+      var d = new Date(new Date().toLocaleString('en-US', { timeZone: 'America/Chicago' }));
+      if (!isNaN(d.getTime())) return d;
+    } catch (e) {}
+    return new Date();
+  }
+  window.SVD_NOW = dallasNow;
+  /* Saturday: open the first Saturday of the month only, by appointment. */
+  function firstSaturday(now) { return now.getDay() === 6 && now.getDate() <= 7; }
+  window.SVD_FIRST_SAT = firstSaturday;
+
   function isOpen(day) {
     var h = HOURS[day];
     if (!h || h.open === null) return false;
-    var now = new Date();
+    var now = dallasNow();
     var tm  = now.getHours() * 60 + now.getMinutes();
     return tm >= h.open && tm < h.close;
   }
@@ -59,7 +72,9 @@
     var closeBtn = document.getElementById('drawer-close');
     if (!burger || !drawer || !overlay) return;
 
+    var hideTimer = null;
     function open() {
+      clearTimeout(hideTimer);
       drawer.hidden = false;
       requestAnimationFrame(function () {
         drawer.classList.add('open');
@@ -75,7 +90,8 @@
       overlay.classList.remove('open');
       burger.setAttribute('aria-expanded', 'false');
       document.body.style.overflow = '';
-      setTimeout(function () { drawer.hidden = true; }, 320);
+      clearTimeout(hideTimer);
+      hideTimer = setTimeout(function () { drawer.hidden = true; }, 320);
       burger.focus();
     }
 
@@ -159,10 +175,11 @@
   function applyHours(containerId, rowSel, daySel) {
     var container = document.getElementById(containerId);
     if (!container) return;
-    var today = new Date().getDay();
+    var today = dallasNow().getDay();
     var h     = HOURS[today] || {};
     var open  = isOpen(today);
-    var byAppt = (h.open === null && !!h.note); // appointment-only day (e.g. Saturday)
+    var byAppt = firstSaturday(dallasNow());
+    var ES = (document.documentElement.lang || '').indexOf('es') === 0;
 
     container.querySelectorAll(rowSel).forEach(function (row) {
       var d = parseInt(row.getAttribute('data-day'), 10);
@@ -174,17 +191,14 @@
       var pill = document.createElement('span');
       if (open) {
         pill.className = 'live-pill';
-        pill.textContent = 'Open now';
-        pill.setAttribute('aria-label', 'Currently open');
+        pill.textContent = ES ? 'Abierto' : 'Open now';
       } else if (byAppt) {
         pill.className = 'live-pill appt';
-        pill.textContent = 'By appt';
-        pill.setAttribute('aria-label', 'Open by appointment today');
+        pill.textContent = ES ? 'Con cita' : 'By appt';
         if (h.note) pill.setAttribute('title', h.note);
       } else {
         pill.className = 'live-pill closed';
-        pill.textContent = 'Closed';
-        pill.setAttribute('aria-label', 'Currently closed');
+        pill.textContent = ES ? 'Cerrado' : 'Closed';
       }
       dayEl.appendChild(pill);
     });
@@ -607,13 +621,16 @@
     return h + (m ? ':' + (m < 10 ? '0' : '') + m : ':00') + ' ' + ap;
   }
   function openNow() {
-    var now = new Date(), h = H[now.getDay()];
+    var now = window.SVD_NOW(), h = H[now.getDay()];
     if (!h || h.open === null || h.open == null) return false;
     var tm = now.getHours() * 60 + now.getMinutes();
     return tm >= h.open && tm < h.close;
   }
   function nextOpenText() {
-    var day = new Date().getDay();
+    var now = window.SVD_NOW(), day = now.getDay(), t = H[day];
+    if (t && t.open != null && now.getHours() * 60 + now.getMinutes() < t.open) {
+      return (ES ? 'hoy a las ' : 'today at ') + fmt(t.open);
+    }
     for (var i = 1; i <= 7; i++) {
       var d = (day + i) % 7, h = H[d];
       if (h && h.open != null) {
@@ -630,6 +647,11 @@
     ribbon.textContent = ES ? '\u25cf Abierto ahora \u2014 ll\u00e1menos directamente'
                             : '\u25cf Open now \u2014 call us directly';
     ribbon.style.cssText = 'background:#0F6E56;color:#fff;font-size:11px;font-weight:600;text-align:center;padding:4px 0;letter-spacing:.04em;display:block';
+    if (callLabel) callLabel.textContent = ES ? 'Llamar ahora' : 'Call now';
+  } else if (window.SVD_FIRST_SAT(window.SVD_NOW()) && window.SVD_NOW().getHours() < 15) {
+    ribbon.textContent = ES ? '\u25cf Hoy abierto solo con cita, de 9 AM a 3 PM'
+                            : '\u25cf Open today by appointment only, 9 AM to 3 PM';
+    ribbon.style.cssText = 'background:#1A4D6B;color:#fff;font-size:11px;font-weight:600;text-align:center;padding:4px 8px;display:block';
     if (callLabel) callLabel.textContent = ES ? 'Llamar ahora' : 'Call now';
   } else {
     ribbon.textContent = ES ? ('\u25cb Cerrado \u2014 abre ' + nextOpenText() + ' \u00b7 Env\u00edenos un mensaje')
@@ -658,12 +680,15 @@
   var el = document.getElementById('form-hours-note');
   if (!el || !window.SVD_OPEN_NOW) return;
   var ES = (document.documentElement.lang || '').indexOf('es') === 0;
-  if (window.SVD_OPEN_NOW()) {
+  if (window.SVD_FIRST_SAT(window.SVD_NOW()) && window.SVD_NOW().getHours() < 15) {
+    el.textContent = ES ? 'Hoy atendemos solo con cita. Env\u00ede su solicitud y le responderemos dentro de un d\u00eda h\u00e1bil.'
+                        : 'Today is by appointment only. Send your request and we\u2019ll reply within one business day.';
+  } else if (window.SVD_OPEN_NOW()) {
     el.textContent = ES ? 'Estamos abiertos ahora \u2014 para la respuesta m\u00e1s r\u00e1pida, ll\u00e1menos al (972) 852-2222.'
                         : 'We\u2019re open now \u2014 for the fastest response, call us at (972) 852-2222.';
   } else {
-    el.textContent = ES ? ('Estamos cerrados en este momento \u2014 env\u00ede su solicitud y le responderemos cuando abramos ' + window.SVD_NEXT_OPEN() + '.')
-                        : ('We\u2019re closed right now \u2014 send your request and we\u2019ll reply when we open ' + window.SVD_NEXT_OPEN() + '.');
+    el.textContent = ES ? ('Estamos cerrados en este momento. Abrimos ' + window.SVD_NEXT_OPEN() + '. Env\u00ede su solicitud y le responderemos dentro de un d\u00eda h\u00e1bil.')
+                        : ('We\u2019re closed right now. We open ' + window.SVD_NEXT_OPEN() + '. Send your request and we\u2019ll reply within one business day.');
   }
   el.hidden = false;
 })();

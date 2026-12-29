@@ -37,7 +37,8 @@
 
   // ── Set up dataLayer and consent defaults BEFORE loading GA4 script ───────
   // This is the correct GA4 Consent Mode v2 pattern.
-  // GA4 will NOT send any data until consent is updated to 'granted'.
+  // Visitors who opted out (or send Global Privacy Control) never load GA4.
+  // Before a visitor chooses, GA4 runs without analytics cookies.
   window.dataLayer = window.dataLayer || [];
   function gtag() { window.dataLayer.push(arguments); }
   window.gtag = gtag;
@@ -49,7 +50,8 @@
   });
 
   // ── Load GA4 script (only if enabled and ID is set) ───────────────────────
-  if (A.ENABLE_GA && ID) {
+  if (stored === 'denied') window['ga-disable-' + ID] = true;
+  if (A.ENABLE_GA && ID && stored !== 'denied') {
     /* Queue config immediately (these buffer in dataLayer); defer the heavy
        gtag.js download until the visitor interacts or the page has been idle
        ~4s. Keeps ~159 KB of third-party JS out of the initial/LCP path
@@ -150,8 +152,6 @@
       if (btnOk) btnOk.addEventListener('click', function () {
         grantConsent();
         banner.classList.add('hidden');
-        // Fire page_view now that consent is granted
-        ga('page_view', { page_title: document.title, page_location: location.href });
       });
 
       if (btnNo) btnNo.addEventListener('click', function () {

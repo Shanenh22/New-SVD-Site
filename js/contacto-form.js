@@ -34,7 +34,7 @@
     var el    = document.getElementById(id + '-err');
     var input = document.querySelector('[aria-describedby="' + id + '-err"]');
     if (el) { el.style.display = show ? 'flex' : 'none'; el.setAttribute('aria-live', 'assertive'); }
-    if (input) { show ? input.classList.add('form-field-error') : input.classList.remove('form-field-error'); }
+    if (input) { input.setAttribute('aria-invalid', show ? 'true' : 'false'); show ? input.classList.add('form-field-error') : input.classList.remove('form-field-error'); }
   }
 
   function validateEmail(v) { return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v.trim()); }
