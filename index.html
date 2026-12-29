@@ -92,7 +92,7 @@
   </ul>
 </div>
 <a href="es/index.html" class="lang-toggle" lang="es" hreflang="es" aria-label="Ver sitio en espa&ntilde;ol"><svg class="svgi" aria-hidden="true" focusable="false"><use href="images/icons-sprite.svg#i-language"/></svg><span class="lt-label">Espa&ntilde;ol</span></a>
-      <a href="contact.html" class="nav-cta" id="cta-header-book" data-track="appointment" data-track-location="header" aria-label="Book an appointment">
+      <a href="contact.html" class="nav-cta" id="cta-header-book" data-track="appointment" data-track-location="header">
         <svg class="svgi" aria-hidden="true" focusable="false"><use href="images/icons-sprite.svg#i-calendar"/></svg> Book Online
       </a>
     </div>
@@ -169,17 +169,17 @@
 </div>
 <nav class="mobile-bar" role="navigation" aria-label="Quick mobile actions" id="mobile-bar">
   <div class="mobile-bar-inner">
-    <a href="tel:+19728522222" class="mb-btn" aria-label="Call our office" id="cta-mobile-call" data-track="call" data-track-location="mobile-bar">
+    <a href="tel:+19728522222" class="mb-btn" id="cta-mobile-call" data-track="call" data-track-location="mobile-bar">
       <svg class="svgi" aria-hidden="true" focusable="false"><use href="images/icons-sprite.svg#i-phone"/></svg>
       <span id="mb-call-label">Call</span>
     </a>
-    <a href="sms:+19727871618" class="mb-btn mb-btn-sms" id="cta-mobile-sms" hidden data-track="sms" data-track-location="mobile-bar" aria-label="Text our office">
+    <a href="sms:+19727871618" class="mb-btn mb-btn-sms" id="cta-mobile-sms" hidden data-track="sms" data-track-location="mobile-bar">
       <svg class="svgi" aria-hidden="true" focusable="false"><use href="images/icons-sprite.svg#i-message-circle"/></svg>Text
     </a>
-    <a href="contact.html" class="mb-btn book" aria-label="Book an appointment">
+    <a href="contact.html" class="mb-btn book">
       <svg class="svgi" aria-hidden="true" focusable="false"><use href="images/icons-sprite.svg#i-calendar"/></svg>Book Now
     </a>
-    <a href="https://www.google.com/maps/place/14228+Midway+Rd+%23100,+Dallas,+TX+75244" target="_blank" rel="noopener noreferrer" class="mb-btn" aria-label="Get directions">
+    <a href="https://www.google.com/maps/place/14228+Midway+Rd+%23100,+Dallas,+TX+75244" target="_blank" rel="noopener noreferrer" class="mb-btn">
       <svg class="svgi" aria-hidden="true" focusable="false"><use href="images/icons-sprite.svg#i-map-pin"/></svg>Directions
     </a>
   </div>
@@ -188,7 +188,7 @@
 </nav>
 <div class="cookie-banner hidden" id="cookie-banner" role="dialog" aria-live="polite" aria-label="Cookie and analytics consent" aria-describedby="cookie-desc">
   <div class="cookie-inner">
-    <p class="cookie-text" id="cookie-desc"><strong>We use analytics cookies</strong> (Google Analytics 4) to understand site traffic. No patient health information is collected. Under Texas privacy law you may opt out. <a href="privacy.html">Privacy policy</a></p>
+    <p class="cookie-text" id="cookie-desc"><strong>We use analytics cookies</strong> (Google Analytics 4) to understand site traffic. We do not send your symptom checker answers or results to Google. Under Texas privacy law you may opt out. <a href="privacy.html">Privacy policy</a></p>
     <div class="cookie-actions">
       <button class="cookie-btn-decline" id="cookie-decline" aria-label="Opt out of analytics tracking">Opt out</button>
       <button class="cookie-btn-accept" id="cookie-accept" aria-label="Accept analytics cookies">Accept analytics</button>
@@ -268,7 +268,7 @@
 
     <a href="emergency.html" class="hero-d-card hero-d-card-1"
        data-track="hero-card" data-track-location="card-1"
-       aria-label="I have pain or a dental emergency — go to emergency care">
+      >
       <div class="hdc-num" aria-hidden="true">1</div>
       <div class="hdc-body">
         <div class="hdc-title">I have pain or a dental emergency</div>
@@ -279,7 +279,7 @@
 
     <a href="patient-info.html" class="hero-d-card hero-d-card-2"
        data-track="hero-card" data-track-location="card-2"
-       aria-label="New patient — go to new patient information">
+      >
       <div class="hdc-num" aria-hidden="true">2</div>
       <div class="hdc-body">
         <div class="hdc-label">New patient</div>
@@ -291,7 +291,7 @@
 
     <a href="services.html" class="hero-d-card hero-d-card-3"
        data-track="hero-card" data-track-location="card-3"
-       aria-label="Improve my smile — go to our services">
+      >
       <div class="hdc-num" aria-hidden="true">3</div>
       <div class="hdc-body">
         <div class="hdc-label">Cosmetic</div>
@@ -417,7 +417,7 @@
       </div>
     </div>
     <div class="why-strip" aria-label="Inside our office">
-      <div class="why-strip-row">
+      <div class="why-strip-row" tabindex="0" role="region" aria-label="Office photos">
         <img src="images/hallway.webp" alt="Hallway and treatment rooms at Spring Valley Dental Associates, Dallas TX" width="340" height="200" loading="lazy"/>
         <img src="images/lobby.webp" alt="Comfortable waiting lounge at Spring Valley Dental Associates" width="340" height="200" loading="lazy"/>
         <img src="images/front_desk.webp" alt="Front desk and reception at Spring Valley Dental Associates" width="340" height="200" loading="lazy"/>
@@ -458,7 +458,6 @@
     } else if(e.data.type==='svd-navigator-track'){
       var ev=e.data.event, loc=e.data.location||'navigator';
       if(ev==='navigator-start'){ pl('Navigator Start',{location:loc}); ga('navigator_start',{event_category:'engagement',event_label:loc}); }
-      else if(ev==='navigator-result'){ pl('Navigator Result',{result:loc}); ga('navigator_result',{event_category:'engagement',event_label:loc}); }
       else if(ev==='call'){ pl('Phone Call',{location:loc}); ga('phone_call',{event_category:'conversion',event_label:loc,value:1}); }
       else if(ev==='appointment-emergency'){ pl('Emergency Call',{location:loc}); ga('appointment_click',{event_category:'conversion',event_label:loc,value:5}); }
       else if(ev==='appointment'){ pl('Appointment Click',{location:loc}); ga('appointment_click',{event_category:'conversion',event_label:loc,value:1}); }
@@ -489,7 +488,7 @@
     </div>
     <div class="svc-grid">
       <article class="svc-card reveal reveal-d1">
-        <a href="emergency.html" aria-label="Learn about emergency dentistry and same-day care">
+        <a href="emergency.html">
           <div class="svc-img">
             <img src="images/emergency-dentistry.webp" alt="Emergency dental care — same-day appointments in North Dallas" width="420" height="140" loading="lazy"/>
             <div class="svc-img-overlay"></div><div class="svc-label">Same-day</div>
@@ -502,7 +501,7 @@
         </a>
       </article>
       <article class="svc-card reveal reveal-d2">
-        <a href="dental-implants.html" aria-label="Learn about dental implants in North Dallas">
+        <a href="dental-implants.html">
           <div class="svc-img">
             <img src="images/dental-implants.webp" alt="Dental implants in North Dallas — natural-looking permanent teeth" width="420" height="140" loading="lazy"/>
             <div class="svc-img-overlay"></div><div class="svc-label">Permanent</div>
@@ -515,7 +514,7 @@
         </a>
       </article>
       <article class="svc-card reveal reveal-d3">
-        <a href="invisalign.html" aria-label="Learn about Invisalign clear aligners">
+        <a href="invisalign.html">
           <div class="svc-img">
             <img src="images/invisalign.webp" alt="Invisalign clear aligners — discreet teeth straightening in Dallas" width="420" height="140" loading="lazy"/>
             <div class="svc-img-overlay"></div><div class="svc-label">Discreet</div>
@@ -528,9 +527,9 @@
         </a>
       </article>
     </div><!-- end svc-grid-visible -->
-    <div class="svc-grid svc-grid-hidden" id="svc-extra" aria-hidden="true" style="display:none">
+    <div class="svc-grid svc-grid-hidden" id="svc-extra" style="display:none">
       <article class="svc-card reveal reveal-d1">
-        <a href="porcelain-veneers.html" aria-label="Learn about porcelain veneers and smile makeovers">
+        <a href="porcelain-veneers.html">
           <div class="svc-img">
             <img src="images/veneers.webp" alt="Porcelain veneers — smile makeover in Dallas" width="420" height="140" loading="lazy"/>
             <div class="svc-img-overlay"></div><div class="svc-label">Transformative</div>
@@ -543,7 +542,7 @@
         </a>
       </article>
       <article class="svc-card reveal reveal-d2">
-        <a href="teeth-whitening.html" aria-label="Learn about professional teeth whitening">
+        <a href="teeth-whitening.html">
           <div class="svc-img">
             <img src="images/teeth_whitening.webp" alt="Professional teeth whitening — results from one session" width="420" height="140" loading="lazy"/>
             <div class="svc-img-overlay"></div><div class="svc-label">Quick results</div>
@@ -556,7 +555,7 @@
         </a>
       </article>
       <article class="svc-card reveal reveal-d3">
-        <a href="sedation.html" aria-label="Learn about sedation dentistry">
+        <a href="sedation.html">
           <div class="svc-img">
             <img src="images/sedation.webp" alt="Sedation dentistry at Spring Valley Dental in North Dallas" width="420" height="140" loading="lazy"/>
             <div class="svc-img-overlay"></div><div class="svc-label">Anxiety welcome</div>
@@ -729,21 +728,21 @@
     <div class="rev-grid">
       
         <div class="rc reveal reveal-d1">
-          <div class="rc-stars" role="img">★★★★★<span class="sr-only">5 out of 5 stars</span></div>
+          <div class="rc-stars" role="img" aria-label="5 out of 5 stars">★★★★★</div>
           <p class="rc-text">"I've had the pleasure of having Dr. Aletaha and Dr. Houshmand as my dentists at Spring Valley Dental for over 10 years! They are both outstanding people and very skilled, with a fantastic support staff. I highly recommend anyone looking for a new dentist call Spring Valley Dental Associates."</p>
           <div class="rc-name">David H</div>
           <div class="rc-type">4 months ago</div><div class="review-verified-badge" aria-label="Verified Google review">Verified Google review</div>
         </div>
 
         <div class="rc reveal reveal-d2">
-          <div class="rc-stars" role="img">★★★★★<span class="sr-only">5 out of 5 stars</span></div>
+          <div class="rc-stars" role="img" aria-label="5 out of 5 stars">★★★★★</div>
           <p class="rc-text">"I've avoided dentists for years due to fear. This is the first office I've found offering in-house financial plans, which helps tremendously since I don't have insurance. The numbing was almost completely painless. The whole team is amazing: laughing gas, a stress ball, music, a blanket, and a massage pad. I've recommended them to several people already."</p>
           <div class="rc-name">Tyffanie R</div>
           <div class="rc-type">8 months ago</div><div class="review-verified-badge" aria-label="Verified Google review">Verified Google review</div>
         </div>
 
         <div class="rc reveal reveal-d3">
-          <div class="rc-stars" role="img">★★★★★<span class="sr-only">5 out of 5 stars</span></div>
+          <div class="rc-stars" role="img" aria-label="5 out of 5 stars">★★★★★</div>
           <p class="rc-text">"From the moment I walked in, the staff was incredibly friendly and welcoming. Dr. Houshmand took the time to thoroughly explain everything and made sure I was completely at ease. It's rare to find a dental office where both the quality of care and the customer service are top-notch, but this place truly excels."</p>
           <div class="rc-name">Andrew T</div>
           <div class="rc-type">12 months ago</div><div class="review-verified-badge" aria-label="Verified Google review">Verified Google review</div>
@@ -977,10 +976,13 @@
     <div class="footer-legal-links">
       <a href="privacy.html">Privacy policy</a>
       <a href="hipaa-policy.html">HIPAA</a>
+      <a href="good-faith-estimate.html">Good Faith Estimate</a>
+      <a href="accessibility.html">Accessibility</a>
       
     </div>
   </div>
 </footer>
+
 
 
 

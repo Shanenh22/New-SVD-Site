@@ -470,12 +470,10 @@
 
       if (isOpen) {
         extra.style.display = 'none';
-        extra.setAttribute('aria-hidden', 'true');
         btn.setAttribute('aria-expanded', 'false');
         btn.innerHTML = 'View all ' + moreLabel + ' <svg class="svgi" aria-hidden="true" focusable="false"><use href="images/icons-sprite.svg#i-chevron-down"/></svg>';
       } else {
         extra.style.display = 'grid';
-        extra.setAttribute('aria-hidden', 'false');
         btn.setAttribute('aria-expanded', 'true');
         btn.innerHTML = 'Show fewer services <svg class="svgi" aria-hidden="true" focusable="false"><use href="images/icons-sprite.svg#i-chevron-up"/></svg>';
         var first = extra.querySelector('article');

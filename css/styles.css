@@ -457,7 +457,7 @@ strong { font-weight: 600; color: var(--ink); }
   font-family: var(--serif); font-size: 32px;
   color: var(--white); line-height: 1; display: block; margin-bottom: 4px;
 }
-.sb-l { font-size: 13px; color: rgba(255,255,255,.5); letter-spacing: .03em; }
+.sb-l { font-size: 13px; color: rgba(255,255,255,.78); letter-spacing: .03em; }
 
 /* ── WHY US ──────────────────────────────────────────────────────────────── */
 .why { background: var(--porcelain); }
@@ -753,7 +753,7 @@ strong { font-weight: 600; color: var(--ink); }
 .footer-socials i { font-size: 15px; color: rgba(255,255,255,.6); }
 .footer-col h5 {
   font-size: 10px; font-weight: 700; letter-spacing: .09em;
-  text-transform: uppercase; color: rgba(255,255,255,.3);
+  text-transform: uppercase; color: rgba(255,255,255,.72);
   margin-bottom: 14px; font-family: var(--sans);
 }
 .footer-col ul { display: flex; flex-direction: column; gap: 7px; }
@@ -1975,7 +1975,7 @@ img { max-width: 100%; height: auto; }
   align-items: center;
   gap: 8px;
   background: rgba(89,111,212,.1);
-  color: #596fd4;
+  color: #3F53B0;
   font-size: 12px;
   font-weight: 700;
   letter-spacing: .06em;
@@ -2412,7 +2412,7 @@ button:disabled { opacity: .75; cursor: not-allowed; }
 .hero-d-card:hover  { filter: brightness(1.1); }
 .hero-d-card:focus-visible { outline: 3px solid var(--mint); outline-offset: -3px; }
 
-.hero-d-card-1 { background: #D85A30; }
+.hero-d-card-1 { background: #BF4A22; }
 .hero-d-card-2 { background: #1A4D6B; }
 .hero-d-card-3 { background: #0F3D52; }
 
@@ -2799,7 +2799,7 @@ main { padding-bottom: calc(56px + env(safe-area-inset-bottom) + 4px); }
 /* Footer col heading — replaces h5 for semantic correctness */
 .footer-col-heading {
   font-size: 10px; font-weight: 700; letter-spacing: .09em;
-  text-transform: uppercase; color: rgba(255,255,255,.3);
+  text-transform: uppercase; color: rgba(255,255,255,.72);
   margin-bottom: 14px; font-family: var(--sans);
 }
 
@@ -4022,3 +4022,10 @@ textarea:focus-visible,
 @media (max-width: 400px) {
   .related-links-grid { grid-template-columns: 1fr; }
 }
+
+/* ── Dec 2026: WCAG AA text contrast ───────────────────────────────────────
+   Every text color below passes 4.5:1 on white, porcelain, cloud and the pale
+   blue and mint panels. Re-run the accessibility scan before lightening any. */
+:root { --blue: #00639A; --mist: #486878; --mint-dk: #1A7365; --gray: #526476; }
+.hero-d-card-1 .hdc-sub { color: #fff; }
+.symptom-alert strong, .symptom-alert a { color: var(--coral-dk); }

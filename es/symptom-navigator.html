@@ -76,7 +76,7 @@
   --cloud: #EEF2F6;
   --ink: #24313A;
   --gray: #5A6D80;
-  --mist: #8BA5B2;
+  --mist: #546D7A;
   --mint: #8FD6C8;
   --mint-dk: #5BBFB0;
   --mint-pale: rgba(143,214,200,.16);
@@ -955,12 +955,10 @@
 
   $('#sn-preflag-cta').addEventListener('click', () => {
     renderPrescreenResult();
-    track('prescreen-emergency-result', 'prescreen');
   });
 
   $('#sn-prescreen-skip').addEventListener('click', () => {
     showStep(1);
-    track('prescreen-passed', 'prescreen');
   });
 
   const backToPrescreen = document.getElementById('sn-back-to-prescreen');
@@ -1185,13 +1183,12 @@
       a.href = cta.hrefKey === 'tel' ? ('tel:' + CONFIG.phone) : CONFIG.urls[cta.hrefKey];
       a.innerHTML = ICONS[cta.icon] + '<span>' + cta.label + '</span>';
       a.addEventListener('click', function () {
-        track(cta.hrefKey === 'tel' ? 'call' : (cta.hrefKey === 'emergency' ? 'appointment-emergency' : 'appointment'),
-              'navigator-result-' + key);
+        track(cta.hrefKey === 'tel' ? 'call' : 'appointment',
+              'navigator');
       });
       ctaWrap.appendChild(a);
     });
 
-    track('navigator-result', key);
     updateSchema(key);
     showStep('result');
     if (window.parent && window.parent !== window) {

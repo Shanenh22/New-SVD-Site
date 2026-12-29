@@ -46,7 +46,7 @@
   --cloud: #EEF2F6;
   --ink: #24313A;
   --gray: #5A6D80;
-  --mist: #8BA5B2;
+  --mist: #546D7A;
   --mint: #8FD6C8;
   --mint-dk: #5BBFB0;
   --mint-pale: rgba(143,214,200,.16);
@@ -339,7 +339,7 @@ html, body { margin: 0; padding: 0; background: transparent; }
   <p>Start with a smile consultation rather than guessing at treatments one at a time. A consultation reviews color, alignment, shape, and health together and sequences treatment smartly — for example, whitening before shade-matched bonding or veneers — so you never pay to redo a step.</p>
   <h3>Can I improve my smile before an event that is only weeks away?</h3>
   <p>Yes. In-office whitening delivers visible results in a single visit, and bonding usually takes one appointment. Longer treatments like Invisalign or implants take months, but many patients pair a fast visible win now with the bigger treatment scheduled after the event.</p>
-  <p>Spring Valley Dental Associates has been family-owned in North Dallas for over 30 years, serving Addison, Richardson, Farmers Branch, and Carrollton. Call <a href="tel:+19728522222">(972) 852-2222</a> or <a href="https://www.springvalleydentistry.com/contact.html">contact us online</a>. This tool is educational and does not replace a clinical exam; exact pricing is quoted in writing after an exam.</p>
+  <p>Spring Valley Dental Associates has been family-owned in North Dallas for over 30 years, serving Addison, Richardson, Farmers Branch, and Carrollton. Call <a href="tel:+19728522222">(972) 852-2222</a> or <a href="https://www.springvalleydentistry.com/contact.html">contact us online</a>. This tool is educational and does not replace a clinical exam; you get a written estimate after an exam.</p>
 </div>
 
 <section id="smile-planner" aria-label="Smile Planner">
@@ -567,7 +567,7 @@ html, body { margin: 0; padding: 0; background: transparent; }
     badge: 'Your starting point',
 
     ctaHead: 'Ready to see if it\u2019s right for you?',
-    ctaSub: 'A smile consultation confirms your options, exact pricing, and a plan \u2014 with zero pressure to commit.',
+    ctaSub: 'A smile consultation confirms your options, a written estimate, and a plan \u2014 with zero pressure to commit.',
     ctaBook: 'Book a smile consultation',
     ctaCall: 'Call ',
     ctaFoot: 'Prefer to talk it through first? That\u2019s what we\u2019re here for.',
@@ -584,7 +584,7 @@ html, body { margin: 0; padding: 0; background: transparent; }
     shareCopied: 'Link copied!',
     learnMore: function (title) { return 'Learn more about ' + title + ' \u2192'; },
 
-    disclaimer: 'The Smile Planner is an educational starting point, not a diagnosis or treatment plan. Prices are typical Dallas-area ranges; your exact quote comes after an exam, in writing, before any work begins.',
+    disclaimer: 'The Smile Planner is an educational starting point, not a diagnosis or treatment plan. Prices are typical Dallas-area ranges; you get a written estimate after an exam, before any work begins.',
 
     financeNote: 'CareCredit and Cherry financing available. See our <a href="financing.html">financing page</a> for monthly payment options.',
 
@@ -726,7 +726,7 @@ html, body { margin: 0; padding: 0; background: transparent; }
 
   /* ── postMessage bridge (mirrors symptom navigator) ─────────────── */
   function post(msg) { try { if (window.parent !== window) window.parent.postMessage(msg, '*'); } catch (e) {} }
-  var GA_MAP = { 'planner-start':'planner_start', 'planner-result':'planner_result',
+  var GA_MAP = { 'planner-start':'planner_start',
     'prescreen-pain-redirect':'planner_pain_redirect', 'call':'phone_call',
     'appointment':'appointment_click', 'email-capture':'planner_email_capture' };
   function track(event, location) {
@@ -782,7 +782,6 @@ html, body { margin: 0; padding: 0; background: transparent; }
   $('sp-pre-opts').appendChild(optBtn(C.preYes, function (b) {
     if (advancing) return; advancing = true;
     b.setAttribute('aria-pressed', 'true');
-    track('prescreen-pain-redirect', 'prescreen');
     setTimeout(function () {
       advancing = false;
       el.prescreen.hidden = true;
@@ -849,7 +848,6 @@ html, body { margin: 0; padding: 0; background: transparent; }
   function showResult() {
     resultKey = route(answers);
     showResultFor(resultKey);
-    track('planner-result', resultKey);
     scrollTop();
   }
   function showResultFor(key) {
@@ -901,12 +899,12 @@ html, body { margin: 0; padding: 0; background: transparent; }
     var book = document.createElement('a');
     book.className = 'sp-cta sp-cta-primary'; book.href = C.bookUrl; book.target = '_top';
     book.textContent = C.ctaBook;
-    book.addEventListener('click', function () { track('appointment', 'planner-' + resultKey); });
+    book.addEventListener('click', function () { track('appointment', 'planner'); });
     ctas.appendChild(book);
     var call = document.createElement('a');
     call.className = 'sp-cta sp-cta-ghost'; call.href = C.phoneHref;
     call.textContent = C.ctaCall + C.phone;
-    call.addEventListener('click', function () { track('call', 'planner-' + resultKey); });
+    call.addEventListener('click', function () { track('call', 'planner'); });
     ctas.appendChild(call);
     $('sp-cta-foot').textContent = C.ctaFoot;
 
@@ -965,7 +963,7 @@ html, body { margin: 0; padding: 0; background: transparent; }
       if (d && d.success) {
         msg.textContent = EMAIL.ok; msg.className = 'sp-email-msg is-ok'; msg.hidden = false;
         input.value = ''; btn.textContent = EMAIL.btn; btn.disabled = false;
-        track('email-capture', 'planner-' + (resultKey || 'unknown'));
+        track('email-capture', 'planner');
       } else { throw new Error('submit failed'); }
     }).catch(function () {
       msg.textContent = EMAIL.err; msg.className = 'sp-email-msg is-err'; msg.hidden = false;
@@ -997,7 +995,7 @@ html, body { margin: 0; padding: 0; background: transparent; }
       // render result without recap chips (no answers to recap)
       el.prescreen.hidden = true;
       showResultFor(resultKey);
-      track('planner-deeplink-view', resultKey);
+      track('planner-deeplink-view', 'planner');
     }
   })();
 

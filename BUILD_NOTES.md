@@ -37,6 +37,11 @@ Confirmed by Shane on Dec 29, 2026. Use these everywhere, in both languages, inc
 14. Pain medicine: publish package label limits only (ibuprofen 1,200 mg, Extra Strength Tylenol 3,000 mg in 24 hours). No higher doses on public pages.
 15. Header: full menu above 1100px, menu button at 1100px and below. Every "More" link must also be in the mobile drawer, in both languages.
 16. Doctor photos are square. Keep the box square at 1024px and below.
+17. Costs: always "written estimate", never "exact cost" or "exact quote".
+18. Symptom Checker and Smile Planner: never send answers, results or urgency to Google Analytics. The cookie banner says so.
+19. Text colors pass WCAG AA. Re-run an axe-core scan at 390, 988 and 1280px before each release, and keep accessibility.html accurate.
+20. good-faith-estimate.html follows the CMS notice. Check it against cms.gov/nosurprises once a year.
+21. No unsourced statistics, response times in hours, or "never sent to a specialist".
 
 ---
 

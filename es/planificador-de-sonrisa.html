@@ -46,7 +46,7 @@
   --cloud: #EEF2F6;
   --ink: #24313A;
   --gray: #5A6D80;
-  --mist: #8BA5B2;
+  --mist: #546D7A;
   --mint: #8FD6C8;
   --mint-dk: #5BBFB0;
   --mint-pale: rgba(143,214,200,.16);
@@ -339,7 +339,7 @@ html, body { margin: 0; padding: 0; background: transparent; }
   <p>Comience con una consulta de sonrisa en lugar de adivinar tratamientos uno por uno. Una consulta revisa color, alineación, forma y salud en conjunto y ordena el tratamiento inteligentemente — por ejemplo, blanquear antes de igualar el tono de la resina o las carillas — para que nunca pague por rehacer un paso.</p>
   <h3>¿Puedo mejorar mi sonrisa antes de un evento que es en pocas semanas?</h3>
   <p>Sí. El blanqueamiento en consultorio da resultados visibles en una sola visita, y la resina normalmente toma una cita. Tratamientos más largos como Invisalign o implantes toman meses, pero muchos pacientes combinan una mejora visible rápida ahora con el tratamiento mayor programado después del evento.</p>
-  <p>Spring Valley Dental Associates ha sido una clínica familiar en el norte de Dallas por más de 30 años, sirviendo a Addison, Richardson, Farmers Branch y Carrollton. Llame al <a href="tel:+19728522222">(972) 852-2222</a> o <a href="https://www.springvalleydentistry.com/es/contacto.html">contáctenos en línea</a>. Esta herramienta es educativa y no reemplaza un examen clínico; el precio exacto se cotiza por escrito después de un examen.</p>
+  <p>Spring Valley Dental Associates ha sido una clínica familiar en el norte de Dallas por más de 30 años, sirviendo a Addison, Richardson, Farmers Branch y Carrollton. Llame al <a href="tel:+19728522222">(972) 852-2222</a> o <a href="https://www.springvalleydentistry.com/es/contacto.html">contáctenos en línea</a>. Esta herramienta es educativa y no reemplaza un examen clínico; le damos un estimado por escrito después de un examen.</p>
 </div>
 
 <section id="smile-planner" aria-label="Planificador de Sonrisa">
@@ -567,7 +567,7 @@ html, body { margin: 0; padding: 0; background: transparent; }
     badge: 'Su punto de partida',
 
     ctaHead: '\u00bfListo para ver si es lo indicado para usted?',
-    ctaSub: 'Una consulta de sonrisa confirma sus opciones, el precio exacto y un plan \u2014 sin ninguna presi\u00f3n para comprometerse.',
+    ctaSub: 'Una consulta de sonrisa confirma sus opciones, un estimado por escrito y un plan \u2014 sin ninguna presi\u00f3n para comprometerse.',
     ctaBook: 'Agendar una consulta de sonrisa',
     ctaCall: 'Llamar al ',
     ctaFoot: '\u00bfPrefiere platicarlo primero? Para eso estamos.',
@@ -584,7 +584,7 @@ html, body { margin: 0; padding: 0; background: transparent; }
     shareCopied: '\u00a1Enlace copiado!',
     learnMore: function (title) { return 'Conozca m\u00e1s sobre ' + title + ' \u2192'; },
 
-    disclaimer: 'El Planificador de Sonrisa es un punto de partida educativo, no un diagn\u00f3stico ni un plan de tratamiento. Los precios son rangos t\u00edpicos del \u00e1rea de Dallas; su cotizaci\u00f3n exacta se entrega despu\u00e9s de un examen, por escrito, antes de iniciar cualquier trabajo.',
+    disclaimer: 'El Planificador de Sonrisa es un punto de partida educativo, no un diagn\u00f3stico ni un plan de tratamiento. Los precios son rangos t\u00edpicos del \u00e1rea de Dallas; le damos un estimado por escrito despu\u00e9s de un examen, antes de iniciar cualquier trabajo.',
 
     financeNote: 'Financiamiento CareCredit y Cherry disponible. Visite nuestra <a href="financiamiento.html">p\u00e1gina de financiamiento</a> para opciones de pagos mensuales.',
 
@@ -726,7 +726,7 @@ html, body { margin: 0; padding: 0; background: transparent; }
 
   /* ── postMessage bridge (mirrors symptom navigator) ─────────────── */
   function post(msg) { try { if (window.parent !== window) window.parent.postMessage(msg, '*'); } catch (e) {} }
-  var GA_MAP = { 'planner-start':'planner_start', 'planner-result':'planner_result',
+  var GA_MAP = { 'planner-start':'planner_start',
     'prescreen-pain-redirect':'planner_pain_redirect', 'call':'phone_call',
     'appointment':'appointment_click', 'email-capture':'planner_email_capture' };
   function track(event, location) {
@@ -782,7 +782,6 @@ html, body { margin: 0; padding: 0; background: transparent; }
   $('sp-pre-opts').appendChild(optBtn(C.preYes, function (b) {
     if (advancing) return; advancing = true;
     b.setAttribute('aria-pressed', 'true');
-    track('prescreen-pain-redirect', 'prescreen');
     setTimeout(function () {
       advancing = false;
       el.prescreen.hidden = true;
@@ -849,7 +848,6 @@ html, body { margin: 0; padding: 0; background: transparent; }
   function showResult() {
     resultKey = route(answers);
     showResultFor(resultKey);
-    track('planner-result', resultKey);
     scrollTop();
   }
   function showResultFor(key) {
@@ -901,12 +899,12 @@ html, body { margin: 0; padding: 0; background: transparent; }
     var book = document.createElement('a');
     book.className = 'sp-cta sp-cta-primary'; book.href = C.bookUrl; book.target = '_top';
     book.textContent = C.ctaBook;
-    book.addEventListener('click', function () { track('appointment', 'planner-' + resultKey); });
+    book.addEventListener('click', function () { track('appointment', 'planner'); });
     ctas.appendChild(book);
     var call = document.createElement('a');
     call.className = 'sp-cta sp-cta-ghost'; call.href = C.phoneHref;
     call.textContent = C.ctaCall + C.phone;
-    call.addEventListener('click', function () { track('call', 'planner-' + resultKey); });
+    call.addEventListener('click', function () { track('call', 'planner'); });
     ctas.appendChild(call);
     $('sp-cta-foot').textContent = C.ctaFoot;
 
@@ -965,7 +963,7 @@ html, body { margin: 0; padding: 0; background: transparent; }
       if (d && d.success) {
         msg.textContent = EMAIL.ok; msg.className = 'sp-email-msg is-ok'; msg.hidden = false;
         input.value = ''; btn.textContent = EMAIL.btn; btn.disabled = false;
-        track('email-capture', 'planner-' + (resultKey || 'unknown'));
+        track('email-capture', 'planner');
       } else { throw new Error('submit failed'); }
     }).catch(function () {
       msg.textContent = EMAIL.err; msg.className = 'sp-email-msg is-err'; msg.hidden = false;
@@ -997,7 +995,7 @@ html, body { margin: 0; padding: 0; background: transparent; }
       // render result without recap chips (no answers to recap)
       el.prescreen.hidden = true;
       showResultFor(resultKey);
-      track('planner-deeplink-view', resultKey);
+      track('planner-deeplink-view', 'planner');
     }
   })();
 
